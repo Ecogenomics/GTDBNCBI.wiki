@@ -1,5 +1,8 @@
-Welcome to the GTDB wiki!
+Welcome to the GTDB wiki! This wiki contains information for developers.
 
-The following steps should be followed when updated to a new release of RefSeq/GenBank:
+Updating to a new release of RefSeq/GenBank:
 * [[Sync with RefSeq/GenBank]]
 * [[Update database metadata]]
+
+Other guides:
+* [[Update GTDB taxonomy]]
