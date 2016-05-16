@@ -1,5 +1,5 @@
 in /srv/db/ncbi/from_ftp:
-	run rsync:
+run rsync:
 		> ./rsync_genbank.sh
 		> ./rsync_refseq.sh
 	we then copy all refseq records from the ftp folder to the /srv/db/gtdb/genomes/ncbi/<release> folder:
