@@ -1,6 +1,6 @@
-NCBI is currently updating RefSeq/GenBank on odd numbered months. We are aiming to update the GTDB with each release. Rsync is used to mirror the genome assemblies on NCBI's FTP site.
+NCBI is currently updating RefSeq/GenBank on odd numbered months. We are aiming to update the GTDB with each release. Rsync is used to mirror the genome assemblies on NCBI's FTP site. 
 
-In /srv/db/ncbi/from_ftp sync with RefSeq and GenBank
+In `/srv/db/ncbi/from_ftp` sync with RefSeq and GenBank:
 ```
 sync_genbank.sh
 rsync_refseq.sh
