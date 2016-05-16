@@ -1,14 +1,14 @@
-NCBI is currently updating RefSeq/GenBank on odd numbered months. We are aiming to update the GTDB with each release. In order to obtain the latest set of genomes, we are using rsync as follows:
+NCBI is currently updating RefSeq/GenBank on odd numbered months. We are aiming to update the GTDB with each release. Rsync is used to mirror the genome assemblies on NCBI's FTP site.
 
-In /srv/db/ncbi/from_ftp sync with RefSeq and GenBank:
-<code>
+In /srv/db/ncbi/from_ftp sync with RefSeq and GenBank
+```
 sync_genbank.sh
 rsync_refseq.sh
-</code>
+```
 
-	we then copy all refseq records from the ftp folder to the /srv/db/gtdb/genomes/ncbi/<release> folder:
+We then copy all RefSeq records from the FTPfolder to `/srv/db/gtdb/genomes/ncbi/<release>`:
 		> mkdir /srv/db/gtdb/genomes/ncbi/release76
-	we list all Records in Genbank and Refseq FTP folders:	
+	we list all Records in GenBank and RefSeq FTP folders:	
 		> scripts_dev/ncbi_genome_dirs.py 
 			/srv/db/ncbi/from_ftp/genomes/genbank/ 
 			/srv/db/gtdb/metadata/ncbi_2016_02_16/ncbi/ncbi_genbank_genome_dirs.tsv 
