@@ -7,10 +7,10 @@ The taxonomy for the genome tree is in a fairly constant state of flux. As such,
 The GenomeTreeTk provides functionality for allowing new taxonomy strings to be quickly corrected, verified,
 and expanded:
 
-1 run the 'fill_ranks' command so all taxonomy strings cover all 7 canonical ranks
-2 run the 'binomial' command to ensure all species names use binomial nomenclature
-3 run the 'propagate' command to propagate taxonomy strings from representatives to all genomes clustered with the a representative
-4 re-run the 'validate' command to ensure the taxonomy file is properly formatted and to identify potential issues
+1. run the 'fill_ranks' command so all taxonomy strings cover all 7 canonical ranks
+2. run the 'binomial' command to ensure all species names use binomial nomenclature
+3. run the 'propagate' command to propagate taxonomy strings from representatives to all genomes clustered with the a representative
+4. re-run the 'validate' command to ensure the taxonomy file is properly formatted and to identify potential issues
 
 The final taxonomy file can then be inserted into the GTDB using the 'metadata_add_taxonomy_to_database.py' script in 
 /gtdb/scripts_dev.
