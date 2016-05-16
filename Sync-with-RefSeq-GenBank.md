@@ -1,7 +1,9 @@
-in /srv/db/ncbi/from_ftp:
-run rsync:
-		> ./rsync_genbank.sh
-		> ./rsync_refseq.sh
+NCBI is currently updating RefSeq/GenBank on odd numbered months. We are aiming to update the GTDB with each release. In order to obtain the latest set of genomes, we are using rsync as follows:
+
+In /srv/db/ncbi/from_ftp sync with RefSeq and GenBank:
+    rsync_genbank.sh
+    rsync_refseq.sh
+
 	we then copy all refseq records from the ftp folder to the /srv/db/gtdb/genomes/ncbi/<release> folder:
 		> mkdir /srv/db/gtdb/genomes/ncbi/release76
 	we list all Records in Genbank and Refseq FTP folders:	
