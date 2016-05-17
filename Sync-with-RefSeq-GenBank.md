@@ -1,13 +1,17 @@
 NCBI is currently updating RefSeq/GenBank on odd numbered months. We are aiming to update the GTDB with each release. Rsync is used to mirror the genome assemblies on NCBI's FTP site. 
 
+### Sync with NCBI databases
 In `/srv/db/ncbi/from_ftp` sync with RefSeq and GenBank:
 ```
 sync_genbank.sh
 rsync_refseq.sh
 ```
 
-We then copy all RefSeq records from the FTPfolder to `/srv/db/gtdb/genomes/ncbi/<release>`:
-		``` mkdir /srv/db/gtdb/genomes/ncbi/release76```
+### Copy from NCBI Folder to GTDB Folder
+
+Create the new <release> folder in `/srv/db/gtdb/genomes/ncbi/`:
+    mkdir /srv/db/gtdb/genomes/ncbi/release76```
+Before copying 
 	we list all Records in GenBank and RefSeq FTP folders:	
 		> scripts_dev/ncbi_genome_dirs.py 
 			/srv/db/ncbi/from_ftp/genomes/genbank/ 
