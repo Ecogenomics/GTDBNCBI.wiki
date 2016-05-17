@@ -7,7 +7,7 @@ rsync_refseq.sh
 ```
 
 We then copy all RefSeq records from the FTPfolder to `/srv/db/gtdb/genomes/ncbi/<release>`:
-		> mkdir /srv/db/gtdb/genomes/ncbi/release76
+		``` mkdir /srv/db/gtdb/genomes/ncbi/release76```
 	we list all Records in GenBank and RefSeq FTP folders:	
 		> scripts_dev/ncbi_genome_dirs.py 
 			/srv/db/ncbi/from_ftp/genomes/genbank/ 
