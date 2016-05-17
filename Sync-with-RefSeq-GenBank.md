@@ -15,19 +15,21 @@ mkdir /srv/db/gtdb/genomes/ncbi/release76
 ```
 Create the new <release> folder in `/srv/db/gtdb/metadata/`:
 ```
-mkdir /srv/db/gtdb/metadata/release76
+mkdir -p /srv/db/gtdb/metadata/release76/ncbi
 ```
 Before copying, list all records in GenBank and RefSeq FTP folders:	
 ```
 scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/genbank/ /srv/db/gtdb/metadata/release76/ncbi/ncbi_genbank_genome_dirs.tsv -ftp
 scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/refseq/ /srv/db/gtdb/metadata/release76/ncbi/ncbi_refseq_genome_dirs.tsv -ftp
 ```
-we update refseq
-		> python update_refseq_from_ftp_files.py 
-			--ftp_refseq_directory /srv/db/ncbi/from_ftp/genomes/refseq/ 
-			--new_refseq_directory /srv/db/gtdb/genomes/ncbi/2016_02_26/refseq/ 
-			--ftp_genome_dirs_file /srv/db/gtdb/metadata/ncbi_2016_02_16/ncbi_refseq_genome_dirs.tsv 
-			--old_genome_dirs_file /srv/db/gtdb/genomes/ncbi/2015_11_27/refseq/genome_dirs.tsv
+Update Refseq
+```
+python update_refseq_from_ftp_files.py 
+  --ftp_refseq_directory /srv/db/ncbi/from_ftp/genomes/refseq/
+  --new_refseq_directory /srv/db/gtdb/genomes/ncbi/release76/refseq/
+  --ftp_genome_dirs_file /srv/db/gtdb/metadata/release76/ncbi_refseq_genome_dirs.tsv
+  --old_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release75/refseq/genome_dirs.tsv
+```
 	we list all records in the new Refseq folder
 		> scripts_dev/ncbi_genome_dirs.py 
 			/srv/db/gtdb/genomes/ncbi/2016_02_26/refseq/
