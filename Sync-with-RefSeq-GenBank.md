@@ -11,7 +11,8 @@ rsync_refseq.sh
 
 Create the new <release> folder in `/srv/db/gtdb/genomes/ncbi/`:
 ```
-mkdir /srv/db/gtdb/genomes/ncbi/release76
+mkdir -p /srv/db/gtdb/genomes/ncbi/release76/refseq/
+mkdir -p /srv/db/gtdb/genomes/ncbi/release76/genbank/
 ```
 Create the new <release> folder in `/srv/db/gtdb/metadata/`:
 ```
