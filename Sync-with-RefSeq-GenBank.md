@@ -30,10 +30,10 @@ python update_refseq_from_ftp_files.py
   --ftp_genome_dirs_file /srv/db/gtdb/metadata/release76/ncbi_refseq_genome_dirs.tsv
   --old_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release75/refseq/genome_dirs.tsv
 ```
-	we list all records in the new Refseq folder
-		> scripts_dev/ncbi_genome_dirs.py 
-			/srv/db/gtdb/genomes/ncbi/2016_02_26/refseq/
-			/srv/db/gtdb/genomes/ncbi/2016_02_26/refseq/genome_dirs.tsv 
+List all records in the new Refseq folder
+```
+scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/release76/refseq/ /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv 
+```
 	we update genbank
 		> python update_genbank_from_ftp_files.py 
 	    	--ftp_genbank_directory /srv/db/ncbi/from_ftp/genomes/genbank/
