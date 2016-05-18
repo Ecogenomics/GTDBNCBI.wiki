@@ -43,8 +43,8 @@ python update_genbank_from_ftp_files.py
   --ftp_genbank_directory /srv/db/ncbi/from_ftp/genomes/genbank/
   --new_genbank_directory /srv/db/gtdb/genomes/ncbi/release76/genbank/
   --ftp_genbank_genome_dirs_file /srv/db/gtdb/metadata/release76/ncbi/ncbi_genbank_genome_dirs.tsv
-  --old_genbank_genome_dirs_file /srv/db/gtdb/genomes/release75/ncbi/genbank/genome_dirs.tsv
-  --new_refseq_genome_dirs_file /srv/db/gtdb/genomes/release76/refseq/genome_dirs.tsv
+  --old_genbank_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release75/genbank/genome_dirs.tsv
+  --new_refseq_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv
 ```
             
      we need to run the checkm and  metadata
