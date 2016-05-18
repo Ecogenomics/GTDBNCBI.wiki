@@ -51,7 +51,7 @@ The quality of new genomes can be estimated with CheckM:
 ### Generate 7-rank NCBI taxonomy
 NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy:
 
-1. Download the latest NCBI taxonomy database:
+1. Download and extract the latest NCBI taxonomy database:
     * ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
 2. Download the latest RefSeq and GenBank assembly data:
     * ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/assembly_summary_refseq.txt
