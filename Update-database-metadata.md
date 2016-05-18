@@ -1,61 +1,46 @@
-Author: Donovan Parks
-Last Updated: Mar. 16, 2016
+Metadata for NCBI genomes needs to be generated after syncing with RefSeq and GenBank. Most of this data is calculate external to the GTDB to improve efficiency. In general, scripts need to be run once for RefSeq and then again for GenBank.
 
-Metadata for NCBI genomes needs to be generated after
-syncing with RefSeq and GenBank. Most of this data is
-calculate external to the GTDB to improve efficiency.
-In general, scripts need to be run once for RefSeq and 
-then again for GenBank.
-
-Ideally, metadata would only be generated when required,
-but it some cases it is calculated de novo for all
-genomes for simplicity. Some data should be calculate
-de novo for all genomes on a regular bases. For example,
-16S classification when there is a new Greengenes or 
-SILVA database.
+Ideally, metadata would only be generated when required, but it some cases it is calculated _de novo_ for all genomes for simplicity. Some data should be calculate _de novo_ for all genomes on a regular bases. For example, 16S classification when there is a new Greengenes or SILVA database.
 
 All scripts are in the scripts_dev directory.
 
-Metadata:
-	1. Generate any missing metadata:
-		[User Genomes] prodigal.py: should not be necessary, but can be used to call genes if somehow this was not done
-		[NCBI Genomes] Extract genomes if necessary
-		pfam_search.py: runs Pfam HMMs over called genes
-		pfam_tophit.py: identify top hits to Pfam families
-		tigrfam.py: run TIGRfam HMMs over called genes
-		tigrfam_tophit.py: identify top hits to TIGRfam families
-		metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
-		ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes 
-		==> Need to run twice: once for SILVA and once for Greengenes
+### Metadata
+1. Generate any missing metadata:
+* [User Genomes] prodigal.py: should not be necessary, but can be used to call genes if somehow this was not done
+* [NCBI Genomes] Extract genomes if necessary
+* pfam_search.py: runs Pfam HMMs over called genes
+* pfam_tophit.py: identify top hits to Pfam families
+* tigrfam.py: run TIGRfam HMMs over called genes
+* tigrfam_tophit.py: identify top hits to TIGRfam families
+* metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
+* ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes 
+==> Need to run twice: once for SILVA and once for Greengenes
 		checkm_lineage_ms.py: calculate lineage-specific completeness and contamination estimates
-	2. create tables with metadata for all genomes:
-		metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu.gg_2013_08.tsv, metadata_ssu.silva_199_gg_taxa.tsv, and metadata_ssu_count.tsv tables
-	3. create NCBI specific metadata tables
-		ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_ar.tsv
-		ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_bac.tsv
-		ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_ar.tsv
-		ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_bac.tsv
-		
-		ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/2016_03_15/genbank/ ncbi_genbank_assembly_metadata.tsv
-		ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/2016_03_15/refseq/ ncbi_refseq_assembly_metadata.tsv
-	4. import metadata into database:
-		metadata_add_to_database.py: script must be run for each metadata table produced by metadata_create_tables.py
-			metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
-			metadata_add_to_database.py metadata_nt.tsv /srv/db/gtdb/metadata/metadata_nt.desc.tsv
-			metadata_add_to_database.py metadata_ssu.gg_2013_08.tsv /srv/db/gtdb/metadata/metadata_ssu.gg_2013_08.desc.tsv
-			metadata_add_to_database.py metadata_ssu.silva_199_gg_taxa.tsv /srv/db/gtdb/metadata/metadata_ssu.silva_199_gg_taxa.desc.tsv
-			metadata_add_to_database.py metadata_ssu_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
-			
-		add NCBI metadata:
-			metadata_add_to_database.py ncbi_summary.gb_ar.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
-			metadata_add_to_database.py ncbi_summary.gb_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
-			metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
-			metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
-			
-			metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
-			metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
-	5. import CheckM estimates:
-			./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv
+2. create tables with metadata for all genomes:
+* metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu.gg_2013_08.tsv, metadata_ssu.silva_199_gg_taxa.tsv, and metadata_ssu_count.tsv tables
+3. create NCBI specific metadata tables
+* ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_ar.tsv
+* ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_bac.tsv
+* ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_ar.tsv
+* ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_bac.tsv
+* ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/2016_03_15/genbank/ ncbi_genbank_assembly_metadata.tsv
+* ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/2016_03_15/refseq/ ncbi_refseq_assembly_metadata.tsv
+4. import metadata into database:
+* metadata_add_to_database.py: script must be run for each metadata table produced by metadata_create_tables.py
+* metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
+* metadata_add_to_database.py metadata_nt.tsv /srv/db/gtdb/metadata/metadata_nt.desc.tsv
+* metadata_add_to_database.py metadata_ssu.gg_2013_08.tsv /srv/db/gtdb/metadata/metadata_ssu.gg_2013_08.desc.tsv
+* metadata_add_to_database.py metadata_ssu.silva_199_gg_taxa.tsv /srv/db/gtdb/metadata/metadata_ssu.silva_199_gg_taxa.desc.tsv
+* metadata_add_to_database.py metadata_ssu_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
+5. add NCBI metadata:
+* metadata_add_to_database.py ncbi_summary.gb_ar.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
+* metadata_add_to_database.py ncbi_summary.gb_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
+* metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
+* metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv	
+* metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+* metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+6. import CheckM estimates:
+* ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv
 
 Generating 7-rank NCBI taxonomy:
 	0. In the directory: ./metadata/ncbi_<date>/ncbi/taxonomy
