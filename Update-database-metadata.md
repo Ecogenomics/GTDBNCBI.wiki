@@ -49,7 +49,8 @@ The quality of new genomes can be estimated with CheckM:
     * ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv
 
 ### Generate 7-rank NCBI taxonomy
-0. In the directory: ./metadata/ncbi_<date>/ncbi/taxonomy
+NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy:
+
 1. Download the latest NCBI taxonomy database:
     * ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
 2. Download the latest RefSeq and GenBank assembly data:
