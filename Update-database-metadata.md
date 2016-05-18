@@ -6,91 +6,95 @@ All scripts are in the scripts_dev directory.
 
 ### Metadata
 1. Generate any missing metadata:
-* [User Genomes] prodigal.py: should not be necessary, but can be used to call genes if somehow this was not done
-* [NCBI Genomes] Extract genomes if necessary
-* pfam_search.py: runs Pfam HMMs over called genes
-* pfam_tophit.py: identify top hits to Pfam families
-* tigrfam.py: run TIGRfam HMMs over called genes
-* tigrfam_tophit.py: identify top hits to TIGRfam families
-* metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
-* ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes 
-==> Need to run twice: once for SILVA and once for Greengenes
-		checkm_lineage_ms.py: calculate lineage-specific completeness and contamination estimates
+    * [User Genomes] prodigal.py: should not be necessary, but can be used to call genes if somehow this was not done
+    * [NCBI Genomes] Extract genomes if necessary
+    * pfam_search.py: runs Pfam HMMs over called genes
+    * pfam_tophit.py: identify top hits to Pfam families
+    * tigrfam.py: run TIGRfam HMMs over called genes
+    * tigrfam_tophit.py: identify top hits to TIGRfam families
+    * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
+    * ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes 
+        * Needs to run twice: once for SILVA and once for Greengenes
+    * checkm_lineage_ms.py: calculate lineage-specific completeness and contamination estimates
 2. create tables with metadata for all genomes:
-* metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu.gg_2013_08.tsv, metadata_ssu.silva_199_gg_taxa.tsv, and metadata_ssu_count.tsv tables
+    * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu.gg_2013_08.tsv, metadata_ssu.silva_199_gg_taxa.tsv, and metadata_ssu_count.tsv tables
 3. create NCBI specific metadata tables
-* ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_ar.tsv
-* ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_bac.tsv
-* ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_ar.tsv
-* ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_bac.tsv
-* ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/2016_03_15/genbank/ ncbi_genbank_assembly_metadata.tsv
-* ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/2016_03_15/refseq/ ncbi_refseq_assembly_metadata.tsv
+    * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_ar.tsv
+    * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_bac.tsv
+    * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_ar.tsv
+    * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_bac.tsv
+    * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/2016_03_15/genbank/ ncbi_genbank_assembly_metadata.tsv
+    * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/2016_03_15/refseq/ ncbi_refseq_assembly_metadata.tsv
 4. import metadata into database:
-* metadata_add_to_database.py: script must be run for each metadata table produced by metadata_create_tables.py
-* metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
-* metadata_add_to_database.py metadata_nt.tsv /srv/db/gtdb/metadata/metadata_nt.desc.tsv
-* metadata_add_to_database.py metadata_ssu.gg_2013_08.tsv /srv/db/gtdb/metadata/metadata_ssu.gg_2013_08.desc.tsv
-* metadata_add_to_database.py metadata_ssu.silva_199_gg_taxa.tsv /srv/db/gtdb/metadata/metadata_ssu.silva_199_gg_taxa.desc.tsv
-* metadata_add_to_database.py metadata_ssu_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
+    * metadata_add_to_database.py: script must be run for each metadata table produced by metadata_create_tables.py
+    * metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
+    * metadata_add_to_database.py metadata_nt.tsv /srv/db/gtdb/metadata/metadata_nt.desc.tsv
+    * metadata_add_to_database.py metadata_ssu.gg_2013_08.tsv /srv/db/gtdb/metadata/metadata_ssu.gg_2013_08.desc.tsv
+    * metadata_add_to_database.py metadata_ssu.silva_199_gg_taxa.tsv /srv/db/gtdb/metadata/metadata_ssu.silva_199_gg_taxa.desc.tsv
+    * metadata_add_to_database.py metadata_ssu_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
 5. add NCBI metadata:
-* metadata_add_to_database.py ncbi_summary.gb_ar.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
-* metadata_add_to_database.py ncbi_summary.gb_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
-* metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
-* metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv	
-* metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
-* metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
-6. import CheckM estimates:
-* ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv
+    * metadata_add_to_database.py ncbi_summary.gb_ar.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
+    * metadata_add_to_database.py ncbi_summary.gb_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
+    * metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
+    * metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv	
+    * metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+    * metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
 
-Generating 7-rank NCBI taxonomy:
-	0. In the directory: ./metadata/ncbi_<date>/ncbi/taxonomy
-	1. Download the latest NCBI taxonomy database:
-		ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
-	2. Download the latest RefSeq and GenBank assembly data:
-		ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/assembly_summary_refseq.txt
-		ftp://ftp.ncbi.nlm.nih.gov/genomes/genbank/assembly_summary_genbank.txt
-	3. Run the ncbi_taxonomy.py script to create an NCBI taxonomy file:
-		ncbi_taxonomy.py . assembly_summary_refseq.txt ncbi_taxonomy_refseq.tsv
-		ncbi_taxonomy.py . assembly_summary_genbank.txt ncbi_taxonomy_genbank.tsv
-		cat ncbi_taxonomy_refseq.tsv ncbi_taxonomy_genbank.tsv > ncbi_taxonomy.tsv
-	4. Convert this to a standard 7-rank taxonomy with the ncbi_standardized_taxonomy.py script:
-		ncbi_standardized_taxonomy.py ncbi_taxonomy.tsv ncbi_taxonomy.consistent.tsv ncbi_taxonomy.inconsistent.tsv
-	5. Add to database:
-		ncbi_add_taxonomy_to_database.py ncbi_taxonomy.consistent.tsv --genome_list gtdb_metadata.tsv
-		
-NCBI type strains:
-	1. Run ncbi_type_strains.py
-	2. Run ncbi_type_strain_metadata_table.py
-	3. Add to database:
-		./metadata_add_to_database.py ncbi_type_strain_table.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+### Estimate genome quality
+The quality of new genomes can be estimated with CheckM:
 
-Scrape LPSN:
-	1. Follow instructions at: http://wiki.ecogenomic.org/doku.php?id=gtdblite_static_files
-		
-Produce rough draft of GTDB taxonomy covering all genomes previously in GTDB:
-	1. Infer tree over all genomes meeting default filtering criteria in previous GTDB
-	2. Apply most recent GTDB taxonomy with tax2tree
-	3. Propogate tax2tree taxonomy back into GTDB database (see "update_gtdb_taxonomy.txt")
-	4. Run genometreetk propagate to assign clustered genomes a taxonomy string
-	    ==> This ensures all genomes passing the filtering criteria in the GTDB will have a taxonomy string
-	5. This taxonomy is "rough", but is useful to guide selection of representatives (see below)
-		
-Representative genomes:
-	Currently, representative genomes are being select among the RefSeq genomes.
-		1. Dump the metadata for all genomes in the GTDB using "gtdb metadata export"
-		2. Update path/files specified in genometreetk.cfg of the GenomeTreeTk.
-		3. Run genometreetk refseq_reps command => refseq_representatives.tsv
-		
-	GenBank and user genomes should then be assigned to representatives based 
-	on AAI to either the canonical bacterial or archaeal alignment.
-		1. Dump archaeal and bacterial alignments for NCBI genomes and User genomes meeting filtering criteria:
-			gtdb -t 32 tree create --all_genomes --marker_set_ids 1 --output ./bacteria  --no_alignment --no_tree --quality_threshold 20 --completeness_threshold 0 --contamination_threshold 10 --min_perc_aa 0 --min_perc_taxa 0
-			gtdb -t 32 tree create --all_genomes --marker_set_ids 2 --output ./archaea --no_alignment --no_tree --quality_threshold 20 --completeness_threshold 0 --contamination_threshold 10 --min_perc_aa 0 --min_perc_taxa 0
-		2. 
-		3. genometreetk aai_cluster -c 48 ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa gtdb_reps.tsv gtdb_metadata.tsv gtdb_clusters.tsv
+1. estimate genome quality:
+    * ?
+2. import CheckM estimates:
+    * ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv
 
-	Representative genomes can be added to the GTDB with:
-		metadata_add_representatives_to_database.py gtdb_metadata.tsv gtdb_clusters.tsv
+### Generate 7-rank NCBI taxonomy
+0. In the directory: ./metadata/ncbi_<date>/ncbi/taxonomy
+1. Download the latest NCBI taxonomy database:
+    * ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
+2. Download the latest RefSeq and GenBank assembly data:
+    * ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/assembly_summary_refseq.txt
+    * ftp://ftp.ncbi.nlm.nih.gov/genomes/genbank/assembly_summary_genbank.txt
+3. Run the ncbi_taxonomy.py script to create an NCBI taxonomy file:
+    * ncbi_taxonomy.py . assembly_summary_refseq.txt ncbi_taxonomy_refseq.tsv
+    * ncbi_taxonomy.py . assembly_summary_genbank.txt ncbi_taxonomy_genbank.tsv
+    * cat ncbi_taxonomy_refseq.tsv ncbi_taxonomy_genbank.tsv > ncbi_taxonomy.tsv
+4. Convert this to a standard 7-rank taxonomy with the ncbi_standardized_taxonomy.py script:
+    * ncbi_standardized_taxonomy.py ncbi_taxonomy.tsv ncbi_taxonomy.consistent.tsv ncbi_taxonomy.inconsistent.tsv
+5. Add to database:
+    * ncbi_add_taxonomy_to_database.py ncbi_taxonomy.consistent.tsv --genome_list gtdb_metadata.tsv
 		
-Create GTDB SSU database
-	1. genometreetk ssu_tree
+### NCBI type strains:
+1. Run ncbi_type_strains.py
+2. Run ncbi_type_strain_metadata_table.py
+3. Add to database:
+    * ./metadata_add_to_database.py ncbi_type_strain_table.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+
+### Scrape LPSN:
+1. Follow instructions at: http://wiki.ecogenomic.org/doku.php?id=gtdblite_static_files
+		
+### Produce rough draft of GTDB taxonomy covering all genomes previously in GTDB:
+1. Infer tree over all genomes meeting default filtering criteria in previous GTDB
+2. Apply most recent GTDB taxonomy with tax2tree
+3. Propogate tax2tree taxonomy back into GTDB database (see "update_gtdb_taxonomy.txt")
+4. Run genometreetk propagate to assign clustered genomes a taxonomy string
+    * This ensures all genomes passing the filtering criteria in the GTDB will have a taxonomy string
+5. This taxonomy is "rough", but is useful to guide selection of representatives (see below)
+		
+### Representative genomes:
+Initial GTDB representative genomes are being selected from RefSeq reference or representative genomes.
+1. Dump the metadata for all genomes in the GTDB using "gtdb metadata export"
+2. Update path/files specified in genometreetk.cfg of the GenomeTreeTk.
+3. Run genometreetk refseq_reps command => refseq_representatives.tsv
+		
+GenBank and User genomes should then be assigned to representatives based on AAI to either the canonical bacterial or archaeal alignment.
+1. Dump archaeal and bacterial alignments for NCBI genomes and User genomes meeting filtering criteria:
+    * gtdb -t 32 tree create --all_genomes --marker_set_ids 1 --output ./bacteria  --no_alignment --no_tree --quality_threshold 20 --completeness_threshold 0 --contamination_threshold 10 --min_perc_aa 0 --min_perc_taxa 0
+    * gtdb -t 32 tree create --all_genomes --marker_set_ids 2 --output ./archaea --no_alignment --no_tree --quality_threshold 20 --completeness_threshold 0 --contamination_threshold 10 --min_perc_aa 0 --min_perc_taxa 0	
+2. genometreetk aai_cluster -c 48 ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa gtdb_reps.tsv gtdb_metadata.tsv gtdb_clusters.tsv
+
+Representative genomes can be added to the GTDB with:
+1. metadata_add_representatives_to_database.py gtdb_metadata.tsv gtdb_clusters.tsv
+		
+### Create GTDB SSU tree
+1. genometreetk ssu_tree
