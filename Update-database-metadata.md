@@ -15,7 +15,7 @@ The quality of new genomes can be estimated with CheckM. Estimates should be put
 
 1. estimate genome quality for new genomes in RefSeq and GenBank:
     * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/refseq/archaea/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./refseq/archaea -c 32
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/refseq/bacteria/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./refseq/bacteria-c 32
+    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/refseq/bacteria/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./refseq/bacteria -c 32
     * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/genbank/archaea/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./genbank/archaea -c 32
     * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/genbank/bacteria/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./genbank/bacteria -c 32
 2. import CheckM estimates:
