@@ -4,6 +4,10 @@ Ideally, metadata would only be generated when required, but it some cases it is
 
 All scripts are in the scripts_dev directory.
 
+### Call genes on GenBank genomes
+Some genomes within GenBank do not have called genes. For these genomes, we call and annotate genes with Prokka:
+1. 
+
 ### Estimate genome quality
 The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
 
