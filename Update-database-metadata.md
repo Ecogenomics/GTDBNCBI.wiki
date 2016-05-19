@@ -5,13 +5,13 @@ Ideally, metadata would only be generated when required, but it some cases it is
 All scripts are in the scripts_dev directory.
 
 ### Estimate genome quality
-The quality of new genomes can be estimated with CheckM:
+The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
 
 1. estimate genome quality for new genomes in RefSeq and GenBank:
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/refseq/archaea/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log archaea -c 32
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/refseq/bacteria/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log bacteria-c 32
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/genbank/archaea/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log archaea -c 32
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/genbank/bacteria/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log bacteria -c 32
+    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/refseq/archaea/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./refseq/archaea -c 32
+    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/refseq/bacteria/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./refseq/bacteria-c 32
+    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/genbank/archaea/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./genbank/archaea -c 32
+    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/genbank/bacteria/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./genbank/bacteria -c 32
 2. import CheckM estimates:
     * ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv
 
