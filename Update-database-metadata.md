@@ -23,8 +23,6 @@ The quality of new genomes can be estimated with CheckM. Estimates should be put
 
 ### Metadata
 1. Generate any missing metadata:
-    * [User Genomes] prodigal.py: should not be necessary, but can be used to call genes if somehow this was not done
-    * [NCBI Genomes] Extract genomes if necessary
     * pfam_search.py: runs Pfam HMMs over called genes
     * pfam_tophit.py: identify top hits to Pfam families
     * tigrfam.py: run TIGRfam HMMs over called genes
