@@ -34,7 +34,6 @@ PIERRE PLEASE FILL THIS IN!
     * tigrfam_tophit.py: identify top hits to TIGRfam families
     * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
     * ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes 
-        * Needs to run twice: once for SILVA and once for Greengenes
 3. create tables with metadata for all genomes:
     * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu.gg_2013_08.tsv, metadata_ssu.silva_199_gg_taxa.tsv, and metadata_ssu_count.tsv tables
 4. create NCBI specific metadata tables
