@@ -22,7 +22,19 @@ The quality of new genomes can be estimated with CheckM. Estimates should be put
 
 ### Add new genomes to the DB
 
-PIERRE PLEASE FILL THIS IN!
+With the CheckM profile generated, new and updated genomes can be pushed to the database.
+
+1.create a duplicate of the current database in PostgresQL:
+    * CREATE DATABASE <database_name> (ie database_name = gtdb_release76)
+2.populate the new created database with the data from the previous version (ie gtdb_release75):
+    * pg_dump -h <hostname> -p <port> -U <user> gtdb_release75 -f ~/pg_dumps/gtdb_release75_duplicate.sql
+    * psql -h <hostname> -p <port> -U <user> -d gtdb_release76 -f ~/pg_dumps/gtdb_release75_duplicate.sql
+
+3. In script_devs/ncbi_ftp_update/database_configuration folder, modify the [ConfigFTPUpdate](https://github.com/Ecogenomics/GTDBNCBI/blob/master/scripts_dev/ncbi_ftp_update/database_configuration/ConfigFTPUpdateTemplate.py) file to point to the new database:
+    * GTDB_DB_NAME = "gtdb_release76"
+4. In script_devs/ncbi_ftp_update folder:
+    * python update_database.py --checkm_profile_new_genomes path/to/checkm.profiles.tsv --genome_dirs_file /srv/db/gtdb/genomes/ncbi/2016_02_26/refseq/genome_dirs.tsv --ftp_download_date 2016-01-23 --database refseq
+    * python update_database.py --checkm_profile_new_genomes path/to/checkm.profiles.tsv --genome_dirs_file /srv/db/gtdb/genomes/ncbi/2016_02_26/genbank/genome_dirs.tsv --ftp_download_date 2016-01-23 --database genbank
 
 ### Metadata
 1. import CheckM estimates:
