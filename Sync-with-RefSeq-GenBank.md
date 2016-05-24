@@ -37,7 +37,7 @@ List all records in the new Refseq folder
 ```
 scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/release76/refseq/ /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv 
 ```
-Update genbank
+Update Genbank folder
 ```
 python update_genbank_from_ftp_files.py
   --ftp_genbank_directory /srv/db/ncbi/from_ftp/genomes/genbank/
@@ -46,7 +46,9 @@ python update_genbank_from_ftp_files.py
   --old_genbank_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release75/genbank/genome_dirs.tsv
   --new_refseq_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv
 ```
-            
+
+For the next steps of the update, go to * [[Update database metadata]]
+
 we need to run the checkm and  metadata
      Once the metadata are generated:
      	> python update_database.py 
@@ -60,7 +62,7 @@ we need to run the checkm and  metadata
 
 *_How update_refseq_from_ftp.py works:_
 
-	_- for each domain:_
+_- for each domain:_
 		_- we list the Refseq records present in the FTP folder (they have to be qualified as latest)_
 		_- we list the Refseq records present in the previous GTDB folder_
 		_- if a genome is present in the FTP list but not in the old GTDB list:_
