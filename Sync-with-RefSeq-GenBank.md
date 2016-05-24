@@ -58,32 +58,32 @@ python update_genbank_from_ftp_files.py
 
 		
 
-How update_refseq_from_ftp.py works:
+*_How update_refseq_from_ftp.py works:_
 
-	- for each domain:
-		- we list the Refseq records present in the FTP folder (they have to be qualified as latest)
-		- we list the Refseq records present in the previous GTDB folder
-		- if a genome is present in the FTP list but not in the old GTDB list:
-			We add the genome folder to the new gtdb folder
-			TODO: Check if the new genome is actually a new version of an existing genome and replace the old one by this new one
-		- if a genome is not present in the FTP 
-			We delete the genome from GTDB
-			We modify the lists having the deleted genomes.
-		if the genomes is present in both FTP and old GTDB:
-			We compare the checksum file of the 2 folder
-			If the checksum of the genomic.fna.gz and/or protein.faa.gz files are different:
-				-We copy the FTP folder to the new GTDB folder
-				-We unzip all gz file in the new GTDB folder
-				-We update the sha sizes in the GTDB 
-			If checksum of the genomic.fna.gz and/or protein.faa.gz files are the same:
-				-We copy the old GTDB folder to the new GTDB folder
-				-We compare the genbank files between the GTDB folder and FTP folder:
-				If there is a change:
-					We copy the genbank files from FTP that are different from the GTDB folder
-					We copy the checksum files from FTP
-				-We compare the report files between the GTDB folder and FTP folder:
-				If there is a change:
-					We copy the report files from FTP that are different from the GTDB folder
+	_- for each domain:_
+		_- we list the Refseq records present in the FTP folder (they have to be qualified as latest)_
+		_- we list the Refseq records present in the previous GTDB folder_
+		_- if a genome is present in the FTP list but not in the old GTDB list:_
+			_We add the genome folder to the new gtdb folder_
+			_TODO: Check if the new genome is actually a new version of an existing genome and replace the old one by this new one_
+		_- if a genome is not present in the FTP _
+			_We delete the genome from GTDB_
+			_We modify the lists having the deleted genomes._
+		_if the genomes is present in both FTP and old GTDB:_
+			_We compare the checksum file of the 2 folder_
+			_If the checksum of the genomic.fna.gz and/or protein.faa.gz files are different:_
+				_-We copy the FTP folder to the new GTDB folder_
+				_-We unzip all gz file in the new GTDB folder_
+				_-We update the sha sizes in the GTDB _
+			_If checksum of the genomic.fna.gz and/or protein.faa.gz files are the same:_
+				_-We copy the old GTDB folder to the new GTDB folder_
+				_-We compare the genbank files between the GTDB folder and FTP folder:_
+				_If there is a change:_
+					_We copy the genbank files from FTP that are different from the GTDB folder_
+					_We copy the checksum files from FTP_
+				_-We compare the report files between the GTDB folder and FTP folder:_
+				_If there is a change:_
+					_We copy the report files from FTP that are different from the GTDB folder_
 					
 How update_database.py works:
 There is 3 files listing the records:
@@ -113,12 +113,5 @@ Here are the cases:
         -Basically this test need to be done to all records that are not part of the 4 first tests.
         
         
-					
-					
-Genomes are added through the INSERT command  in the genome table.
-No Metadata is generated at this stage. Metadata are generated later.
 
-GCA_000220355.1 (Candidatus Nanosalinarum) 
-GCA_000220375.1 (Candidatus Nanosalina)
-GCA_000364885.1
 			
