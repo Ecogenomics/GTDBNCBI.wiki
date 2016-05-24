@@ -47,7 +47,7 @@ python update_genbank_from_ftp_files.py
   --new_refseq_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv
 ```
             
-     we need to run the checkm and  metadata
+we need to run the checkm and  metadata
      Once the metadata are generated:
      	> python update_database.py 
      		--checkm_profile_new_genomes path/to/checkm.profiles.tsv 
