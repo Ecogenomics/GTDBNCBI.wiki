@@ -25,7 +25,7 @@ The quality of new genomes can be estimated with CheckM. Estimates should be put
 With the CheckM profile generated, new and updated genomes can be pushed to the database.
 
 1. Create a duplicate of the current database in PostgresQL:
-    * CREATE DATABASE <database_name> (ie database_name = gtdb_release76)
+    * CREATE DATABASE << database_name >> (ie database_name = gtdb_release76)
 2. Populate the new created database with the data from the previous version (ie gtdb_release75):
     * pg_dump -h <hostname> -p <port> -U <user> gtdb_release75 -f ~/pg_dumps/gtdb_release75_duplicate.sql
     * psql -h <hostname> -p <port> -U <user> -d gtdb_release76 -f ~/pg_dumps/gtdb_release75_duplicate.sql
