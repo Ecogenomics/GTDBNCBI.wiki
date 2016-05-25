@@ -32,8 +32,8 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
 3. In script_devs/ncbi_ftp_update/database_configuration folder, modify the [ConfigFTPUpdate](https://github.com/Ecogenomics/GTDBNCBI/blob/master/scripts_dev/ncbi_ftp_update/database_configuration/ConfigFTPUpdateTemplate.py) file to point to the new database:
     * GTDB_DB_NAME = "gtdb_release76"
 4. In script_devs/ncbi_ftp_update folder:
-    * python update_database.py --checkm_profile_new_genomes path/to/checkm.profiles.tsv --genome_dirs_file /srv/db/gtdb/genomes/ncbi/2016_02_26/refseq/genome_dirs.tsv --ftp_download_date 2016-01-23 --database refseq
-    * python update_database.py --checkm_profile_new_genomes path/to/checkm.profiles.tsv --genome_dirs_file /srv/db/gtdb/genomes/ncbi/2016_02_26/genbank/genome_dirs.tsv --ftp_download_date 2016-01-23 --database genbank
+    * python update_database.py --checkm_profile_new_genomes /srv/whitlam/bio/db/gtdb/metadata/release76/checkm/checkm.profiles.tsv --genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv --ftp_download_date 2016-05-17 --database refseq
+    * python update_database.py --checkm_profile_new_genomes /srv/whitlam/bio/db/gtdb/metadata/release76/checkm/checkm.profiles.tsv --genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/genbank/genome_dirs.tsv --ftp_download_date 2016-05-17 --database genbank
 
 ### Metadata
 1. import CheckM estimates:
