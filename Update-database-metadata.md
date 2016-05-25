@@ -121,7 +121,7 @@ Representative genomes can be added to the GTDB with:
 ### Create GTDB SSU tree
 1. genometreetk ssu_tree
 
-
+====================================================================================================================
 *_How update_database.py works:_
 
 There are 3 files listing the records:
