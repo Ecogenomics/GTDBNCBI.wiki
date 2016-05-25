@@ -81,34 +81,7 @@ For the next steps of the update, go to [[Update database metadata]]
              * Compare the report files between the GTDB folder and FTP folder:
              * If there is a change:
                  * Copy the report files from FTP that are different from the GTDB folder
-					
-How update_database.py works:
-There is 3 files listing the records:
-        dict_existing_records = that get all records present in GTDB
-        list_checkm_records = that get all records present in the new Checkm File ( All new genomes)
-        genome_dirs_dict = that get all records present in the latest GTDB folder ( from genome_dirs.tsv)
-
-Here are the cases:
-    1-new genomes:
-        -present in list_checkm_records but not in dict_existing_records
-        - all info(genomes,path,sha256....) are inserted
-    2- new version of the genomes:
-        -present in list_checkm_records and previous version in dict_existing_records
-        - all info are updated ( Do we want to track this to warn users having those genomes in some lists? )
-    3- existing genomes present in list_checkm_records:
-       - this means that the protein.faa file has changed
-       - all info are updated
-    4-missing genomes:
-        -present in dict_existing_records  but not in genome_dirs_dict
-        -we track this to warn users having those genomes in some lists
-        -all info are removed
-    5- existing genomes not present in list_checkm_records:
-        -This is a bit trickier.
-        - Those genomes are not new and do not have new pretein.faa file.
-        -But it can happen that they have been moved to another specie/genus or even higher ( maybe).
-        -So the path need to be check to see if this is the same folder. If so file_path is updated
-        -Basically this test need to be done to all records that are not part of the 4 first tests.
-        
+					  
         
 
 			
