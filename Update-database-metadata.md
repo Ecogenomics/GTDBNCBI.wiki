@@ -86,9 +86,13 @@ NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<release#>/n
     * ncbi_add_taxonomy_to_database.py ncbi_taxonomy.consistent.tsv --genome_list gtdb_metadata.tsv
 		
 ### NCBI type strains
-1. Run ncbi_type_strains.py
-2. Run ncbi_type_strain_metadata_table.py
-3. Add to database:
+1. Identify type strains in NCBI taxonomy:
+    * ncbi_type_strains.py
+2. Get metadata for GTDB genomes: 
+    * gtdb metadata export --output gtdb_metadata.tsv
+3. Generate table indicating type stains:
+    * ncbi_type_strain_metadata_table.py gtdb_metadata.tsv
+4. Add to database:
     * ./metadata_add_to_database.py ncbi_type_strain_table.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
 
 ### Scrape LPSN
