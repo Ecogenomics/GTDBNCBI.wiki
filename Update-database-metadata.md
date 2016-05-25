@@ -85,16 +85,16 @@ NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<release#>/n
 5. Add to database:
     * ncbi_add_taxonomy_to_database.py ncbi_taxonomy.consistent.tsv --genome_list gtdb_metadata.tsv
 		
-### NCBI type strains:
+### NCBI type strains
 1. Run ncbi_type_strains.py
 2. Run ncbi_type_strain_metadata_table.py
 3. Add to database:
     * ./metadata_add_to_database.py ncbi_type_strain_table.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
 
-### Scrape LPSN:
+### Scrape LPSN
 1. Follow instructions at: http://wiki.ecogenomic.org/doku.php?id=gtdblite_static_files
 			
-### Representative genomes:
+### Representative genomes
 Initial GTDB representative genomes are being selected from RefSeq reference or representative genomes.
 
 1. Dump the metadata for all genomes in the GTDB using "gtdb metadata export"
