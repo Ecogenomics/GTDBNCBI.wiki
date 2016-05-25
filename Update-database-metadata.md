@@ -14,10 +14,10 @@ Some genomes within GenBank do not have called genes. For these genomes, we call
 The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
 
 1. estimate genome quality for new genomes in RefSeq and GenBank:
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/refseq/archaea/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./refseq/archaea -c 32
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/refseq/bacteria/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./refseq/bacteria -c 32
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/genbank/archaea/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./genbank/archaea -c 32
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release76/genbank/bacteria/ /srv/db/gtdb/genomes/ncbi/release76/refseq/report_gcf.log ./genbank/bacteria -c 32
+    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/refseq/archaea/ /srv/db/gtdb/genomes/ncbi/release#/refseq/report_gcf.log ./refseq/archaea -c 32
+    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/refseq/bacteria/ /srv/db/gtdb/genomes/ncbi/release#/refseq/report_gcf.log ./refseq/bacteria -c 32
+    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/genbank/archaea/ /srv/db/gtdb/genomes/ncbi/release#/refseq/report_gcf.log ./genbank/archaea -c 32
+    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/genbank/bacteria/ /srv/db/gtdb/genomes/ncbi/release#/refseq/report_gcf.log ./genbank/bacteria -c 32
 
 
 ### Add new genomes to the DB
