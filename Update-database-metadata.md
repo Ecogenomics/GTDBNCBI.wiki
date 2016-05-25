@@ -52,8 +52,8 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
     * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_bac.tsv
     * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_ar.tsv
     * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_bac.tsv
-    * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/2016_03_15/genbank/ ncbi_genbank_assembly_metadata.tsv
-    * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/2016_03_15/refseq/ ncbi_refseq_assembly_metadata.tsv
+    * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/<release#>/genbank/ ncbi_genbank_assembly_metadata.tsv
+    * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/<release#>/refseq/ ncbi_refseq_assembly_metadata.tsv
 5. import metadata into database:
     * metadata_add_to_database.py: script must be run for each metadata table produced by metadata_create_tables.py
     * metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
@@ -148,4 +148,3 @@ There are 3 files listing the records:
         * But it can happen that they have been moved to another specie/genus or even higher.
         * So the path need to be check to see if this is the same folder. If so file_path is updated
         * Basically this test need to be done to all records that are not part of the 4 first tests.
-
