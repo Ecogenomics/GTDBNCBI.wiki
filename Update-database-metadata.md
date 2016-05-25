@@ -93,28 +93,23 @@ NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<release#>/n
 
 ### Scrape LPSN:
 1. Follow instructions at: http://wiki.ecogenomic.org/doku.php?id=gtdblite_static_files
-		
-### Produce rough draft of GTDB taxonomy covering all genomes previously in GTDB:
-1. Infer tree over all genomes meeting default filtering criteria in previous GTDB
-2. Apply most recent GTDB taxonomy with tax2tree
-3. Propogate tax2tree taxonomy back into GTDB database (see "update_gtdb_taxonomy.txt")
-4. Run genometreetk propagate to assign clustered genomes a taxonomy string
-    * This ensures all genomes passing the filtering criteria in the GTDB will have a taxonomy string
-5. This taxonomy is "rough", but is useful to guide selection of representatives (see below)
-		
+			
 ### Representative genomes:
 Initial GTDB representative genomes are being selected from RefSeq reference or representative genomes.
+
 1. Dump the metadata for all genomes in the GTDB using "gtdb metadata export"
 2. Update path/files specified in genometreetk.cfg of the GenomeTreeTk.
 3. Run genometreetk refseq_reps command => refseq_representatives.tsv
 		
 GenBank and User genomes should then be assigned to representatives based on AAI to either the canonical bacterial or archaeal alignment.
+
 1. Dump archaeal and bacterial alignments for NCBI genomes and User genomes meeting filtering criteria:
     * gtdb -t 32 tree create --all_genomes --marker_set_ids 1 --output ./bacteria  --no_alignment --no_tree --quality_threshold 20 --completeness_threshold 0 --contamination_threshold 10 --min_perc_aa 0 --min_perc_taxa 0
     * gtdb -t 32 tree create --all_genomes --marker_set_ids 2 --output ./archaea --no_alignment --no_tree --quality_threshold 20 --completeness_threshold 0 --contamination_threshold 10 --min_perc_aa 0 --min_perc_taxa 0	
 2. genometreetk aai_cluster -c 48 ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa gtdb_reps.tsv gtdb_metadata.tsv gtdb_clusters.tsv
 
 Representative genomes can be added to the GTDB with:
+
 1. metadata_add_representatives_to_database.py gtdb_metadata.tsv gtdb_clusters.tsv
 		
 ### Create GTDB SSU tree
