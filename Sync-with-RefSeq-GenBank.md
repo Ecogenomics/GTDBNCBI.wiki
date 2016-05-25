@@ -58,30 +58,29 @@ For the next steps of the update, go to [[Update database metadata]]
 
 * For each domain:
     * List the Refseq records present in the FTP folder (they have to be qualified as latest)
-    * list the Refseq records present in the previous GTDB folder
+    * List the Refseq records present in the previous GTDB folder
     * If a genome is present in the FTP list but not in the old GTDB list:
         * Add the genome folder to the new gtdb folder
     * If the new genome is actually a new version of an existing genome:
         * Replace the old one by this new one
     * If a genome is not present in the FTP:
-
-			_We delete the genome from GTDB_
-			_We modify the lists having the deleted genomes._
-		_if the genomes is present in both FTP and old GTDB:_
-			_We compare the checksum file of the 2 folder_
-			_If the checksum of the genomic.fna.gz and/or protein.faa.gz files are different:_
-				_-We copy the FTP folder to the new GTDB folder_
-				_-We unzip all gz file in the new GTDB folder_
-				_-We update the sha sizes in the GTDB _
-			_If checksum of the genomic.fna.gz and/or protein.faa.gz files are the same:_
-				_-We copy the old GTDB folder to the new GTDB folder_
-				_-We compare the genbank files between the GTDB folder and FTP folder:_
-				_If there is a change:_
-					_We copy the genbank files from FTP that are different from the GTDB folder_
-					_We copy the checksum files from FTP_
-				_-We compare the report files between the GTDB folder and FTP folder:_
-				_If there is a change:_
-					_We copy the report files from FTP that are different from the GTDB folder_
+        * Delete the genome from GTDB
+        * Modify the lists having the deleted genomes.
+    * If the genomes is present in both FTP and old GTDB:
+        * Compare the checksum file of the 2 folder
+        * If the checksum of the genomic.fna.gz and/or protein.faa.gz files are different:
+            * Copy the FTP folder to the new GTDB folder
+            * Unzip all gz file in the new GTDB folder
+            * Update the sha sizes in the GTDB
+        * If checksum of the genomic.fna.gz and/or protein.faa.gz files are the same:
+            * Copy the old GTDB folder to the new GTDB folder
+            * Compare the genbank files between the GTDB folder and FTP folder:
+            * If there is a change:
+                 * Copy the genbank files from FTP that are different from the GTDB folder
+                 * Copy the checksum files from FTP
+             * Compare the report files between the GTDB folder and FTP folder:
+             * If there is a change:
+                 * Copy the report files from FTP that are different from the GTDB folder
 					
 How update_database.py works:
 There is 3 files listing the records:
