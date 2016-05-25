@@ -56,14 +56,14 @@ For the next steps of the update, go to [[Update database metadata]]
 
 *_How update_refseq_from_ftp.py works:_
 
-* - For each domain:
-    * List the Refseq records present in the FTP folder (they have to be qualified as latest)_
-    _- we list the Refseq records present in the previous GTDB folder_
-    _- if a genome is present in the FTP list but not in the old GTDB list:_
-        _We add the genome folder to the new gtdb folder_
-    _if the new genome is actually a new version of an existing genome:
-        _replace the old one by this new one_
-    _- if a genome is not present in the FTP _
+* For each domain:
+    * List the Refseq records present in the FTP folder (they have to be qualified as latest)
+    * list the Refseq records present in the previous GTDB folder
+    * If a genome is present in the FTP list but not in the old GTDB list:
+        * Add the genome folder to the new gtdb folder
+    * If the new genome is actually a new version of an existing genome:
+        * Replace the old one by this new one
+    * If a genome is not present in the FTP:
 
 			_We delete the genome from GTDB_
 			_We modify the lists having the deleted genomes._
