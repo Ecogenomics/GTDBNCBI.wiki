@@ -15,7 +15,7 @@
 
 _How exception creation works:_
 
-There is 2 Filter in the exception pipeline:
+There is 2 filters in the exception pipeline:
 
 1. First Filter 
     * Select genomes with Completeness >60 % and Contamination < 15% and Quality_Threshold > 30 % and with an NCBI taxonomy string.
