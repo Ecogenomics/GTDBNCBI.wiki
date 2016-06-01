@@ -99,6 +99,11 @@ NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<release#>/n
 
 ### Scrape LPSN
 1. Follow instructions at: http://wiki.ecogenomic.org/doku.php?id=gtdblite_static_files
+2. Parse lpsn_parser output to generate 3 processed output files (lpsn_genera,lpsn_species,lpsn_strains):
+    * metadata_lpsn.py lpsn_parser_file output_directory
+3. Insert LPSN metadata into GTDB:
+    * Change database in ConfigLPSNUPdate.py file to poin to new database
+    * lpsn_to_database.py --lpsn_dir directory/to/lpsn/files
 			
 ### Representative genomes
 Initial GTDB representative genomes are being selected from RefSeq reference or representative genomes.
