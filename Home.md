@@ -3,7 +3,7 @@ Welcome to the GTDB wiki! This wiki contains information for developers.
 Updating to a new release of RefSeq/GenBank:
 * [[Sync with RefSeq/GenBank]]
 * [[Update database metadata]]
-* Generate new exception lists
+* [[Generate new exception lists]]
 * Update ACE wiki with new exception list numbers and any new features
 
 Other guides:
