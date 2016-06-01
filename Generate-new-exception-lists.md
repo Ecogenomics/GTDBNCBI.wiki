@@ -13,8 +13,10 @@
 
 =========================================================
 
-How exception creation works:
+_How exception creation works:_
+
 There is 2 Filter in the exception pipeline:
+
 1. First Filter 
     * Select genomes with Completeness >60 % and Contamination < 15% and Quality_Threshold > 30 % and with an NCBI taxonomy string.
     * For the selected genomes pick genomes where the order rank is not part of order ranks present in the set of genomes passing the normal filter (Completeness >60 & contamination < 10 & QT>60)
