@@ -44,7 +44,8 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
     * tigrfam.py: run TIGRfam HMMs over called genes
     * tigrfam_tophit.py: identify top hits to TIGRfam families
     * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
-    * ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes 
+    * ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes
+    * metadata_generate_prokka_info.py: generate metadata regarding NCBI called genes
 3. create tables with metadata for all genomes:
     * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu.gg_2013_08.tsv, metadata_ssu.silva_199_gg_taxa.tsv, and metadata_ssu_count.tsv tables
 4. create NCBI specific metadata tables
@@ -67,6 +68,7 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
     * metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv	
     * metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
     * metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+    * metadata_add_to_database.py ncbi_prokka.tsv srv/db/gtdb/metadata/metadata_prokka.desc.tsv
 
 ### Generate 7-rank NCBI taxonomy
 NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy:
