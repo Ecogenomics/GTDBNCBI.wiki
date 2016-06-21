@@ -108,16 +108,18 @@ NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<release#>/n
 ### Representative genomes
 Initial GTDB representative genomes are being selected from RefSeq reference or representative genomes.
 
-1. Dump the metadata for all genomes in the GTDB using "gtdb metadata export"
+1. Export metadata for all genomes in the GTDB:
+    * gtdb metadata export --output gtdb_metadata.csv
 2. Update path/files specified in genometreetk.cfg of the GenomeTreeTk.
-3. Run genometreetk refseq_reps command => refseq_representatives.tsv
+3. Select initial set of representative genomes from RefSeq:
+    * genometreetk refseq_reps gtdb_metadata.csv refseq_reps.tsv
 		
 GenBank and User genomes should then be assigned to representatives based on AAI to either the canonical bacterial or archaeal alignment.
 
-1. Dump archaeal and bacterial alignments for NCBI and User genomes meeting filtering criteria:
+1. Export canonical archaeal and bacterial alignments for genomes:
     * gtdb -t 32 tree create --all_genomes --marker_set_ids 1 --output ./bacteria  --no_alignment --no_tree --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --min_perc_aa -1 --min_perc_taxa -1 --consensus -1
     * gtdb -t 32 tree create --all_genomes --marker_set_ids 2 --output ./archaea --no_alignment --no_tree --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --min_perc_aa -1 --min_perc_taxa -1 --consensus -1
-2. Elect additional representatives from GenBank and User genomes:
+2. Select additional representatives from GenBank and User genomes:
     * genometreetk reps ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa
 2. Cluster remaining genomes to representatives:
     * gtdb genometreetk aai_cluster -c 48 ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa gtdb_reps.tsv gtdb_metadata.tsv gtdb_clusters.tsv
