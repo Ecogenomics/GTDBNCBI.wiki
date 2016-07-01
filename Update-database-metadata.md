@@ -120,7 +120,7 @@ GenBank and User genomes should then be assigned to representatives based on AAI
     * gtdb -t 32 tree create --all_genomes --marker_set_ids 1 --output ./bacteria  --no_alignment --no_tree --quality_threshold 20 --completeness_threshold 20 --contamination_threshold 100 --min_perc_aa -1 --min_perc_taxa -1 --consensus -1
     * gtdb -t 32 tree create --all_genomes --marker_set_ids 2 --output ./archaea --no_alignment --no_tree --quality_threshold 20 --completeness_threshold 20 --contamination_threshold 100 --min_perc_aa -1 --min_perc_taxa -1 --consensus -1
 2. Select additional representatives from GenBank and User genomes:
-    * genometreetk reps ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa
+    * genometreetk reps ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa refseq_reps.tsv gtdb_metadata.csv reps.tsv
 2. Cluster remaining genomes to representatives:
     * gtdb genometreetk aai_cluster -c 48 ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa gtdb_reps.tsv gtdb_metadata.tsv gtdb_clusters.tsv
 
