@@ -122,7 +122,7 @@ GenBank and User genomes should then be assigned to representatives based on AAI
 2. Select additional representatives from GenBank and User genomes:
     * genometreetk reps ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa refseq_reps.tsv gtdb_metadata.csv reps.tsv
 2. Cluster remaining genomes to representatives:
-    * gtdb genometreetk aai_cluster -c 48 ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa gtdb_reps.tsv gtdb_metadata.tsv gtdb_clusters.tsv
+    * genometreetk aai_cluster -c 48 ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa reps.tsv gtdb_metadata.csv clusters.tsv
 
 Representative genomes can be added to the GTDB with:
 
