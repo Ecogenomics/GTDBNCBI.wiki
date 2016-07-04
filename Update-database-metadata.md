@@ -126,7 +126,7 @@ GenBank and User genomes should then be assigned to representatives based on AAI
 
 Representative genomes can be added to the GTDB with:
 
-1. metadata_add_representatives_to_database.py gtdb_metadata.tsv gtdb_clusters.tsv
+1. metadata_add_representatives_to_database.py gtdb_metadata.csv clusters.tsv
 		
 ### Create GTDB SSU tree
 1. genometreetk ssu_tree
