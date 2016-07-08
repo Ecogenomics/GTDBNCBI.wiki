@@ -3,7 +3,7 @@ NCBI is currently updating RefSeq/GenBank on odd numbered months. We are aiming 
 ### Sync with NCBI databases
 In `/srv/db/ncbi/from_ftp` sync with RefSeq and GenBank:
 ```
-sync_genbank.sh
+rsync_genbank.sh
 rsync_refseq.sh
 ```
 
