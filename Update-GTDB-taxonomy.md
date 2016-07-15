@@ -15,7 +15,8 @@ and expanded:
 The final taxonomy file can then be inserted into the GTDB using the `metadata_add_taxonomy_to_database.py` script in 
 `/gtdb/scripts_dev`.
 
-## Setting GTDB domain for NCBI genomes
+### Setting GTDB domain for NCBI genomes
 
 New genomes from NCBI may not yet have a designated domain in the GTDB taxonomy. However, setting the GTDB domain is critical since this field is often used for filtering (e.g., to create archaeal and bacterial specific trees). The following script propagates the domain designated within the NCBI taxonomy to the GTDB domain field:
+
 `>metadata_add_missing_gtdb_domain.py gtdb_metadata.tsv`
