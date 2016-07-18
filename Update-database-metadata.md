@@ -4,11 +4,10 @@ Ideally, metadata would only be generated when required, but it some cases it is
 
 All scripts are in the scripts_dev directory.
 
-### Call genes on GenBank genomes
-Some genomes within GenBank do not have called genes. For these genomes, we call and annotate genes with Prokka. From the `/srv/db/gtdb/genomes/ncbi/<release#>/genbank` directory run:
+### Call genes on RefSeq and GenBank genomes
+NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and result in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal.
 
-1. prokka.py ./archaea/ ARCHAEA -t 38
-2. prokka.py ./bacteria/ BACTERIA -t 38
+`>prodigal.py -h`
 
 ### Estimate genome quality
 The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
