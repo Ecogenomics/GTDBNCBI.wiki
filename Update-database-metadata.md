@@ -5,9 +5,12 @@ Ideally, metadata would only be generated when required, but it some cases it is
 All scripts are in the scripts_dev directory.
 
 ### Call genes on RefSeq and GenBank genomes
-NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and result in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal.
-
-`>prodigal.py -h`
+NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and result in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal:
+* module load biolib prodigal
+* prodigal.py ./genbank/archaea -t 38
+* prodigal.py ./genbank/bacteria -t 38
+* prodigal.py ./refseq/archaea -t 38
+* prodigal.py ./refseq/bacteria -t 38
 
 ### Estimate genome quality
 The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
