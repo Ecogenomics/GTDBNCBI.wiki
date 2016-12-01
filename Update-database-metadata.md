@@ -38,7 +38,7 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
     * python update_database.py --checkm_profile_new_genomes /srv/whitlam/bio/db/gtdb/metadata/release76/checkm/checkm.profiles.tsv --genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/genbank/genome_dirs.tsv --ftp_download_date 2016-05-17 --database genbank
 
 ### Metadata
-1. import CheckM estimates; You will need to export the metadata for the new release first (gtdb metadata export):
+1. import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
     * ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv --genome_list metadata_r78.csv
 2. Generate missing metadata:
     * pfam_search.py: runs Pfam HMMs over called genes
