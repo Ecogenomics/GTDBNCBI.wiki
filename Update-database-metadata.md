@@ -135,9 +135,9 @@ Initial GTDB representative genomes are being selected from RefSeq reference or 
     * gtdb metadata export --output gtdb_metadata.csv
 2. Update path/files specified in genometreetk.cfg of the GenomeTreeTk.
 3. Select initial set of representative genomes from RefSeq:
-    * genometreetk refseq_reps gtdb_metadata.csv refseq_reps.tsv
+    * genometreetk refseq_reps gtdb_metadata.csv exceptions.tsv refseq_reps.tsv
 		
-GenBank and User genomes should then be assigned to representatives based on AAI to either the canonical bacterial or archaeal alignment. Extremely poor-quality genomes are not considered since it will not be possible to reliably assign these to a representative.
+The _exceptions.tsv_ file should contain genomes that would be filtered due to their CheckM quality estimates, but are believed to actually be of high quality (e.g., endosymbionts). GenBank and User genomes should then be assigned to representatives based on AAI to either the canonical bacterial or archaeal alignment. Extremely poor-quality genomes are not considered since it will not be possible to reliably assign these to a representative.
 
 1. Export canonical archaeal and bacterial alignments for genomes:
     * gtdb -t 32 tree create --all_genomes --marker_set_ids 1 --output ./bacteria  --no_alignment --no_tree --quality_threshold 20 --completeness_threshold 20 --contamination_threshold 100 --min_perc_aa -1 --min_perc_taxa -1 --consensus -1
