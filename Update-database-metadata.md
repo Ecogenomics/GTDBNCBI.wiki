@@ -111,6 +111,7 @@ NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<release#>/n
 
 ### Propagating GTDB taxonomy
 The final GTDB taxonomy from the previous release should be propagated to new releases. This can be done as follows:
+
 1. Get final GTDB metadata from previous release:
     * Load previous version of database
     * gtdb metadata export --output gtdb_metadata_prev.csv
