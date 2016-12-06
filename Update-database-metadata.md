@@ -122,9 +122,17 @@ The final GTDB taxonomy from the previous release should be propagated to new re
     * propagate_gtdb_taxonomy.py gtdb_metadata_prev.csv gtdb_metadata_cur.csv gtdb_taxonomy_cur_initial.tsv
     * metadata_add_taxonomy_to_database.py gtdb_taxonomy_r78_initial.tsv
 
+### Assign new NCBI genomes to representatives
+
+New genomes from NCBI will not have GTDB taxonomy information and should be compared to the existing set of GTDB representatives. Genomes assigned to a representative automatically inherit the representative's GTDB taxonomy information. Genomes in the database without representative information are automatically compared to the set of representative genomes. 
+
+1. Make sure the previous representative information is properly moved over to the new database.
+2. Run any GTDB command that will cause representatives to be evaluated, e.g.:
+    * gtdb metadata export --output gtdb_metadata.csv
+
 ### Setting GTDB domain for NCBI genomes
 
-New genomes from NCBI may not yet have a designated domain under the GTDB taxonomy. However, setting the GTDB domain is critical since this field is often used for filtering (e.g., to create archaeal and bacterial specific trees). The following script propagates the domain designated within the NCBI taxonomy to the GTDB domain field:
+New genomes from NCBI may not yet have a designated domain under the GTDB taxonomy. Setting the GTDB domain is critical since this field is often used for filtering (e.g., to create archaeal and bacterial specific trees). The following script propagates the domain designated within the NCBI taxonomy to the GTDB domain field:
 
 `>metadata_add_missing_gtdb_domain.py gtdb_metadata_cur.csv`
 			
