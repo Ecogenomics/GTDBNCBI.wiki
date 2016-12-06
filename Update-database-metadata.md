@@ -132,33 +132,3 @@ Representative genomes can be added to the GTDB with:
 
 1. metadata_add_representatives_to_database.py gtdb_metadata.csv clusters.tsv
 		
-### Create GTDB SSU tree
-1. genometreetk ssu_tree
-
-====================================================================================================================
-*_How update_database.py works:_
-
-There are 3 files listing the records:
-        dict_existing_records = that gets all records present in GTDB
-        list_checkm_records = that gets all records present in the new CheckM File ( All new/updated genomes)
-        genome_dirs_dict = that gets all records present in the latest GTDB folder ( from genome_dirs.tsv)
-
-* For the following case:
-    * New genomes:
-        * Present in list_checkm_records but not in dict_existing_records
-        * All info(genomes,path,sha256....) are inserted
-    * New versions of the genomes:
-        * Present in list_checkm_records and previous version in dict_existing_records
-        * All info are updated
-    * Existing genomes present in list_checkm_records:
-        * This means that the protein.faa file has changed
-        * All info are updated
-    * Missing genomes:
-        * Present in dict_existing_records  but not in genome_dirs_dict
-        * Track this to warn users having those genomes in some lists
-        * All info are removed
-    * Existing genomes not present in list_checkm_records:
-        * Those genomes are not new and do not have new pretein.faa file.
-        * But it can happen that they have been moved to another specie/genus or even higher.
-        * So the path need to be check to see if this is the same folder. If so file_path is updated
-        * Basically this test need to be done to all records that are not part of the 4 first tests.
