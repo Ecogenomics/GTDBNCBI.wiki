@@ -75,7 +75,7 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
     * metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
 
 ### Generate 7-rank NCBI taxonomy
-NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy:
+NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
 
 1. Download and extract the latest NCBI taxonomy database:
     * ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
