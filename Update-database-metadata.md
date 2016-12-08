@@ -121,11 +121,6 @@ The final GTDB taxonomy from the previous release should be propagated to new re
 3. Propagate over previous taxonomy were possible:
     * propagate_gtdb_taxonomy.py gtdb_metadata_prev.csv gtdb_metadata_cur.csv gtdb_taxonomy_cur_initial.tsv
     * metadata_add_taxonomy_to_database.py gtdb_taxonomy_r78_initial.tsv
-4. Propagate over previous taxonomy for representative genomes:
-    * track_representatives.py gtdb_metadata_prev.csv gtdb_taxonomy_cur_initial.tsv gtdb_rep_taxonomy.tsv
-    * metadata_add_taxonomy_to_database.py gtdb_rep_taxonomy.tsv
-
-**Note:** the _track_representatives.py_ script does a number of checks to see if the NCBI Accession number of representatives have changed either due to genomes moving from GenBank to Refseq (or vice versa), or due to a genome update (i.e., GB_GCA_000010365.1 to GB_GCA_000010365.2). This short of searching should probably be done in the _propagate_gtdb_taxonomy.py_ script and the _track_representaives.py_ script removed.
 
 ### Assign new NCBI genomes to representatives
 
