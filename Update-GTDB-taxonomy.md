@@ -14,3 +14,5 @@ and expanded:
 
 The final taxonomy file can then be inserted into the GTDB using the `metadata_add_taxonomy_to_database.py` script in 
 `/gtdb/scripts_dev`.
+
+**Note:** This script only updates the taxonomy of the specified genomes. If the new taxonomy covers all genomes passing QC and other criteria it may be necessary to first set the gtdb_taxonomy, gtdb_phylum, ..., gtdb_species entires to NULL in the database. The gtdb_domain field should never be blank set to NULL as this field is used for filtering purposes.
