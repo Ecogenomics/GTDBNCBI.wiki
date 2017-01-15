@@ -9,3 +9,4 @@ Updating to a new release of RefSeq/GenBank:
 Other guides:
 * [[Update GTDB taxonomy]]
 * [[Create GTDB SSU tree]]
+* [[Useful PostgresQL Commands]]
