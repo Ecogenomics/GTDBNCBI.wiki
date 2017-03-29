@@ -119,8 +119,8 @@ The final GTDB taxonomy from the previous release should be propagated to new re
     * Load current version of database
     * gtdb metadata export --output gtdb_metadata_cur.csv
 3. Propagate over previous taxonomy were possible:
-    * propagate_gtdb_taxonomy.py gtdb_metadata_prev.csv gtdb_metadata_cur.csv gtdb_taxonomy_cur_initial.tsv gtdb_modified_rep_ids.txt
-    * metadata_add_taxonomy_to_database.py gtdb_taxonomy_r78_initial.tsv
+    * propagate_gtdb_taxonomy.py gtdb_metadata_prev.csv gtdb_metadata_cur.csv gtdb_taxonomy_propagate.tsv gtdb_modified_rep_ids.txt
+    * metadata_add_taxonomy_to_database.py gtdb_taxonomy_propagate.tsv
     * gtdb -r metadata import --table metadata_taxonomy --field gtdb_representative --type BOOLEAN --metadatafile gtdb_modified_rep_ids.txt
 
 The last command marks GTDB representatives with modified NCBI Accession numbers in the database. This should be done before assigning new NCBI genomes to representatives.
