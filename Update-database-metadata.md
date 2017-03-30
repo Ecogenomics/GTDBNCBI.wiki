@@ -133,27 +133,28 @@ New genomes from NCBI may not yet have a designated domain under the GTDB taxono
 * `>gtdb power taxonomy_check`
 		
 ### Representative genomes
-Initial GTDB representative genomes are being selected from RefSeq reference or representative genomes.
 
-1. Export metadata for all genomes in the GTDB:
+GTDB representatives are selected based on their estimated genome quality, qualitative quality information at NCBI (e.g., elected as a "reference" genomes), and the Mash distance between genomes. The Mash distance provides a good approximation for ANI.
+
+1. Export metadata for all genomes in the GTDB (should contain updated NCBI taxonomy, LPSN type strains, and propagated representative information):
     * gtdb metadata export --output gtdb_metadata.csv
-2. Update path/files specified in genometreetk.cfg of the GenomeTreeTk.
-3. Select initial set of representative genomes from RefSeq:
-    * genometreetk refseq_reps gtdb_metadata.csv exceptions.tsv refseq_reps.tsv
+2. Calculate Mash distance between all GTDB genomes (~12 hours):
+    * put results in /srv/db/gtdb/metadata/<release#>/mash
+    * gtdb power genome_paths --output genome_paths.tsv
+    * mash_distances.py genome_paths.tsv . -t 38
+3. Select representative genomes from named GTDB species (~11,000 genomes):
+    * genometreetk dereplicate gtdb_r80_metadata.csv reps_r78.tsv trusted.tsv uba_genomes.tsv gtdb_r80_derep.tsv
+    * the _trusted.tsv_ file should contain genomes that would be filtered due to their CheckM quality estimates, but are believed to actually be of high quality (e.g., endosymbionts). 
+4. Greedily select additional representatives that are from unnamed species or that fail to satisfy the Mash distance thresholds:
+  * genometreetk reps gtdb_r80_derep.tsv gtdb_r80_metadata.tsv reps_r78.tsv trusted.tsv gtdb_mash_dist.tsv gtdb_r80_reps.tsv
+5. Assign remaining genomes to representatives:
+  * genometreetk cluster gtdb_r80_reps.tsv ../gtdb_r80_metadata.tsv gtdb_mash_dist.tsv gtdb_r80_clusters.tsv
 		
-The _exceptions.tsv_ file should contain genomes that would be filtered due to their CheckM quality estimates, but are believed to actually be of high quality (e.g., endosymbionts). GenBank and User genomes should then be assigned to representatives based on AAI to either the canonical bacterial or archaeal alignment. Extremely poor-quality genomes are not considered since it will not be possible to reliably assign these to a representative.
+The new representative genomes and clustering information can be added to the GTDB with:
+* metadata_add_representatives_to_database.py gtdb_r80_metadata.csv gtdb_r80_clusters.tsv
 
-1. Export canonical archaeal and bacterial alignments for genomes:
-    * gtdb -t 32 tree create --all_genomes --marker_set_ids 1 --output ./bacteria  --no_alignment --no_tree --quality_threshold 20 --completeness_threshold 20 --contamination_threshold 100 --min_perc_aa -1 --min_perc_taxa -1 --consensus -1
-    * gtdb -t 32 tree create --all_genomes --marker_set_ids 2 --output ./archaea --no_alignment --no_tree --quality_threshold 20 --completeness_threshold 20 --contamination_threshold 100 --min_perc_aa -1 --min_perc_taxa -1 --consensus -1
-2. Select additional representatives from GenBank and User genomes:
-    * genometreetk reps ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa refseq_reps.tsv gtdb_metadata.csv reps.tsv
-2. Cluster remaining genomes to representatives:
-    * genometreetk aai_cluster -c 48 ./archaea/gtdb_concatenated.faa ./bacteria/gtdb_concatenated.faa reps.tsv gtdb_metadata.csv clusters.tsv
-
-Representative genomes can be added to the GTDB with:
-
-1. metadata_add_representatives_to_database.py gtdb_metadata.csv clusters.tsv
+Taxonomic information for cluster representatives should now be propagated:
+* 
 		
 ====================================================================================================================
 *_How update_database.py works:_
