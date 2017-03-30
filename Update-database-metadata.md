@@ -151,10 +151,10 @@ GTDB representatives are selected based on their estimated genome quality, quali
   * genometreetk cluster gtdb_r80_reps.tsv ../gtdb_r80_metadata.tsv gtdb_mash_dist.tsv gtdb_r80_clusters.tsv
 		
 The new representative genomes and clustering information can be added to the GTDB with:
-* metadata_add_representatives_to_database.py gtdb_r80_metadata.csv gtdb_r80_clusters.tsv
+* metadata_add_representatives_to_database.py gtdb_r80_clusters.tsv
 
 Taxonomic information for cluster representatives should now be propagated:
-* 
+* set_gtdb_taxonomy_to_reps.py
 		
 ====================================================================================================================
 *_How update_database.py works:_
