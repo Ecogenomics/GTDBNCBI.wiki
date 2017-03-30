@@ -129,8 +129,8 @@ The last command marks GTDB representatives with modified NCBI Accession numbers
 
 New genomes from NCBI may not yet have a designated domain under the GTDB taxonomy. Setting the GTDB domain is critical since this field is often used for filtering (e.g., to create archaeal and bacterial specific trees). The following script propagates the domain designated within the NCBI taxonomy to the GTDB domain field:
 
-`>set_gtdb_domain_from_ncbi_taxonomy.py`
-`>gtdb power taxonomy_check`
+* `>set_gtdb_domain_from_ncbi_taxonomy.py`
+* `>gtdb power taxonomy_check`
 		
 ### Representative genomes
 Initial GTDB representative genomes are being selected from RefSeq reference or representative genomes.
