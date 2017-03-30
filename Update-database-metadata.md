@@ -153,7 +153,7 @@ GTDB representatives are selected based on their estimated genome quality, quali
 The new representative genomes and clustering information can be added to the GTDB with:
 * metadata_add_representatives_to_database.py gtdb_r80_clusters.tsv
 
-Taxonomic information for cluster representatives should now be propagated:
+Taxonomic information for clusters should now be propagated:
 * set_gtdb_taxonomy_to_reps.py
 		
 ====================================================================================================================
