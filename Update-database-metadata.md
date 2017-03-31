@@ -155,6 +155,10 @@ The new representative genomes and clustering information can be added to the GT
 
 Taxonomic information for clusters should now be propagated:
 * set_gtdb_taxonomy_to_reps.py
+
+There still seems to be an issue with the domain field not being set correctly, so:
+* set_gtdb_domain_from_ncbi_taxonomy.py
+* gtdb power taxonomy_check
 		
 ====================================================================================================================
 *_How update_database.py works:_
