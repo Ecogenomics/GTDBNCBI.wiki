@@ -5,6 +5,7 @@ Updating to a new release of RefSeq/GenBank:
 * [[Update database metadata]]
 * [[Generate new exception lists]]
 * Update ACE wiki with new exception list numbers and any new features
+* [[Check Integrity of GTDB]]
 
 Other guides:
 * [[Update GTDB taxonomy]]
