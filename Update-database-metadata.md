@@ -2,7 +2,7 @@ Metadata for NCBI genomes needs to be generated after syncing with RefSeq and Ge
 
 Ideally, metadata would only be generated when required, but it some cases it is calculated _de novo_ for all genomes for simplicity. Some data should be calculate _de novo_ for all genomes on a regular bases. For example, 16S classification when there is a new Greengenes or SILVA database.
 
-All scripts are in the scripts_dev directory.
+All scripts are in the _scripts_dev_ directory.
 
 ### Call genes on RefSeq and GenBank genomes
 NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and result in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal:
