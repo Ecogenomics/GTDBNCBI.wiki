@@ -9,19 +9,19 @@ rsync_refseq.sh > rsync_refseq_<version>_<date>.out
 
 ### Copy from NCBI Folder to GTDB Folder
 
-Create the new <release> folder in `/srv/db/gtdb/genomes/ncbi/`:
+Create the new <release#> folder in `/srv/db/gtdb/genomes/ncbi/`:
 ```
 mkdir -p /srv/db/gtdb/genomes/ncbi/<release#>/refseq/
 mkdir -p /srv/db/gtdb/genomes/ncbi/<release#>/genbank/
 ```
-Create the new <release> folder in `/srv/db/gtdb/metadata/`:
+Create the new <release#> folder in `/srv/db/gtdb/metadata/`:
 ```
-mkdir -p /srv/db/gtdb/metadata/release76/ncbi
+mkdir -p /srv/db/gtdb/metadata/<release#>/ncbi
 ```
 Before copying, list all records in GenBank and RefSeq FTP folders:	
 ```
-scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/genbank/ /srv/db/gtdb/metadata/release76/ncbi/ncbi_genbank_genome_dirs.tsv -ftp
-scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/refseq/ /srv/db/gtdb/metadata/release76/ncbi/ncbi_refseq_genome_dirs.tsv -ftp
+scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/genbank/ /srv/db/gtdb/metadata/<release#>/ncbi/ncbi_genbank_genome_dirs.tsv -ftp
+scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/refseq/ /srv/db/gtdb/metadata/<release#>/ncbi/ncbi_refseq_genome_dirs.tsv -ftp
 ```
 Update Refseq
 ```
@@ -35,7 +35,7 @@ _Note: This update takes about 24hrs for 62K genomes_
 
 List all records in the new Refseq folder
 ```
-scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/release76/refseq/ /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv 
+scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/<release#>/refseq/ /srv/db/gtdb/genomes/ncbi/<release#>/refseq/genome_dirs.tsv 
 ```
 Update Genbank folder
 ```
@@ -82,7 +82,4 @@ For the next steps of the update, go to [[Update database metadata]]
              * Compare the report files between the GTDB folder and FTP folder:
              * If there is a change:
                  * Copy the report files from FTP that are different from the GTDB folder
-					  
-        
-
-			
+		
