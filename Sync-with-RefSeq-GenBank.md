@@ -25,7 +25,7 @@ scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/refseq/ /srv/db/gt
 ```
 Update Refseq
 ```
-python update_refseq_from_ftp_files.py 
+python update_refseq_from_ftp_files_uncompressed.py 
   --ftp_refseq_directory /srv/db/ncbi/from_ftp/genomes/refseq/
   --new_refseq_directory /srv/db/gtdb/genomes/ncbi/release76/refseq/
   --ftp_genome_dirs_file /srv/db/gtdb/metadata/release76/ncbi_refseq_genome_dirs.tsv
@@ -39,7 +39,7 @@ scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/<release#>/refseq/ /sr
 ```
 Update Genbank folder
 ```
-python update_genbank_from_ftp_files.py
+python update_genbank_from_ftp_files_uncompressed.py
   --ftp_genbank_directory /srv/db/ncbi/from_ftp/genomes/genbank/
   --new_genbank_directory /srv/db/gtdb/genomes/ncbi/release76/genbank/
   --ftp_genbank_genome_dirs_file /srv/db/gtdb/metadata/release76/ncbi/ncbi_genbank_genome_dirs.tsv
