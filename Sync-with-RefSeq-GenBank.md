@@ -7,16 +7,22 @@ rsync_genbank.sh > rsync_genbank_<version>_<date>.out
 rsync_refseq.sh > rsync_refseq_<version>_<date>.out
 ```
 
+### Download Latest NCBI taxonomy
+NCBI taxonomy information should be downloaded on the same day that we sync with NCBI.
+
+1. Create the new NCBI taxonomy metadata directory:
+    * mkdir -p /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
+
+2. Download and extract the latest NCBI taxonomy database:
+    * cd /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
+    * wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
+
 ### Copy from NCBI Folder to GTDB Folder
 
 Create the new <release#> folder in `/srv/db/gtdb/genomes/ncbi/`:
 ```
 mkdir -p /srv/db/gtdb/genomes/ncbi/<release#>/refseq/
 mkdir -p /srv/db/gtdb/genomes/ncbi/<release#>/genbank/
-```
-Create the new <release#> folder in `/srv/db/gtdb/metadata/`:
-```
-mkdir -p /srv/db/gtdb/metadata/<release#>/ncbi
 ```
 Before copying, list all records in GenBank and RefSeq FTP folders:	
 ```
