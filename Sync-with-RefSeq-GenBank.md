@@ -23,7 +23,7 @@ Before copying, list all records in GenBank and RefSeq FTP folders:
 scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/genbank/ /srv/db/gtdb/metadata/<release#>/ncbi/ncbi_genbank_genome_dirs.tsv -ftp
 scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/refseq/ /srv/db/gtdb/metadata/<release#>/ncbi/ncbi_refseq_genome_dirs.tsv -ftp
 ```
-Update Refseq
+Update RefSeq
 ```
 python update_refseq_from_ftp_files_uncompressed.py 
   --ftp_refseq_directory /srv/db/ncbi/from_ftp/genomes/refseq/
@@ -33,11 +33,11 @@ python update_refseq_from_ftp_files_uncompressed.py
 ```
 _Note: This update takes about 24hrs for 62K genomes_
 
-List all records in the new Refseq folder
+List all records in the new RefSeq folder
 ```
 scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/<release#>/refseq/ /srv/db/gtdb/genomes/ncbi/<release#>/refseq/genome_dirs.tsv 
 ```
-Update Genbank folder
+Update GenBank folder
 ```
 python update_genbank_from_ftp_files_uncompressed.py
   --ftp_genbank_directory /srv/db/ncbi/from_ftp/genomes/genbank/
@@ -46,20 +46,15 @@ python update_genbank_from_ftp_files_uncompressed.py
   --old_genbank_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release75/genbank/genome_dirs.tsv
   --new_refseq_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv
 ```
-
 For the next steps of the update, go to [[Update database metadata]]
-
-
-     
+  
 ====================================================================================================================
-
-		
 
 *_How update_refseq_from_ftp.py works:_
 
 * For each domain:
-    * List the Refseq records present in the FTP folder (they have to be qualified as latest)
-    * List the Refseq records present in the previous GTDB folder
+    * List the RefSeq records present in the FTP folder (they have to be qualified as latest)
+    * List the RefSeq records present in the previous GTDB folder
     * If a genome is present in the FTP list but not in the old GTDB list:
         * Add the genome folder to the new gtdb folder
     * If the new genome is actually a new version of an existing genome:
