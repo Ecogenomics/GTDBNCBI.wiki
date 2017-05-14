@@ -1,6 +1,6 @@
 The taxonomy for the genome tree is in a fairly constant state of flux. As such, it needs to be updated on a regular basis. Updating the database is complicated by a few factors:
 
-* provided taxonomy files often do not cover all 7 canonical ranks and my not properly use binomial names for species
+* provided taxonomy files often do not cover all 7 canonical ranks and may not properly use binomial names for species
 * the taxonomy of representative genomes must be propagated to all genomes clustered with the representative
 * updated taxonomy files may not cover all genomes in the database as curators often focus on specific parts of the tree
 
