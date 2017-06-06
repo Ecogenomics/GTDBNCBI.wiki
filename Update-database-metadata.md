@@ -143,10 +143,10 @@ GTDB representatives are selected based on their estimated genome quality, quali
     * gtdb power genome_paths --output genome_paths.tsv
     * mash_distances.py genome_paths.tsv . -t 38
 3. Select representative genomes from named GTDB species (~11,000 genomes):
-    * genometreetk dereplicate gtdb_r80_metadata.csv reps_r78.tsv trusted.tsv uba_genomes.tsv gtdb_r80_derep.tsv
-    * the _trusted.tsv_ file should contain genomes that would be filtered due to their CheckM quality estimates, but are believed to actually be of high quality (e.g., endosymbionts). 
+    * genometreetk dereplicate gtdb_r80_metadata.csv reps_r78.tsv exception.tsv uba_genomes.tsv gtdb_r80_derep.tsv
+    * the _exception.tsv_ file should contain genomes that would be filtered due to their CheckM quality estimates, but are believed to actually be of high quality (e.g., endosymbionts). 
 4. Greedily select additional representatives that are from unnamed species or that fail to satisfy the Mash distance thresholds:
-  * genometreetk reps gtdb_r80_derep.tsv gtdb_r80_metadata.tsv reps_r78.tsv trusted.tsv gtdb_mash_dist.tsv gtdb_r80_reps.tsv
+  * genometreetk reps gtdb_r80_derep.tsv gtdb_r80_metadata.tsv reps_r78.tsv uba_genomes.tsv gtdb_mash_dist.tsv gtdb_r80_reps.tsv
 5. Assign remaining genomes to representatives:
   * genometreetk cluster gtdb_r80_reps.tsv ../gtdb_r80_metadata.tsv gtdb_mash_dist.tsv gtdb_r80_clusters.tsv
 		
