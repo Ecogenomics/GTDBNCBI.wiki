@@ -117,7 +117,7 @@ This script requires a login to connect to the DSMZ API and few special python l
 ### Scrape Straininfo
 1. Get the CSV file from Straininfo:
     * wget http://www.straininfo.net/exports/all_samples.action?format=csv
-2.parse the Straininfo output file using scripts_dev/straininfo_scrape/straininfo_scraper.py :
+2. parse the Straininfo output file using scripts_dev/straininfo_scrape/straininfo_scraper.py :
     * straininfo_scraper.py straininfo_file output_directory
 
 ### Propagating GTDB taxonomy
