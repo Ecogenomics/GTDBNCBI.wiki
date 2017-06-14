@@ -109,6 +109,17 @@ NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>
     * Change database in ConfigLPSNUPdate.py file to poin to new database
     * lpsn_to_database.py --lpsn_dir directory/to/lpsn/files
 
+### Scrape DSMZ
+1. Run the script scripts_dev/dsmz_scrape/dsmz_api_scraper.py test_out to generate 3 files (dsmz_genera,dsmz_species,dsmz_strains):
+    * scripts_dev/dsmz_scrape/dsmz_api_scraper.py out_directory
+This script requires a login to connect to the DSMZ API and few special python library (unidecode and requests).
+
+### Scrape Straininfo
+1. Get the CSV file from Straininfo:
+    * wget http://www.straininfo.net/exports/all_samples.action?format=csv
+2.parse the Straininfo output file using scripts_dev/straininfo_scrape/straininfo_scraper.py :
+    * straininfo_scraper.py straininfo_file output_directory
+
 ### Propagating GTDB taxonomy
 The final GTDB taxonomy from the previous release should be propagated to new releases. This can be done as follows:
 
