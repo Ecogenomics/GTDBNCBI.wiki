@@ -47,8 +47,9 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
     * tigrfam_tophit.py: identify top hits to TIGRfam families
     * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
     * ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes
+    * trnascan.py: identify tRNAs in genomes
 3. create tables with metadata for all genomes:
-    * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu.gg_2013_08.tsv, metadata_ssu.silva_199_gg_taxa.tsv, and metadata_ssu_count.tsv tables
+    * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu.gg_2013_08.tsv, metadata_ssu.silva_199_gg_taxa.tsv, metadata_ssu_count.tsv, and metadata_trna_count.tsv tables
 4. create NCBI specific metadata tables
     * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_ar.tsv
     * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_bac.tsv
