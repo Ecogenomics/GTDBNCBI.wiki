@@ -49,7 +49,7 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
     * ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes
     * trnascan.py: identify tRNAs in genomes
 3. create tables with metadata for all genomes:
-    * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu.gg_2013_08.tsv, metadata_ssu.silva_199_gg_taxa.tsv, metadata_ssu_count.tsv, and metadata_trna_count.tsv tables
+    * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
 4. create NCBI specific metadata tables
     * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_ar.tsv
     * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_bac.tsv
@@ -65,9 +65,11 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
     * metadata_add_to_database.py metadata_lsu_silva.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
     * metadata_add_to_database.py metadata_ssu_silva_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
     * metadata_add_to_database.py metadata_lsu_silva_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
-    * metadata_add_to_database.py metadata_lsu_silva.tsv /srv//db/gtdb/metadata/metadata_sequence.desc.tsv
-    * metadata_add_to_database.py metadata_ssu_silva.tsv /srv//db/gtdb/metadata/metadata_sequence.desc.tsv
-    * metadata_add_to_database.py metadata_trna_count.tsv /srv//db/gtdb/metadata/metadata_trna.desc.tsv
+    * metadata_add_to_database.py metadata_lsu_5S_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
+    * metadata_add_to_database.py metadata_ssu_silva.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
+    * metadata_add_to_database.py metadata_lsu_silva.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
+    * metadata_add_to_database.py metadata_lsu_5S.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
+    * metadata_add_to_database.py metadata_trna_count.tsv /srv/db/gtdb/metadata/metadata_trna.desc.tsv
 6. add NCBI metadata:
     * metadata_add_to_database.py ncbi_summary.gb_ar.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
     * metadata_add_to_database.py ncbi_summary.gb_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
