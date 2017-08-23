@@ -63,6 +63,7 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
     * metadata_add_to_database.py metadata_ssu_gg.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
     * metadata_add_to_database.py metadata_ssu_silva.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
     * metadata_add_to_database.py metadata_lsu_silva.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
+    * metadata_add_to_database.py metadata_lsu_5S.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
     * metadata_add_to_database.py metadata_ssu_silva_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
     * metadata_add_to_database.py metadata_lsu_silva_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
     * metadata_add_to_database.py metadata_lsu_5S_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
