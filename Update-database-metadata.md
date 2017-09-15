@@ -16,6 +16,7 @@ NCBI gene calling is very conservative. This can negatively impact the CheckM es
 The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
 
 1. estimate genome quality for new genomes in RefSeq and GenBank:
+    * * module load biolib checkm
     * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/refseq/archaea/ /srv/db/gtdb/genomes/ncbi/release#/refseq/report_gcf.log ./refseq/archaea -c 32
     * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/refseq/bacteria/ /srv/db/gtdb/genomes/ncbi/release#/refseq/report_gcf.log ./refseq/bacteria -c 32
     * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/genbank/archaea/ /srv/db/gtdb/genomes/ncbi/release#/genbank/extra_gbk_report_gcf.log ./genbank/archaea -c 32
