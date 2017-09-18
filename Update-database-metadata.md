@@ -42,7 +42,7 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
 1. import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
     * ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv --genome_list metadata_r78.csv
 2. Generate missing metadata:
-    *  module load pfam_search/0.1
+    *  module load pfam_search/0.1 hmmer
     * pfam_search.py: runs Pfam HMMs over called genes
     * pfam_tophit.py: identify top hits to Pfam families
     * tigrfam.py: run TIGRfam HMMs over called genes
