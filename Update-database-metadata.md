@@ -90,12 +90,15 @@ NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>
     * ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/assembly_summary_refseq.txt
     * ftp://ftp.ncbi.nlm.nih.gov/genomes/genbank/assembly_summary_genbank.txt
 3. Run the ncbi_taxonomy.py script to create an NCBI taxonomy file:
-    * ncbi_taxonomy.py . assembly_summary_refseq.txt ncbi_taxonomy_refseq.tsv
-    * ncbi_taxonomy.py . assembly_summary_genbank.txt ncbi_taxonomy_genbank.tsv
+    * ncbi_taxonomy.py . assembly_summary_refseq.txt ncbi_taxonomy_refseq.tsv ncbi_org_name_refseq.tsv
+    * ncbi_taxonomy.py . assembly_summary_genbank.txt ncbi_taxonomy_genbank.tsv ncbi_org_name_genbank.tsv
     * cat ncbi_taxonomy_refseq.tsv ncbi_taxonomy_genbank.tsv > ncbi_taxonomy.tsv
-4. Convert this to a standard 7-rank taxonomy with the ncbi_standardized_taxonomy.py script:
+    * cat ncbi_org_name_refseq.tsv ncbi_org_name_genbank.tsv > ncbi_org_name.tsv
+5. Add NCBI organism names to database:
+    * ncbi_add_organism_name_to_database.py ncbi_org_name.tsv
+5. Convert this to a standard 7-rank taxonomy with the ncbi_standardized_taxonomy.py script:
     * ncbi_standardized_taxonomy.py ncbi_taxonomy.tsv ncbi_taxonomy.consistent.tsv ncbi_taxonomy.inconsistent.tsv
-5. Add to database:
+6. Add to database:
     * ncbi_add_taxonomy_to_database.py ncbi_taxonomy.consistent.tsv --genome_list gtdb_metadata.tsv
 		
 ### NCBI type strains
