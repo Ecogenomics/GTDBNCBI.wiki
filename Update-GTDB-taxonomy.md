@@ -21,7 +21,7 @@ The final taxonomy file can then be inserted into the GTDB using the `metadata_a
 
 The gtdb_domain field should never be set to NULL as this field is used for filtering purposes. If the taxonomy is **domain  specific** be careful not to accidentally wipe out the other domain (i.e., clearing the database and adding back only a new bacterial taxonomy).
 
-**IMPORTANT** To update the Taxonomy from one release to another we only clean the gtdb ranks for Refseq,Genbank and UBA genomes:
+**IMPORTANT** To update the Taxonomy from one release to another we only clean the gtdb ranks for Refseq,Genbank and UBA genomes.
 To clear all the field for Bacterial genomes:
 
 `UPDATE  metadata_taxonomy 
