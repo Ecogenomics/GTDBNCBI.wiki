@@ -1,3 +1,6 @@
+## Backup database with GeneDB tables
+> pg_dump -U gtdb -h watson.ace.uq.edu.au -T "genes_in_genomes" -T "genes_unique" -T "pfam_*" -T "tigrfam_*" gtdb_release80 > ~/gtdb_bk/gtdb_r80_20170926.sql
+
 ## Percentage of Markers 
 Those following commands create 2 temporary tables then display the presence of markers for both Bacterial and Archaeal sets:
 
