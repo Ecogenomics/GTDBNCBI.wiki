@@ -20,3 +20,32 @@ The final taxonomy file can then be inserted into the GTDB using the `metadata_a
 `UPDATE metadata_taxonomy SET gtdb_taxonomy = NULL, gtdb_phylum = NULL, gtdb_class = NULL, gtdb_order = NULL, gtdb_family = NULL, gtdb_genus = NULL, gtdb_species = NULL;`
 
 The gtdb_domain field should never be set to NULL as this field is used for filtering purposes. If the taxonomy is **domain  specific** be careful not to accidentally wipe out the other domain (i.e., clearing the database and adding back only a new bacterial taxonomy).
+
+To update the Taxonomy from one release to another we only clean the gtdb ranks for Refseq,Genbank and UBA genomes:
+To clear all the field for Bacterial genomes:
+
+`UPDATE  metadata_taxonomy 
+SET gtdb_phylum = NULL,
+gtdb_class = NULL,
+gtdb_order = NULL,
+gtdb_family = NULL,
+gtdb_genus = NULL,
+gtdb_species = NULL,
+gtdb_taxonomy = NULL 
+WHERE gtdb_domain like 'd__Bacteria'
+and id in ( SELECT id from genomes ge where genome_source_id != 1 OR ge.id  in (SELECT genome_id FROM genome_list_contents WHERE list_id = 479)) `
+
+To clear all the field for Archaeal genomes:
+`UPDATE  metadata_taxonomy 
+SET gtdb_phylum = NULL,
+gtdb_class = NULL,
+gtdb_order = NULL,
+gtdb_family = NULL,
+gtdb_genus = NULL,
+gtdb_species = NULL,
+gtdb_taxonomy = NULL 
+WHERE gtdb_domain like 'd__Archaea'
+and id in ( SELECT id from genomes ge where genome_source_id != 1 OR ge.id  in (SELECT genome_id FROM genome_list_contents WHERE list_id = 479)) `
+
+
+
