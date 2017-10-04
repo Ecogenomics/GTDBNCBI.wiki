@@ -17,6 +17,10 @@ NCBI taxonomy information should be downloaded on the same day that we sync with
     * cd /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
     * wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
 
+2. Download the latest RefSeq and GenBank assembly data:
+    * ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/assembly_summary_refseq.txt
+    * ftp://ftp.ncbi.nlm.nih.gov/genomes/genbank/assembly_summary_genbank.txt
+
 ### Copy from NCBI Folder to GTDB Folder
 
 Create the new <release#> folder in `/srv/db/gtdb/genomes/ncbi/`:
