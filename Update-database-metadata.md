@@ -97,6 +97,8 @@ Using the taxdump.tar.gz,assembly_summary_refseq.txt and assembly_summary_genban
     * ncbi_standardized_taxonomy.py ncbi_taxonomy.tsv ncbi_taxonomy.consistent.tsv ncbi_taxonomy.inconsistent.tsv
 6. Add to database:
     * ncbi_add_taxonomy_to_database.py ncbi_taxonomy.consistent.tsv --genome_list gtdb_metadata.tsv
+6. Add to database:
+    * ncbi_add_unfiltered_taxonomy_to_database.py ncbi_taxonomy.tsv --genome_list gtdb_metadata.tsv
 		
 ### NCBI type strains
 1. Identify type strains in NCBI taxonomy:
@@ -107,6 +109,7 @@ Using the taxdump.tar.gz,assembly_summary_refseq.txt and assembly_summary_genban
     * ncbi_type_strain_metadata_table.py gtdb_metadata.tsv ncbi_type_strains.tsv ncbi_type_strain_table.tsv
 4. Add to database:
     * ./metadata_add_to_database.py ncbi_type_strain_table.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+
 
 ### Scrape LPSN
 1. Follow instructions at: http://wiki.ecogenomic.org/doku.php?id=gtdblite_static_files
