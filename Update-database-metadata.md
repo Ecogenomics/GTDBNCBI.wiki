@@ -123,12 +123,21 @@ Using the taxdump.tar.gz,assembly_summary_refseq.txt and assembly_summary_genban
 1. Run the script scripts_dev/dsmz_scrape/dsmz_api_scraper.py test_out to generate 3 files (dsmz_genera,dsmz_species,dsmz_strains):
     * scripts_dev/dsmz_scrape/dsmz_api_scraper.py out_directory
 This script requires a login to connect to the DSMZ API and few special python library (unidecode and requests).
+2. Insert DSMZ metadata into GTDB:
+    * Change database in ConfigDSMZUPdate.py file to point to new database
+    * dsmz_to_database.py --dsmz_dir directory/to/dsmz/files
 
 ### Scrape Straininfo
 1. Get the CSV file from Straininfo:
     * wget http://www.straininfo.net/exports/all_samples.action?format=csv
 2. parse the Straininfo output file using scripts_dev/straininfo_scrape/straininfo_scraper.py :
     * straininfo_scraper.py straininfo_file output_directory
+3. Insert Straininfo metadata into GTDB:
+    * Change database in ConfigSTINFOUPdate.py file to point to new database
+    * straininfo_to_database.py --straininfo_dir directory/to/straininfo/files
+
+### Realign New and Modified genomes
+
 
 ### Propagating GTDB taxonomy
 The final GTDB taxonomy from the previous release should be propagated to new releases. This can be done as follows:
