@@ -168,7 +168,7 @@ GTDB representatives are selected based on their estimated genome quality, quali
 
 1. Export metadata for all genomes in the GTDB (should contain updated NCBI taxonomy, LPSN type strains, and propagated representative information):
     * gtdb metadata export --output gtdb_metadata.csv
-2. Calculate Mash distance between all GTDB genomes (~12 hours):
+2. Calculate Mash distance between all GTDB genomes (~24 hours):
     * put results in /srv/db/gtdb/metadata/<release#>/mash
     * gtdb power genome_paths --output genome_paths.tsv
     * mash_distances.py genome_paths.tsv . -t 38
