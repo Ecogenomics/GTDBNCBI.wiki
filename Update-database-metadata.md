@@ -167,7 +167,7 @@ New genomes from NCBI may not yet have a designated domain under the GTDB taxono
 GTDB representatives are selected based on their estimated genome quality, qualitative quality information at NCBI (e.g., elected as a "reference" genomes), and the Mash distance between genomes. The Mash distance provides a good approximation for ANI.
 
 1. Export metadata for all genomes in the GTDB (should contain updated NCBI taxonomy, LPSN type strains, and propagated representative information):
-    * gtdb metadata export --output gtdb_metadata.csv
+    * gtdb metadata export --output gtdb_r80_metadata.csv
 2. Calculate Mash distance between all GTDB genomes (~24 hours):
     * put results in /srv/db/gtdb/metadata/<release#>/mash
     * gtdb power genome_paths --output genome_paths.tsv
@@ -176,9 +176,9 @@ GTDB representatives are selected based on their estimated genome quality, quali
     * genometreetk dereplicate gtdb_r80_metadata.csv reps_r78.tsv exception.tsv uba_genomes.tsv gtdb_r80_derep.tsv
     * the _exception.tsv_ file should contain genomes that would be filtered due to their CheckM quality estimates, but are believed to actually be of high quality (e.g., endosymbionts). 
 4. Greedily select additional representatives that are from unnamed species or that fail to satisfy the Mash distance thresholds:
-  * genometreetk reps gtdb_r80_derep.tsv gtdb_r80_metadata.tsv reps_r78.tsv uba_genomes.tsv gtdb_mash_dist.tsv gtdb_r80_reps.tsv
+  * genometreetk reps gtdb_r80_derep.tsv gtdb_r80_metadata.csv reps_r78.tsv uba_genomes.tsv gtdb_mash_dist.tsv gtdb_r80_reps.tsv
 5. Assign remaining genomes to representatives:
-  * genometreetk cluster gtdb_r80_reps.tsv ../gtdb_r80_metadata.tsv gtdb_mash_dist.tsv gtdb_r80_clusters.tsv
+  * genometreetk cluster gtdb_r80_reps.tsv ../gtdb_r80_metadata.csv gtdb_mash_dist.tsv gtdb_r80_clusters.tsv
 		
 The new representative genomes and clustering information can be added to the GTDB with:
 * metadata_add_representatives_to_database.py gtdb_r80_clusters.tsv
@@ -189,6 +189,11 @@ Taxonomic information for clusters should now be propagated:
 There still seems to be an issue with the domain field not being set correctly, so:
 * set_gtdb_domain_from_ncbi_taxonomy.py
 * gtdb power taxonomy_check
+
+Compare representatives between the current and previous release:
+  * genometreetk rep_compare gtdb_r80_metadata.final.csv gtdb_r78_metadata.final.csv
+
+Both these metadata files should contain the representatives and associated GTDB taxonomy that is to be compared. Generally, this will be the metadata from the final version of the previous GTDB release and the metadata contained in the current database immediately following the above steps.
 		
 ====================================================================================================================
 *_How update_database.py works:_
