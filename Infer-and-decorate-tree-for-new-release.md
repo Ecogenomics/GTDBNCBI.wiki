@@ -1,0 +1,8 @@
+* Infer new tree with:
+`>gtdb tree create ...Pierre?...`
+
+* Decorate tree with:
+`>phylorank decorate ...Pierre?...`
+
+* Calculate PhyloRank plot and scaled tree with:
+`>phylorank outliers gtdb.decorated.tree gtdb_r83_init_taxonomy.20171117.tsv phylorank_decorate --fmeasure_table gtdb.decorated.tree-table --highlight_polyphyly --dpi 300`
