@@ -38,6 +38,10 @@ With the CheckM profile generated, new and updated genomes can be pushed to the 
     * python update_database.py --checkm_profile_new_genomes /srv/whitlam/bio/db/gtdb/metadata/release76/checkm/checkm.profiles.tsv --genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv --ftp_download_date 2016-05-17 --database refseq
     * python update_database.py --checkm_profile_new_genomes /srv/whitlam/bio/db/gtdb/metadata/release76/checkm/checkm.profiles.tsv --genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/genbank/genome_dirs.tsv --ftp_download_date 2016-05-17 --database genbank
 
+### Realign updated NCBI genomes
+When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.1 -> GCF_000000.2) needs to be realigned because all aligned markers have been removed.
+    * gtdb -r power realign_updated_genomes
+
 ### Metadata
 1. import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
     * ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv --genome_list metadata_r78.csv
