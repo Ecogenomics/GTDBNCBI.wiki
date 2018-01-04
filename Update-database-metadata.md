@@ -65,7 +65,7 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
     * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release#/refseq/ ncbi_refseq_assembly_metadata.tsv
     * ncbi_strain_summary.py --genome_dir_file /srv/db/gtdb/genomes/ncbi/release83/refseq/genome_dirs.tsv --out_dir output_directory --header refseq
     * ncbi_strain_summary.py --genome_dir_file /srv/db/gtdb/genomes/ncbi/release83/genbank/genome_dirs.tsv --out_dir output_directory --header genbank
-    * ncbi_check_strains.py --refseq_summary refseq_summary_file.txt --genbank_summary refseq_summary_file.txt --out_dir output_dir ( NOTE:the output of this script
+    * ncbi_check_strains.py --refseq_summary refseq_summary_file.txt --genbank_summary refseq_summary_file.txt --out_dir output_dir ( _NOTE_: the output of this script needs to be manually checked)
 
 5. import all metadata tables into the database:
     * metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
