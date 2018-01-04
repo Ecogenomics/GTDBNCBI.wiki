@@ -63,6 +63,10 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
     * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_bac.tsv
     * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release#/genbank/ ncbi_genbank_assembly_metadata.tsv
     * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release#/refseq/ ncbi_refseq_assembly_metadata.tsv
+    * ncbi_strain_summary.py --genome_dir_file /srv/db/gtdb/genomes/ncbi/release83/refseq/genome_dirs.tsv --out_dir output_directory --header refseq
+    * ncbi_strain_summary.py --genome_dir_file /srv/db/gtdb/genomes/ncbi/release83/genbank/genome_dirs.tsv --out_dir output_directory --header genbank
+    * ncbi_check_strains.py --refseq_summary refseq_summary_file.txt --genbank_summary refseq_summary_file.txt --out_dir output_dir ( NOTE:the output of this script
+
 5. import all metadata tables into the database:
     * metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
     * metadata_add_to_database.py metadata_nt.tsv /srv/db/gtdb/metadata/metadata_nt.desc.tsv
@@ -84,6 +88,7 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
     * metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv	
     * metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
     * metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+    * metadata_add_to_database.py
 
 ### Generate 7-rank NCBI taxonomy
 NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
