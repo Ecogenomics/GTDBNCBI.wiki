@@ -54,6 +54,7 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
     * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
     * ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes
     * trnascan.py: identify tRNAs in genomes
+    * trnascan_user_genomes.py: identify tRNAs in User genomes
 3. create tables with metadata for all genomes:
     * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
 4. create NCBI specific metadata tables
