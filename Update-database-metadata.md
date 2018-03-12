@@ -89,7 +89,6 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
     * metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv	
     * metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
     * metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
-    * metadata_add_to_database.py
 
 ### Generate 7-rank NCBI taxonomy
 NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
