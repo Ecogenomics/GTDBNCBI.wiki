@@ -112,7 +112,7 @@ Using the taxdump.tar.gz,assembly_summary_refseq.txt and assembly_summary_genban
 6. Add to database:
     * ncbi_add_unfiltered_taxonomy_to_database.py ncbi_taxonomy.tsv --genome_list gtdb_metadata.tsv
 		
-### NCBI type strains
+### NCBI type strains (DEPRECATED)
 1. Identify type strains in NCBI taxonomy:
     * ncbi_type_strains.py ./ncbi/taxonomy ncbi_type_strains.tsv
 2. Get metadata for GTDB genomes: 
