@@ -140,15 +140,11 @@ This script requires a login to connect to the DSMZ API and few special python l
     * dsmz_to_database.py --dsmz_dir directory/to/dsmz/files
 
 ### Scrape Straininfo
-1. Get the CSV file from Straininfo:
-    * wget http://www.straininfo.net/exports/all_samples.action?format=csv
-2. parse the Straininfo output file using scripts_dev/straininfo_scrape/straininfo_scraper.py :
-    * straininfo_scraper.py straininfo_file output_directory
-3. Insert Straininfo metadata into GTDB:
+1. Run the script scripts_dev/straininfo_scraper/straininfo_scraper_html.py to generate 1 files
+    * straininfo_scraper_html.py ./straininfo_strains.tsv
+2. Insert Straininfo metadata into GTDB:
     * Change database in ConfigSTINFOUPdate.py file to point to new database
     * straininfo_to_database.py --straininfo_dir directory/to/straininfo/files
-
-### Realign New and Modified genomes
 
 
 ### Propagating GTDB taxonomy
