@@ -141,7 +141,7 @@ This script requires a login to connect to the DSMZ API and few special python l
 
 ### Scrape Straininfo
 1. Run the script scripts_dev/straininfo_scraper/straininfo_scraper_html.py to generate 1 files
-    * straininfo_scraper_html.py ./straininfo_strains.tsv
+    * straininfo_scraper_html.py ./straininfo_strains.tsv (Double check that var. has been replace to subsp.)
 2. Insert Straininfo metadata into GTDB:
     * Change database in ConfigSTINFOUPdate.py file to point to new database
     * straininfo_to_database.py --straininfo_dir directory/to/straininfo/files
