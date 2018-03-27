@@ -184,7 +184,7 @@ GTDB representatives are selected based on their estimated genome quality, quali
     * genometreetk dereplicate r86_20180316.csv gtdb_r83_reps.tsv endosymbiants_trusted.tsv uba_genomes.tsv gtdb_r86_derep.tsv
     * the _endosymbiants_trusted.tsv_ file should contain genomes that would be filtered due to their CheckM quality estimates, but are believed to actually be of high quality (e.g., endosymbionts). 
 4. Greedily select additional representatives that are from unnamed species or that fail to satisfy the Mash distance thresholds:
-    * genometreetk reps gtdb_r80_derep.tsv gtdb_r80_metadata.csv reps_r78.tsv uba_genomes.tsv gtdb_mash_dist.tsv gtdb_r80_reps.tsv
+    * genometreetk reps gtdb_r86_derep.tsv r86_20180316.csv gtdb_r83_reps.tsv uba_genomes.tsv ../mash/gtdb_mash_dist.tsv genome_paths.tsv gtdb_r86_reps.tsv
 5. Assign remaining genomes to representatives:
     * genometreetk cluster gtdb_r80_reps.tsv ../gtdb_r80_metadata.csv gtdb_mash_dist.tsv gtdb_r80_clusters.tsv
 		
