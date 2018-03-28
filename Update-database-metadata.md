@@ -174,22 +174,22 @@ New genomes from NCBI may not yet have a designated domain under the GTDB taxono
 
 GTDB representatives are selected based on their estimated genome quality, qualitative quality information at NCBI (e.g., elected as a "reference" genomes), and the Mash distance between genomes. The Mash distance provides a good approximation for ANI.
 
-1. Export metadata for all genomes in the GTDB (should contain updated NCBI taxonomy, LPSN type strains, and propagated representative information):
+1. Export metadata for all genomes in the GTDB (should contain updated NCBI taxonomy,type material information, and propagated representative information):
     * gtdb metadata export --output gtdb_r80_metadata.csv
 2. Calculate Mash distance between all GTDB genomes (~24 hours):
     * put results in /srv/db/gtdb/metadata/<release#>/mash
     * gtdb power genome_paths --output genome_paths.tsv
     * mash_distances.py genome_paths.tsv . -t 38
 3. Select representative genomes from named GTDB species (~11,000 genomes):
-    * genometreetk dereplicate r86_20180316.csv gtdb_r83_reps.tsv endosymbiants_trusted.tsv uba_genomes.tsv gtdb_r86_derep.tsv
+    * genometreetk dereplicate r86_20180328.csv gtdb_r83_reps.tsv endosymbiants_trusted.tsv uba_genomes.tsv gtdb_r86_derep.tsv
     * the _endosymbiants_trusted.tsv_ file should contain genomes that would be filtered due to their CheckM quality estimates, but are believed to actually be of high quality (e.g., endosymbionts). 
 4. Greedily select additional representatives that are from unnamed species or that fail to satisfy the Mash distance thresholds:
-    * genometreetk reps gtdb_r86_derep.tsv r86_20180316.csv gtdb_r83_reps.tsv uba_genomes.tsv ../mash/gtdb_mash_dist.tsv genome_paths.tsv gtdb_r86_reps.tsv
+    * genometreetk reps gtdb_r86_derep.tsv r86_20180328.csv gtdb_r83_reps.tsv uba_genomes.tsv ../mash/gtdb_mash_dist.tsv genome_paths.tsv gtdb_r86_reps.tsv
 5. Assign remaining genomes to representatives:
-    * genometreetk cluster gtdb_r80_reps.tsv ../gtdb_r80_metadata.csv gtdb_mash_dist.tsv gtdb_r80_clusters.tsv
+    * genometreetk cluster gtdb_r86_reps.tsv r86_20180328.csv ../mash/gtdb_mash_dist.tsv genome_paths.tsv gtdb_r86_clusters.tsv
 		
 The new representative genomes and clustering information can be added to the GTDB with:
-* metadata_add_representatives_to_database.py gtdb_r80_clusters.tsv
+* metadata_add_representatives_to_database.py gtdb_r86_clusters.tsv
 
 Taxonomic information for clusters should now be propagated:
 * set_gtdb_taxonomy_to_reps.py
@@ -199,7 +199,7 @@ There still seems to be an issue with the domain field not being set correctly, 
 * gtdb power taxonomy_check
 
 Compare representatives between the current and previous release:
-  * genometreetk rep_compare gtdb_r80_metadata.final.csv gtdb_r78_metadata.final.csv
+  * genometreetk rep_compare gtdb_r86_metadata.final.csv gtdb_r83_metadata.final.csv
 
 Both these metadata files should contain the representatives and associated GTDB taxonomy that is to be compared. Generally, this will be the metadata from the final version of the previous GTDB release and the metadata contained in the current database immediately following the above steps.
 		
