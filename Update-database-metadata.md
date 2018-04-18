@@ -154,10 +154,10 @@ This script requires a login to connect to the DSMZ API and few special python l
 2. Drop the existing type_material table:
     * DROP TABLE IF EXISTS `type_material_information`;
 3. Populate the new table:
-     *CREATE TABLE type_material_information AS
+    * CREATE TABLE type_material_information AS
       select id,select_lpsn_strains(m4.ncbi_organism_name,m4.ncbi_strain_identifiers) as lpsn_strains,
 		select_dsmz_strains(m4.ncbi_organism_name,m4.ncbi_strain_identifiers) as dsmz_strains,
-		select_straininfo_strains(m4.ncbi_organism_name,m4.ncbi_strain_identifiers)
+		select_straininfo_strains(m4.ncbi_organism_name,m4.ncbi_strain_identifiers) as straininfo_strains
      FROM genomes
 	LEFT JOIN metadata_taxonomy as m3 USING (id)
 	LEFT JOIN metadata_ncbi as m4 USING (id)
