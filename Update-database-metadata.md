@@ -130,6 +130,7 @@ Using the taxdump.tar.gz,assembly_summary_refseq.txt and assembly_summary_genban
 3. Insert LPSN metadata into GTDB:
     * Change database in ConfigLPSNUPdate.py file to poin to new database
     * lpsn_to_database.py --lpsn_dir directory/to/lpsn/files
+4. Update type_material table
 
 ### Scrape DSMZ
 1. Run the script scripts_dev/dsmz_scrape/dsmz_api_scraper.py test_out to generate 3 files (dsmz_genera,dsmz_species,dsmz_strains):
@@ -138,6 +139,7 @@ This script requires a login to connect to the DSMZ API and few special python l
 2. Insert DSMZ metadata into GTDB:
     * Change database in ConfigDSMZUPdate.py file to point to new database
     * dsmz_to_database.py --dsmz_dir directory/to/dsmz/files
+4. Update type_material table
 
 ### Scrape Straininfo
 1. Run the script scripts_dev/straininfo_scraper/straininfo_scraper_html.py to generate 1 files
@@ -145,7 +147,22 @@ This script requires a login to connect to the DSMZ API and few special python l
 2. Insert Straininfo metadata into GTDB:
     * Change database in ConfigSTINFOUPdate.py file to point to new database
     * straininfo_to_database.py --straininfo_dir directory/to/straininfo/files
+4. Update type_material table
 
+### Update type_material table
+1. Log into the postgres database
+2. Drop the existing type_material table:
+    * DROP TABLE IF EXISTS `type_material_information`;
+3. Populate the new table:CREATE TABLE type_material_information AS
+    *select id,select_lpsn_strains(m4.ncbi_organism_name,m4.ncbi_strain_identifiers) as lpsn_strains,
+		select_dsmz_strains(m4.ncbi_organism_name,m4.ncbi_strain_identifiers) as dsmz_strains,
+		select_straininfo_strains(m4.ncbi_organism_name,m4.ncbi_strain_identifiers)
+     FROM genomes
+	LEFT JOIN metadata_taxonomy as m3 USING (id)
+	LEFT JOIN metadata_ncbi as m4 USING (id)
+	WHERE ( genome_source_id != 1 and (m4.ncbi_organism_name <> '') IS TRUE and (m4.ncbi_strain_identifiers <> '') IS 
+        TRUE )
+     WITH DATA;
 
 ### Propagating GTDB taxonomy
 The final GTDB taxonomy from the previous release should be propagated to new releases. This can be done as follows:
