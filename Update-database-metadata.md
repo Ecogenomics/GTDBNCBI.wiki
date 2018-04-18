@@ -153,8 +153,9 @@ This script requires a login to connect to the DSMZ API and few special python l
 1. Log into the postgres database
 2. Drop the existing type_material table:
     * DROP TABLE IF EXISTS `type_material_information`;
-3. Populate the new table:CREATE TABLE type_material_information AS
-    *select id,select_lpsn_strains(m4.ncbi_organism_name,m4.ncbi_strain_identifiers) as lpsn_strains,
+3. Populate the new table:
+     *CREATE TABLE type_material_information AS
+      select id,select_lpsn_strains(m4.ncbi_organism_name,m4.ncbi_strain_identifiers) as lpsn_strains,
 		select_dsmz_strains(m4.ncbi_organism_name,m4.ncbi_strain_identifiers) as dsmz_strains,
 		select_straininfo_strains(m4.ncbi_organism_name,m4.ncbi_strain_identifiers)
      FROM genomes
@@ -163,6 +164,7 @@ This script requires a login to connect to the DSMZ API and few special python l
 	WHERE ( genome_source_id != 1 and (m4.ncbi_organism_name <> '') IS TRUE and (m4.ncbi_strain_identifiers <> '') IS 
         TRUE )
      WITH DATA;
+     ALTER TABLE "type_material_information" ADD PRIMARY KEY (id);
 
 ### Propagating GTDB taxonomy
 The final GTDB taxonomy from the previous release should be propagated to new releases. This can be done as follows:
