@@ -12,6 +12,17 @@ NCBI gene calling is very conservative. This can negatively impact the CheckM es
 * prodigal.py ./refseq/archaea -t 38
 * prodigal.py ./refseq/bacteria -t 38
 
+### Search and Align HMMs:
+    *  module load pfam_search/0.1 hmmer
+    * pfam_search.py: runs Pfam HMMs over called genes
+    * pfam_tophit.py: identify top hits to Pfam families
+    * tigrfam.py: run TIGRfam HMMs over called genes
+    * tigrfam_tophit.py: identify top hits to TIGRfam families
+    * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
+    * ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes
+    * trnascan.py: identify tRNAs in genomes
+    * trnascan_user_genomes.py: identify tRNAs in User genomes
+
 ### Estimate genome quality
 The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
 
@@ -21,6 +32,8 @@ The quality of new genomes can be estimated with CheckM. Estimates should be put
     * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/refseq/bacteria/ /srv/db/gtdb/genomes/ncbi/release#/refseq/report_gcf.log ./refseq/bacteria -c 32
     * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/genbank/archaea/ /srv/db/gtdb/genomes/ncbi/release#/genbank/extra_gbk_report_gcf.log ./genbank/archaea -c 32
     * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/genbank/bacteria/ /srv/db/gtdb/genomes/ncbi/release#/genbank/extra_gbk_report_gcf.log ./genbank/bacteria -c 32
+
+
 
 
 ### Add new genomes to the DB
@@ -45,19 +58,9 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
 ### Metadata
 1. import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
     * ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv --genome_list metadata_r78.csv
-2. Generate missing metadata:
-    *  module load pfam_search/0.1 hmmer
-    * pfam_search.py: runs Pfam HMMs over called genes
-    * pfam_tophit.py: identify top hits to Pfam families
-    * tigrfam.py: run TIGRfam HMMs over called genes
-    * tigrfam_tophit.py: identify top hits to TIGRfam families
-    * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
-    * ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes
-    * trnascan.py: identify tRNAs in genomes
-    * trnascan_user_genomes.py: identify tRNAs in User genomes
-3. create tables with metadata for all genomes:
+2. create tables with metadata for all genomes:
     * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
-4. create NCBI specific metadata tables
+3. create NCBI specific metadata tables
     * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_ar.tsv
     * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_bac.tsv
     * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_ar.tsv
@@ -68,7 +71,7 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
     * ncbi_strain_summary.py --genome_dir_file /srv/db/gtdb/genomes/ncbi/release83/genbank/genome_dirs.tsv --out_dir output_directory --header genbank
     * ncbi_check_strains.py --refseq_summary refseq_summary_file.txt --genbank_summary refseq_summary_file.txt --out_dir output_dir ( _NOTE_: the output of this script needs to be manually checked)
 
-5. import all metadata tables into the database:
+4. import all metadata tables into the database:
     * metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
     * metadata_add_to_database.py metadata_nt.tsv /srv/db/gtdb/metadata/metadata_nt.desc.tsv
     * metadata_add_to_database.py metadata_ssu_gg.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
@@ -83,7 +86,7 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
     * metadata_add_to_database.py metadata_lsu_5S.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
     * metadata_add_to_database.py metadata_trna_count.tsv /srv/db/gtdb/metadata/metadata_trna.desc.tsv
 
-6. add NCBI metadata:
+5. add NCBI metadata:
     * metadata_add_to_database.py ncbi_summary.gb_ar.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
     * metadata_add_to_database.py ncbi_summary.gb_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
     * metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
