@@ -13,15 +13,15 @@ NCBI gene calling is very conservative. This can negatively impact the CheckM es
 * prodigal.py ./refseq/bacteria -t 38
 
 ### Search and Align HMMs:
-    *  module load pfam_search/0.1 hmmer
-    * pfam_search.py: runs Pfam HMMs over called genes
-    * pfam_tophit.py: identify top hits to Pfam families
-    * tigrfam.py: run TIGRfam HMMs over called genes
-    * tigrfam_tophit.py: identify top hits to TIGRfam families
-    * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
-    * ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes
-    * trnascan.py: identify tRNAs in genomes
-    * trnascan_user_genomes.py: identify tRNAs in User genomes
+*  module load pfam_search/0.1 hmmer
+* pfam_search.py: runs Pfam HMMs over called genes
+* pfam_tophit.py: identify top hits to Pfam families
+* tigrfam.py: run TIGRfam HMMs over called genes
+* tigrfam_tophit.py: identify top hits to TIGRfam families
+* metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
+* ssu.py: identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes
+* trnascan.py: identify tRNAs in genomes
+* trnascan_user_genomes.py: identify tRNAs in User genomes
 
 ### Estimate genome quality
 The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
