@@ -21,7 +21,7 @@ NCBI gene calling is very conservative. This can negatively impact the CheckM es
 * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
 * rna.py: identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in genomes against SILVA
   * check if a new version of SILVA has been released. If so, download this and update the rna.py script to point to the new SILVA data and to store results in a new directory (i.e., currently rna_silva_132).
-  * need to run for both 16S and 23S rRNA genes
+  * need to run for 16S, 23S, and 5S rRNA genes
 * trnascan.py: identify tRNAs in genomes
 * trnascan_user_genomes.py: identify tRNAs in User genomes
 
