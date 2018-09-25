@@ -10,7 +10,47 @@
 
 
 ### Scrape LPSN
-1. Follow instructions at: http://wiki.ecogenomic.org/doku.php?id=gtdblite_static_files
+Go to a empty directory and get the genera listings    
+
+`wget http://www.bacterio.net/-ac.html`    
+`wget http://www.bacterio.net/-dl.html`    
+`wget http://www.bacterio.net/-mr.html`    
+`wget http://www.bacterio.net/-sz.html`    
+
+  
+<code>
+rename 's/-//' ./*
+</code>
+
+Get a list of all the pages that contain genus information    
+<code>
+grep "class='genusspecies'" * | sed -r "s/^.*<a href=['\"]([a-zA-Z0-9]*\.html)['\"]>.*$/http:\/\/www.bacterio.net\/\1/" > genera_sites.list
+</code>
+
+Setup some dirs...    
+`mkdir genus_html`    
+`cd genus_html`    
+`mkdir failed`    
+`touch failed/failed.list`    
+
+
+Get scraping...    
+<code>
+for i in `cat ../genera_sites.list`; do
+    wget $i
+    if [[ $? -ne 0 ]]; then
+        echo $i >> failed/failed.list
+    fi
+done
+</code>
+
+Some html genomes files are not properly formated ( ^M instead of new line )    
+`for i in *.html ; do sed -e "s/^M/\n/g" $i > processed_genomes/$i; done`
+
+
+``DATE=`date +%Y%m%d` ``    
+`perl lpsn_parser.pl -d genus_html/ > ${DATE}_parsed_lpsn_scrape.tsv`
+
 2. Parse lpsn_parser output to generate 3 processed output files (lpsn_genera,lpsn_species,lpsn_strains):
     * metadata_lpsn.py lpsn_parser_file output_directory
 3. Insert LPSN metadata into GTDB:
