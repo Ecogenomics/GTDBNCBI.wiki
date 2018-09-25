@@ -116,6 +116,9 @@ Using the taxdump.tar.gz,assembly_summary_refseq.txt and assembly_summary_genban
     * ncbi_add_taxonomy_to_database.py ncbi_taxonomy.consistent.tsv --genome_list gtdb_metadata.tsv
 6. Add to database:
     * ncbi_add_unfiltered_taxonomy_to_database.py ncbi_taxonomy.tsv --genome_list gtdb_metadata.tsv
+
+### Parse LPSN,DSMZ,Straininfo and NCBI 
+[[Select Strains]]
 		
 ### NCBI type strains (DEPRECATED)
 1. Identify type strains in NCBI taxonomy:
