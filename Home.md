@@ -6,6 +6,7 @@ Updating to a new release of RefSeq/GenBank:
 * [[Generate new exception lists]]
 * Update ACE wiki with new exception list numbers and any new features
 * [[Infer and decorate tree for new release]]
+* [[Create SILVA SSU mapping file]]
 * [[Check Integrity of GTDB]]
 
 Other guides:
