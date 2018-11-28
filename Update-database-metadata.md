@@ -152,7 +152,7 @@ New genomes from NCBI may not yet have a designated domain under the GTDB taxono
 Update the "ncbi_genome_type" field to indicate if a genome is marked as a MAG or SAG at NCBI:
  * ncbi_genome_type.py gtdb_r89_genome_paths.tsv ncbi_genome_type.tsv
  * UPDATE metadata_ncbi SET ncbi_genome_type = NULL
- * python ~/git/gtdb/scripts_dev/metadata_add_to_database.py ncbi_genome_type.tsv /srv/db/gtdb/metadata/metadata_ncbi_genome_type.desc.tsv
+ * metadata_add_to_database.py ncbi_genome_type.tsv /srv/db/gtdb/metadata/metadata_ncbi_genome_type.desc.tsv
 
 ### Representative genomes
 
