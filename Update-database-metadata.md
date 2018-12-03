@@ -66,10 +66,7 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
 2. create tables with metadata for all genomes:
     * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
 3. create NCBI specific metadata tables
-    * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_ar.tsv
-    * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/genbank/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.gb_bac.tsv
-    * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/archaea/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_ar.tsv
-    * ncbi_assembly_file_metadata.py /srv/db/ncbi/from_ftp/genomes/refseq/bacteria/assembly_summary.txt gtdb_metadata.tsv ncbi_summary.rs_bac.tsv
+    * ncbi_assembly_file_metadata.py assembly_summary_refseq.txt assembly_summary_genbank.txt gtdb_r89_metadata.20181203.tsv ncbi_assembly_summary.tsv
     * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release#/genbank/ ncbi_genbank_assembly_metadata.tsv
     * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release#/refseq/ ncbi_refseq_assembly_metadata.tsv
     * ncbi_strain_summary.py --genome_dir_file /srv/db/gtdb/genomes/ncbi/release83/refseq/genome_dirs.tsv --out_dir output_directory --header refseq
@@ -92,10 +89,7 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
     * metadata_add_to_database.py metadata_trna_count.tsv /srv/db/gtdb/metadata/metadata_trna.desc.tsv
 
 5. add NCBI metadata:
-    * metadata_add_to_database.py ncbi_summary.gb_ar.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
-    * metadata_add_to_database.py ncbi_summary.gb_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
-    * metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
-    * metadata_add_to_database.py ncbi_summary.rs_bac.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
+    * metadata_add_to_database.py ncbi_assembly_summary.tsv  /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
 
     * metadata_add_to_database.py strain_identifiers.txt /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
     * metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
@@ -104,7 +98,7 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
 ### Generate 7-rank NCBI taxonomy
 NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
 
-Using the taxdump.tar.gz,assembly_summary_refseq.txt and assembly_summary_genbank.txt downloaded previously:
+Using the taxdump.tar.gz, assembly_summary_refseq.txt and assembly_summary_genbank.txt downloaded previously:
 
 3. Run the ncbi_taxonomy.py script to create an NCBI taxonomy file:
     * ncbi_taxonomy.py . assembly_summary_refseq.txt ncbi_taxonomy_refseq.tsv ncbi_org_name_refseq.tsv
