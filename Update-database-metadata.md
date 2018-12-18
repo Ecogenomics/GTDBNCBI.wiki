@@ -92,6 +92,8 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
     * metadata_add_to_database.py ncbi_assembly_summary.tsv  /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
 
     * metadata_add_to_database.py strain_summary_file.txt /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+    * metadata_add_to_database.py strain_summary_file.txt /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
+
     * metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
     * metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
 
