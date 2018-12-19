@@ -144,7 +144,13 @@ Update the "ncbi_genome_type" field to indicate if a genome is marked as a MAG o
  * UPDATE metadata_ncbi SET ncbi_genome_type = NULL
  * metadata_add_to_database.py ncbi_genome_type.tsv /srv/db/gtdb/metadata/metadata_ncbi_genome_type.desc.tsv
 
-### Representative genomes
+
+### Select type genomes
+1. gtdb_type_information_table.py --lpsn_dir /srv/db/gtdb/metadata/release89/lpsn/lpsn_results/ --dsmz_dir /srv/db/gtdb/metadata/release89/dsmz/ --straininfo_dir /srv/db/gtdb/metadata/release89/straininfo/ --metadata_file gtdb_r89_metadata.20181218.tsv --cpus 38 --output_dir ./results_20181219 --ncbi_names /srv/db/gtdb/metadata/release89/ncbi/taxonomy/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/release89/ncbi/taxonomy/nodes.dmp --source_strain all --year_table year_table.txt
+2. metadata_add_to_database.py gtdb_type_strain_summary.tsv /srv/db/gtdb/metadata/metadata_type_material.desc.tsv
+3. Run GenomeTreeTk workflow for selecting type genomes
+
+### Representative genomes [DEPRECATED]
 
 GTDB representatives are selected based on their estimated genome quality, qualitative quality information at NCBI (e.g., elected as a "reference" genomes), and the Mash distance between genomes. The Mash distance provides a good approximation for ANI.
 
