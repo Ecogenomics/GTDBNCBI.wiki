@@ -102,19 +102,13 @@ NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>
 
 Using the taxdump.tar.gz, assembly_summary_refseq.txt and assembly_summary_genbank.txt downloaded previously:
 
-3. Run the ncbi_taxonomy.py script to create an NCBI taxonomy file:
-    * ncbi_taxonomy.py . assembly_summary_refseq.txt ncbi_taxonomy_refseq.tsv ncbi_org_name_refseq.tsv
-    * ncbi_taxonomy.py . assembly_summary_genbank.txt ncbi_taxonomy_genbank.tsv ncbi_org_name_genbank.tsv
-    * cat ncbi_taxonomy_refseq.tsv ncbi_taxonomy_genbank.tsv > ncbi_taxonomy.tsv
-    * cat ncbi_org_name_refseq.tsv ncbi_org_name_genbank.tsv > ncbi_org_name.tsv
-5. Add NCBI organism names to database:
-    * ncbi_add_organism_name_to_database.py ncbi_org_name.tsv
-5. Convert this to a standard 7-rank taxonomy with the ncbi_standardized_taxonomy.py script:
-    * ncbi_standardized_taxonomy.py ncbi_taxonomy.tsv ncbi_taxonomy.consistent.tsv ncbi_taxonomy.inconsistent.tsv
-6. Add to database:
-    * ncbi_add_taxonomy_to_database.py ncbi_taxonomy.consistent.tsv --genome_list gtdb_metadata.tsv
-6. Add to database:
-    * ncbi_add_unfiltered_taxonomy_to_database.py ncbi_taxonomy.tsv --genome_list gtdb_metadata.tsv
+1. Run the ncbi_taxonomy.py script to create summary files of the NCBI taxonomy file:
+    * ncbi_taxonomy.py . assembly_summary_refseq.txt assembly_summary_genbank.txt ncbi_r<#>
+2. Add NCBI organism names to database:
+    * ncbi_add_organism_name_to_database.py ncbi_r<#>_organism_names.tsv
+3. Add standardized and unfiltered NCBI taxonomies to database:
+    * ncbi_add_taxonomy_to_database.py ncbi_r<#>__standardized.tsv --genome_list gtdb_metadata.tsv
+    * ncbi_add_unfiltered_taxonomy_to_database.py ncbi_r<#>_unfiltered_taxonomy.tsv --genome_list gtdb_metadata.tsv
 
 ### Parse LPSN,DSMZ,Straininfo and NCBI 
 [[Select Strains]]
