@@ -105,7 +105,7 @@ Using the taxdump.tar.gz, assembly_summary_refseq.txt and assembly_summary_genba
 1. Run the ncbi_taxonomy.py script to create summary files of the NCBI taxonomy file:
     * ncbi_taxonomy.py . assembly_summary_refseq.txt assembly_summary_genbank.txt ncbi_r<#>
 2. Add NCBI organism names to database:
-    * ncbi_add_organism_name_to_database.py ncbi_r<#>_organism_names.tsv
+    * ncbi_add_organism_name_to_database.py ncbi_r<#>_organism_names.tsv --genome_list gtdb_metadata.tsv
 3. Add standardized and unfiltered NCBI taxonomies to database:
     * ncbi_add_taxonomy_to_database.py ncbi_r<#>__standardized.tsv --genome_list gtdb_metadata.tsv
     * ncbi_add_unfiltered_taxonomy_to_database.py ncbi_r<#>_unfiltered_taxonomy.tsv --genome_list gtdb_metadata.tsv
