@@ -62,7 +62,7 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
 
 ### Metadata
 1. import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
-    * ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv --genome_list metadata_r78.csv
+    * ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv checkm.qa_sh100.tsv --genome_list metadata_r78.csv
 2. create tables with metadata for all genomes:
     * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
 3. create NCBI specific metadata tables
