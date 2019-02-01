@@ -162,7 +162,20 @@ Each species in the GTDB is represented by a single type genome. Ideally, this i
     * genometreetk qc_genomes ...
     * genometreetk tree_gids ...
 3. Update GTDB with proposed species assignments so this information is available for curation:
-    * 
+    * metadata_add_gtdb_species.py gtdb_user_clusters.tsv gtdb_ncbi
+4. Dump unfiltered MSA from GTDB:
+    * gtdb -t 40 tree create --genome_batchfile gids_bac_validation.lst --marker_set_ids 1 --output bac_val --no_trim --guaranteed_batchfile gids_bac_validation.lst --prefix gtdb_r89_bac_val --no_tree --no_alignment --taxa_filter d__Bacteria
+    * gtdb -t 40 tree create --genome_batchfile gids_ar_validation.lst --marker_set_ids 2 --output ar_val --no_trim --guaranteed_batchfile gids_ar_validation.lst --prefix gtdb_r89_ar_val --no_tree --no_alignment --taxa_filter d__Archaea
+5. Trim the MSA using GTDB-Tk:
+    * trim_msa.py --min_perc_aa 0 --msa gtdb_r89_bac_val_concatenated.faa --marker_list gtdb_r89_bac_val_markers_info.tsv --out_dir trim_msa
+6. Infer tree with FastTree:
+    * FastTreeMP -wag -gamma -log fasttree.log < ./trim_msa/filtered_msa.faa > gtdb_r89_bac.sh_support.tree
+7. Calculate bootstraps:
+    * genometreetk bootstrap gtdb_r89_bac_val.sh_support.tree ./trim_msa/filtered_msa.faa bootstrap -c 15
+8. Root, decorate, and scale tree:
+    * genometreetk outgroup ...
+    * phylorank decorate ...
+    * phylorank outliers ...
 
 ### Representative genomes [DEPRECATED]
 
