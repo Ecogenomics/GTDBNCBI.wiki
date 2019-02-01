@@ -152,6 +152,18 @@ Update the "ncbi_genome_category" field to indicate if a genome is marked as a M
 4. Add representative genomes and clustering information to the GTDB:
   * metadata_add_representatives_to_database.py cluster_named_types/gtdb_type_genome_clusters.tsv cluster_de_novo/gtdb_rep_genome_clusters.tsv
 
+### Type genomes for species clusters
+
+Each species in the GTDB is represented by a single type genome. Ideally, this is the type strain of the species as determined by consulting LPSN, DSMZ, and/or StrainInfo. When a genome from the type strain is not available, a proxytype is selected to act as the type genome for the species. 
+
+1. Export metadata for genomes in the GTDB (should contain update NCBI taxonomy and type material information):
+    * gtdb metadata export --format tab --output gtdb_r86_metadata.tsv
+2. Run the GenomeTreeTk's _Select representative genomes_ workflow, e.g.:
+    * genometreetk qc_genomes ...
+    * genometreetk tree_gids ...
+3. Update GTDB with proposed species assignments so this information is available for curation:
+    * 
+
 ### Representative genomes [DEPRECATED]
 
 GTDB representatives are selected based on their estimated genome quality, qualitative quality information at NCBI (e.g., elected as a "reference" genomes), and the Mash distance between genomes. The Mash distance provides a good approximation for ANI.
