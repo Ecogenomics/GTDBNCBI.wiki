@@ -164,7 +164,7 @@ Each species in the GTDB is represented by a single type genome. Ideally, this i
 3. Update GTDB with proposed species assignments so this information is available for curation:
     * metadata_add_gtdb_proposed_species.py gtdb_user_clusters.tsv gtdb_ncbi
 4. Update GTDB with representative information:
-    * metadata_add_gtdb_proposed_species.py gtdb_user_clusters.tsv gtdb_ncbi
+    * metadata_add_representatives_to_database.py gtdb_user_clusters.tsv gtdb_ncbi
 5. Dump unfiltered MSA from GTDB:
     * gtdb -t 40 tree create --genome_batchfile gids_bac_validation.lst --marker_set_ids 1 --output bac_val --no_trim --guaranteed_batchfile gids_bac_validation.lst --prefix gtdb_r89_bac_val --no_tree --no_alignment --taxa_filter d__Bacteria
     * gtdb -t 40 tree create --genome_batchfile gids_ar_validation.lst --marker_set_ids 2 --output ar_val --no_trim --guaranteed_batchfile gids_ar_validation.lst --prefix gtdb_r89_ar_val --no_tree --no_alignment --taxa_filter d__Archaea
