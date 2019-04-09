@@ -13,3 +13,6 @@ Other guides:
 * [[Update GTDB taxonomy]]
 * [[Create GTDB SSU tree]]
 * [[Useful PostgresQL Commands]]
+
+Running the GTDB tool:
+* [[Taxonomy]]
