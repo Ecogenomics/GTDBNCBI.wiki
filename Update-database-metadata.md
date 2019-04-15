@@ -171,7 +171,7 @@ Each species in the GTDB is represented by a single type genome. Ideally, this i
 6. Trim the MSA using GTDB-Tk:
     * trim_msa.py --min_perc_aa 0 --msa gtdb_r89_bac_val_concatenated.faa --marker_list gtdb_r89_bac_val_markers_info.tsv --out_dir trim_msa
 7. Infer tree with FastTree:
-    * FastTreeMP -wag -gamma -log fasttree.log < ./trim_msa/filtered_msa.faa > gtdb_r89_bac.sh_support.tree
+    * FastTreeMP -wag -log fasttree.log < ./trim_msa/filtered_msa.faa > gtdb_r89_bac.sh_support.tree
 8. Calculate bootstraps:
     * genometreetk bootstrap gtdb_r89_bac_val.sh_support.tree ./trim_msa/filtered_msa.faa bootstrap -c 15
 9. Root, decorate, and scale tree:
