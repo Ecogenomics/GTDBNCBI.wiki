@@ -30,4 +30,4 @@ replaced with a NCBI genome accession where available and a UBA ID otherwise.
 Three files spanning different sets of 16S rRNA sequences are placed on the GTDB website:
 * bac120_ssu_r89.fna: a single 16S rRNA sequence for each bacterial representative genomes. The 16S rRNA sequence with the highest bitscore is selected for each representative genome.
 * ar122_ssu_r89.fna: a single 16S rRNA sequence for each bacterial representative genomes. The 16S rRNA sequence with the highest bitscore is selected for each representative genome.
-* ssu_r89.fna: contains all 16S rRNA sequences identified across the set of GTDB genomes passing QC. No 16S rRNA gene length or contig length filtering is applied.
+* ssu_r89.fna: contains all 16S rRNA sequences identified across the set of GTDB genomes passing QC.
