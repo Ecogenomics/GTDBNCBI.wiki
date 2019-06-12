@@ -4,7 +4,7 @@ https://data.ace.uq.edu.au/public/gtdb/data/releases
 # Prerequisites
 * GTDB database must be updated to contain latest species clustering information
 * GTDB database must be updated to contain the latest GTDB taxonomy
-* The updated database should be dumped to a TSV file:
+* Data in the updated database should be dumped to a TSV file:
 > gtdb metadata export --format tab --output gtdb_r<version>_metadata_<date>.tsv
 
 # Generating data files
