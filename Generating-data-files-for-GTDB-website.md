@@ -26,8 +26,25 @@ Bacterial and archaeal taxonomy files spanning the species representative genome
 This creates the `bac120_taxonomy_r89.tsv` and `ar122_taxonomy_r89.tsv` taxonomy files. GTDB user genome IDs are
 replaced with a NCBI genome accession where available and a UBA ID otherwise.
 
+## Reference trees
+The archaeal and bacterial trees used during curation must be modified to replace all GTDB user genomes IDs. Reference trees for the GTDB website can be created
+with:
+> gtdb_release_tk tree_files gtdb_r89_bac.tree gtdb_ar_r89_4_0.tree user_gid_table.tsv 89 .
+
+The input trees must already be stripped of dummy curation nodes. This can be done with the `remove_dummy` method of
+the [GTDB Validation Tk](https://github.com/Ecogenomics/gtdb_validation_tk).
+
+## Species cluster file
+The species cluster file `gtdb_clusters_final.tsv` produced by the [GenomeTreeTk](https://github.com/dparks1134/GenomeTreeTk/) must be modified to ensure correct genome
+IDs for GTDB user genomes. The file place on the website is also slightly simplified. The
+species cluster file for the website can be created with:
+> gtdb_release_tk sp_cluster_file gtdb_r89_metadata_20190612.tsv gtdb_clusters_final.tsv user_gid_table.tsv 89 .
+
 ## SSU files
 Three files spanning different sets of 16S rRNA sequences are placed on the GTDB website:
 * bac120_ssu_r89.fna: a single 16S rRNA sequence for each bacterial representative genomes. The longest identified 16S rRNA sequence is selected for each representative genome.
 * ar122_ssu_r89.fna: a single 16S rRNA sequence for each bacterial representative genomes. The longest identified 16S rRNA sequence is selected for each representative genome.
 * ssu_r89.fna: contains all 16S rRNA sequences identified across the set of GTDB genomes passing QC.
+
+There files can be created with:
+> gtdb_release_tk ssu_files gtdb_r89_metadata_20190612.tsv gtdb_clusters_final.tsv user_gid_table.tsv gtdb_r89_genome_paths_20190612.tsv 89 .
