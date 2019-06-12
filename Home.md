@@ -11,6 +11,7 @@ Updating to a new release of RefSeq/GenBank:
 
 Other guides:
 * [[Update GTDB taxonomy]]
+* [[Generating data files for GTDB website]]
 * [[Create GTDB SSU tree]]
 * [[Useful PostgresQL Commands]]
 
