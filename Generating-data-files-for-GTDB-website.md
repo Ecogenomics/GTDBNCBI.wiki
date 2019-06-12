@@ -51,8 +51,9 @@ There files can be created with:
 
 # Gene files for representative genomes
 
-Information about individual marker genes along with individual MSAs are provided on the GTDB website. Initial version of these files can be obtained from the GTDB, e.g.:
-> gtdb tree create --no_tree --no_trim --individual --prefix ar122 --taxa_filter d__Archaea --genome_batchfile gtdb_ar_r89_taxonomy.tsv --marker_set_ids 2 --guaranteed_batchfile gtdb_ar_r89_taxonomy.tsv --output ar122_individual_gene_files
+Information about individual marker genes along with individual MSAs are provided on the GTDB website. Initial version of these files can be obtained from the GTDB:
+> gtdb -t 40 tree create --no_tree --no_trim --individual --prefix bac120 --taxa_filter d__Bacteria --genome_batchfile gtdb_r89_bac_taxonomy.tsv --marker_set_ids 1 --guaranteed_batchfile gtdb_r89_bac_taxonomy.tsv --output bac120_individual_gene_files
+> gtdb tree create --no_tree --no_trim --individual --prefix ar122 --taxa_filter d__Archaea --genome_batchfile gtdb_r89_ar_taxonomy.tsv --marker_set_ids 2 --guaranteed_batchfile gtdb_r89_ar_taxonomy.tsv --output ar122_individual_gene_files
 
 The `gtdb_ar_r89_taxonomy.tsv` indicates the taxonomy of all representative genomes and must still contain GTDB user genomes as U_ identifiers. These files can then be modified for the GTDB website:  
-> gtdb_release_tk marker_files ar122_individual_gene_files user_gid_table.tsv 89 .
+> gtdb_release_tk marker_files bac120_individual_gene_files ar122_individual_gene_files user_gid_table.tsv 89 .
