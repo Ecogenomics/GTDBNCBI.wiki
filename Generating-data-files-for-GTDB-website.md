@@ -6,6 +6,8 @@ https://data.ace.uq.edu.au/public/gtdb/data/releases
 * GTDB database must be updated to contain the latest GTDB taxonomy
 * Data in the updated database should be dumped to a TSV file, e.g.:
 > gtdb metadata export --format tab --output gtdb_r89_metadata_20190612.tsv
+* The path to the data directory for each genome in the GTDB should be dumped to a TSV file, e.g.:
+> gtdb power genome_paths --output gtdb_r89_genome_paths_20190612.tsv
 
 # Generating data files
 Functionality for generating website data files is being moved into the [GTDB Release Tk](https://github.com/Ecogenomics/gtdb-release-tk), but currently exists in a number of Python
@@ -18,3 +20,9 @@ Bacterial and archaeal taxonomy files spanning the species representative genome
 
 This creates the `bac120_taxonomy_r89.tsv` and `ar122_taxonomy_r89.tsv` taxonomy files. GTDB user genome IDs are
 replaced with a NCBI genome accession where available and a UBA ID otherwise.
+
+## SSU files
+Three files spanning different sets of 16S rRNA sequences are placed on the GTDB website:
+* bac120_ssu_r89.fna: a single 16S rRNA sequence for each bacterial representative genomes. Only 16S rRNA sequence >1200bp and residing on contigs >5kb are considered. The 16S rRNA sequence with the highest bitscore is selected for each representative genome.
+* ar122_ssu_r89.fna: a single 16S rRNA sequence for each bacterial representative genomes. Only 16S rRNA sequence >900bp and residing on contigs >5kb are considered. The 16S rRNA sequence with the highest bitscore is selected for each representative genome.
+* ssu_r89.fna: contains all 16S rRNA sequences identified across the set of GTDB genomes passing QC. No 16S rRNA gene length or contig length filtering is applied.
