@@ -4,8 +4,8 @@ https://data.ace.uq.edu.au/public/gtdb/data/releases
 # Prerequisites
 * GTDB database must be updated to contain latest species clustering information
 * GTDB database must be updated to contain the latest GTDB taxonomy
-* Data in the updated database should be dumped to a TSV file:
-> gtdb metadata export --format tab --output gtdb_r<version>_metadata_<date>.tsv
+* Data in the updated database should be dumped to a TSV file, e.g.:
+> gtdb metadata export --format tab --output gtdb_r89_metadata_20190612.tsv
 
 # Generating data files
 Functionality for generating website data files is being moved into the [GTDB Release Tk](https://github.com/Ecogenomics/gtdb-release-tk), but currently exists in a number of Python
