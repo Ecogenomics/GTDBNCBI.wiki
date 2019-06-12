@@ -48,3 +48,11 @@ Three files spanning different sets of 16S rRNA sequences are placed on the GTDB
 
 There files can be created with:
 > gtdb_release_tk ssu_files gtdb_r89_metadata_20190612.tsv gtdb_clusters_final.tsv user_gid_table.tsv gtdb_r89_genome_paths_20190612.tsv 89 .
+
+# Gene files for representative genomes
+
+Information about individual marker genes along with individual MSAs are provided on the GTDB website. Initial version of these files can be obtained from the GTDB, e.g.:
+> gtdb tree create --no_tree --no_trim --individual --prefix ar122 --taxa_filter d__Archaea --genome_batchfile gtdb_ar_r89_taxonomy.tsv --marker_set_ids 2 --guaranteed_batchfile gtdb_ar_r89_taxonomy.tsv --output ar122_individual_gene_files
+
+The `gtdb_ar_r89_taxonomy.tsv` indicates the taxonomy of all representative genomes and must still contain GTDB user genomes as U_ identifiers. These files can then be modified for the GTDB website:  
+> gtdb_release_tk marker_files ar122_individual_gene_files user_gid_table.tsv 89 .
