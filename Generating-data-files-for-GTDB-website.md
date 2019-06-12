@@ -9,6 +9,11 @@ https://data.ace.uq.edu.au/public/gtdb/data/releases
 * The path to the data directory for each genome in the GTDB should be dumped to a TSV file, e.g.:
 > gtdb power genome_paths --output gtdb_r89_genome_paths_20190612.tsv
 
+# Updating config.py
+
+The `config.py` file in the [GTDB Release Tk](https://github.com/Ecogenomics/gtdb-release-tk) must be
+updated to reflect any changes in the path to data files.
+
 # Generating data files
 Functionality for generating website data files is being moved into the [GTDB Release Tk](https://github.com/Ecogenomics/gtdb-release-tk), but currently exists in a number of Python
 and SQL scripts. The examples below are all for GTDB r89 and version numbers should be updated
