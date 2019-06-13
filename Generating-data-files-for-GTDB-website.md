@@ -49,8 +49,7 @@ Three files spanning different sets of 16S rRNA sequences are placed on the GTDB
 There files can be created with:
 > gtdb_release_tk ssu_files gtdb_r89_metadata_20190612.tsv gtdb_clusters_final.tsv user_gid_table.tsv gtdb_r89_genome_paths_20190612.tsv 89 .
 
-# Gene files for representative genomes
-
+## Gene files for representative genomes
 Information about individual marker genes along with individual MSAs are provided on the GTDB website. Initial version of these files can be obtained from the GTDB:
 > gtdb -t 40 tree create --no_tree --no_trim --individual --prefix bac120 --taxa_filter d__Bacteria --genome_batchfile gtdb_r89_bac_taxonomy.tsv --marker_set_ids 1 --guaranteed_batchfile gtdb_r89_bac_taxonomy.tsv --output bac120_individual_gene_files
 
@@ -62,3 +61,8 @@ The `gtdb_ar_r89_taxonomy.tsv` indicates the taxonomy of all representative geno
 This produces the files:
 * bac120/ar122_msa_marker_info_r89.tsv 
 * bac120/ar122_msa_individual_genes_r89.tar.gz
+
+## MSA files
+MSA files used to produce the GTDB reference trees are created by the `gtdb tree create` command. These files need
+to be processed to contain suitable genome IDs for GTDB user genomes:
+>gtdb_release_tk msa_files gtdb_r89_bac_filtered_msa.faa gtdb_r89_ar_filtered_msa.faa gtdb_r89_metadata_20190612.tsv user_gid_table.tsv 89 .
