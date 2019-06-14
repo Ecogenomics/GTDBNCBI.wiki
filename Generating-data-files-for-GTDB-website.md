@@ -66,3 +66,8 @@ This produces the files:
 MSA files used to produce the GTDB reference trees are created by the `gtdb tree create` command. These files need
 to be processed to contain suitable genome IDs for GTDB user genomes:
 >gtdb_release_tk msa_files gtdb_r89_bac_filtered_msa.faa gtdb_r89_ar_filtered_msa.faa gtdb_r89_metadata_20190612.tsv user_gid_table.tsv 89 .
+
+## Taxonomy Comparison file
+This tool tracks changes between 2 different taxonomy files. The genomes ids in those files are automatically changed to Genbank of UBA ids to run the comparison.
+This functionality will return 10 files ( 5 Bacterial and 5 Archaeal from phylum to genus ) that can be copied to an excel spreadsheet.
+> gtdb_release_tk tax_comp_files --reference_taxonomy_file input/r86_taxonomy.tsv --new_taxonomy_file input/r89_taxonomy.tsv --output_dir results --user_gid_table user_gid_table.tsv
