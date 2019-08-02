@@ -11,43 +11,22 @@ NCBI taxonomy information should be downloaded on the same day that we sync with
     * cd /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
     * rsync ftp.ncbi.nih.gov::pub/taxonomy/taxdump.tar.gz .
 
-### Download the latest RefSeq and GenBank assembly data (in /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy) :
-    * rsync ftp.ncbi.nlm.nih.gov::genomes/refseq/archaea/assembly_summary.txt assembly_summary_archaea_refseq.txt
-    * rsync ftp.ncbi.nlm.nih.gov::genomes/refseq/bacteria/assembly_summary.txt assembly_summary_bacteria_refseq.txt
-    * rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/archaea/assembly_summary.txt assembly_summary_archaea_genbank.txt
-    * rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/bacteria/assembly_summary.txt assembly_summary_bacteria_genbank.txt
+### Download the latest RefSeq and GenBank assembly data 
+1. In /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy):
+    * rsync ftp.ncbi.nlm.nih.gov::genomes/refseq/archaea/assembly_summary.txt assembly_summary_archaea_refseq.txt    
+    * rsync ftp.ncbi.nlm.nih.gov::genomes/refseq/bacteria/assembly_summary.txt assembly_summary_bacteria_refseq.txt    
+    * rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/archaea/assembly_summary.txt assembly_summary_archaea_genbank.txt    
+    * rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/bacteria/assembly_summary.txt assembly_summary_bacteria_genbank.txt    
 
-for EACH of the assembly summary file downloaded get the 20th colum of the file ( this is the ftp URL for each assemblies)
+2. For EACH of the assembly summary file downloaded get the 20th colum of the file ( this is the ftp URL for each assemblies):
     * cut -f20 assembly_summary_bacteria_refseq.txt > bac120_refseq_r95.lst
     * remove the 2 first line of each list
-run the rsync command for each of them
+3. Run the rsync command for each of them
     * cd /srv/db/ncbi/from_ftp/
     * cat /srv/db/gtdb/metadata/release95/ncbi/taxonomy/bac120_genbank_r95.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
 
 
 
-
-
-### Sync with NCBI databases
-In `/srv/db/ncbi/from_ftp` sync with RefSeq and GenBank:
-```
-rsync_genbank.sh > rsync_genbank_<version>_<date>.out
-rsync_refseq.sh > rsync_refseq_<version>_<date>.out
-```
-
-### Download Latest NCBI taxonomy
-NCBI taxonomy information should be downloaded on the same day that we sync with NCBI.
-
-1. Create the new NCBI taxonomy metadata directory:
-    * mkdir -p /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
-
-2. Download and extract the latest NCBI taxonomy database:
-    * cd /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
-    * wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
-
-2. Download the latest RefSeq and GenBank assembly data:
-    * ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/assembly_summary_refseq.txt
-    * ftp://ftp.ncbi.nlm.nih.gov/genomes/genbank/assembly_summary_genbank.txt
 
 ### Copy from NCBI Folder to GTDB Folder
 
@@ -56,6 +35,10 @@ Create the new <release#> folder in `/srv/db/gtdb/genomes/ncbi/`:
 mkdir -p /srv/db/gtdb/genomes/ncbi/<release#>/refseq/
 mkdir -p /srv/db/gtdb/genomes/ncbi/<release#>/genbank/
 ```
+
+
+TO REVIEW AFTER THIS STAGE    
+
 Before copying, list all records in GenBank and RefSeq FTP folders:	
 ```
 scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/genbank/ /srv/db/gtdb/metadata/<release#>/ncbi/ncbi_genbank_genome_dirs.tsv -ftp
