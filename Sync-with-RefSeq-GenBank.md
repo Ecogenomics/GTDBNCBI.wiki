@@ -1,4 +1,32 @@
-NCBI is currently updating RefSeq/GenBank on odd numbered months. We are aiming to update the GTDB with each release. Rsync is used to mirror the genome assemblies on NCBI's FTP site. 
+NCBI is currently updating RefSeq/GenBank on odd numbered months. We are aiming to update the GTDB every 3 releases. 
+Rsync is used to mirror the genome assemblies on NCBI's FTP site. 
+
+### Download Latest NCBI taxonomy
+NCBI taxonomy information should be downloaded on the same day that we sync with NCBI.
+
+1. Create the new NCBI taxonomy metadata directory:
+    * mkdir -p /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
+
+2. Download and extract the latest NCBI taxonomy database:
+    * cd /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
+    * rsync ftp.ncbi.nih.gov::pub/taxonomy/taxdump.tar.gz .
+
+### Download the latest RefSeq and GenBank assembly data (in /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy) :
+    * rsync ftp.ncbi.nlm.nih.gov::genomes/refseq/archaea/assembly_summary.txt assembly_summary_archaea_refseq.txt
+    * rsync ftp.ncbi.nlm.nih.gov::genomes/refseq/bacteria/assembly_summary.txt assembly_summary_bacteria_refseq.txt
+    * rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/archaea/assembly_summary.txt assembly_summary_archaea_genbank.txt
+    * rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/bacteria/assembly_summary.txt assembly_summary_bacteria_genbank.txt
+
+for EACH of the assembly summary file downloaded get the 20th colum of the file ( this is the ftp URL for each assemblies)
+    * cut -f20 assembly_summary_bacteria_refseq.txt > bac120_refseq_r95.lst
+    * remove the 2 first line of each list
+run the rsync command for each of them
+    * cd /srv/db/ncbi/from_ftp/
+    * cat /srv/db/gtdb/metadata/release95/ncbi/taxonomy/bac120_genbank_r95.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
+
+
+
+
 
 ### Sync with NCBI databases
 In `/srv/db/ncbi/from_ftp` sync with RefSeq and GenBank:
