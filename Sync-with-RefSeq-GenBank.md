@@ -36,14 +36,11 @@ mkdir -p /srv/db/gtdb/genomes/ncbi/<release#>/refseq/
 mkdir -p /srv/db/gtdb/genomes/ncbi/<release#>/genbank/
 ```
 
-
-TO REVIEW AFTER THIS STAGE    
-
 Before copying, list all records in GenBank and RefSeq FTP folders:	
 ```
-scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/genbank/ /srv/db/gtdb/metadata/<release#>/ncbi/ncbi_genbank_genome_dirs.tsv -ftp
-scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/from_ftp/genomes/refseq/ /srv/db/gtdb/metadata/<release#>/ncbi/ncbi_refseq_genome_dirs.tsv -ftp
+scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/new_ftp_structure/genomes/all/ /srv/db/gtdb/metadata/<release#>/ncbi/genome_dirs.tsv
 ```
+
 Update RefSeq
 ```
 python update_refseq_from_ftp_files_uncompressed.py 
