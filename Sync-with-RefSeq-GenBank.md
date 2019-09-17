@@ -43,32 +43,37 @@ scripts_dev/ncbi_genome_dirs.py /srv/db/ncbi/new_ftp_structure/genomes/all/ /srv
 
 Update RefSeq
 ```
-python update_refseq_from_ftp_files_uncompressed.py 
-  --ftp_refseq_directory /srv/db/ncbi/from_ftp/genomes/refseq/
-  --new_refseq_directory /srv/db/gtdb/genomes/ncbi/release76/refseq/
-  --ftp_genome_dirs_file /srv/db/gtdb/metadata/release76/ncbi_refseq_genome_dirs.tsv
-  --old_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release75/refseq/genome_dirs.tsv
+python scripts_dev/ncbi_ftp_update/update_refseq_from_ftp_files_uncompressed.py    
+--ftp_refseq_directory /srv/db/ncbi/new_ftp_structure/genomes/all/     
+--new_refseq_directory /srv/db/gtdb/genomes/ncbi/release95/refseq/    
+--ftp_genome_dirs_file /srv/db/gtdb/metadata/release95/ncbi/ftp_genome_dirs.tsv    
+--old_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release89/refseq/genome_dirs.tsv    
+--arc_assembly_summary /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_refseq.txt     
+--bac_assembly_summary /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt > refseq/update_refseq_from_ftp_files_uncompressed.log
+
 ```
-_Note: This update takes about 24hrs for 62K genomes_
 
 List all records in the new RefSeq folder
 ```
-scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/<release#>/refseq/ /srv/db/gtdb/genomes/ncbi/<release#>/refseq/genome_dirs.tsv 
+python scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ /srv/db/gtdb/genomes/ncbi/release95/refseq/genome_dirs.tsv
 ```
 Update GenBank folder
 ```
-python update_genbank_from_ftp_files_uncompressed.py
-  --ftp_genbank_directory /srv/db/ncbi/from_ftp/genomes/genbank/
-  --new_genbank_directory /srv/db/gtdb/genomes/ncbi/release76/genbank/
-  --ftp_genbank_genome_dirs_file /srv/db/gtdb/metadata/release76/ncbi/ncbi_genbank_genome_dirs.tsv
-  --old_genbank_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release75/genbank/genome_dirs.tsv
-  --new_refseq_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv
+python scripts_dev/ncbi_ftp_update/update_genbank_from_ftp_files_uncompressed.py    
+--ftp_genbank_directory /srv/db/ncbi/new_ftp_structure/genomes/all/    
+--new_genbank_directory ~/tmp_dir/test_update_refseq_multithreads/    
+--ftp_genbank_genome_dirs_file /srv/db/gtdb/metadata/release95/ncbi/ftp_genome_dirs.tsv    
+--old_genbank_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release89/genbank/genome_dirs.tsv    
+--arc_assembly_summary /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt    
+--bac_assembly_summary /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt    
+--cpus 30    
+--new_refseq_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release95/refseq/genome_dirs.tsv
 ```
 For the next steps of the update, go to [[Update database metadata]]
   
 ====================================================================================================================
 
-*_How update_refseq_from_ftp.py works:_
+*_How update_refseq_from_ftp.py works (TO REVIEW):_
 
 * For each domain:
     * List the RefSeq records present in the FTP folder (they have to be qualified as latest)
