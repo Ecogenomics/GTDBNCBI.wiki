@@ -69,6 +69,11 @@ python scripts_dev/ncbi_ftp_update/update_genbank_from_ftp_files_uncompressed.py
 --cpus 30    
 --new_refseq_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release95/refseq/genome_dirs.tsv
 ```
+List all records in the new RefSeq folder
+```
+python scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ /srv/db/gtdb/genomes/ncbi/release95/genbank/genome_dirs.tsv
+```
+
 For the next steps of the update, go to [[Update database metadata]]
   
 ====================================================================================================================
