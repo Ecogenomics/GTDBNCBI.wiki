@@ -7,10 +7,8 @@ All scripts are in the _scripts_dev_ directory.
 ### Call genes on RefSeq and GenBank genomes
 NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and result in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal:
 * module load biolib prodigal
-* prodigal.py ./genbank/archaea -t 38
-* prodigal.py ./genbank/bacteria -t 38
-* prodigal.py ./refseq/archaea -t 38
-* prodigal.py ./refseq/bacteria -t 38
+* prodigal.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ -t 30
+* prodigal.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ -t 30
 
 ### Search and Align HMMs:
 *  module load pfam_search/0.1 hmmer
