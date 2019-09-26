@@ -12,9 +12,15 @@ NCBI gene calling is very conservative. This can negatively impact the CheckM es
 
 ### Search and Align HMMs:
 *  module load pfam_search/0.1 hmmer
-* pfam_search.py: runs Pfam HMMs over called genes
+* pfam_search.py: runs Pfam HMMs over called genes    
+`python pfam_search.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ report_gcf.log -t 20`    
+`python pfam_search.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ extra_gbk_report_gcf.log -t 20`
 * pfam_tophit.py: identify top hits to Pfam families
+python pfam_tophit.py GCF/ -t 45
+python pfam_tophit.py GCA/ -t 45
 * tigrfam.py: run TIGRfam HMMs over called genes
+`python tigrfam.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ report_gcf.log -t 20`    
+`python tigrfam.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ extra_gbk_report_gcf.log -t 20`
 * tigrfam_tophit.py: identify top hits to TIGRfam families
 * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
 * rna_silva.py: identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in genomes against SILVA
