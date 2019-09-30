@@ -6,22 +6,36 @@ All scripts are in the _scripts_dev_ directory.
 
 ### Call genes on RefSeq and GenBank genomes
 NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and result in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal:
-* module load biolib prodigal
-* prodigal.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ -t 30
-* prodigal.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ -t 30
+```
+module load biolib prodigal
+prodigal.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ -t 30
+prodigal.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ -t 30
+```
 
 ### Search and Align HMMs:
-*  module load pfam_search/0.1 hmmer
+```
+module load pfam_search/0.1 hmmer
+```
 * pfam_search.py: runs Pfam HMMs over called genes    
-`python pfam_search.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ report_gcf.log -t 20`    
-`python pfam_search.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ extra_gbk_report_gcf.log -t 20`
+```
+python pfam_search.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ report_gcf.log -t 20    
+python pfam_search.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ extra_gbk_report_gcf.log -t 20
+```
 * pfam_tophit.py: identify top hits to Pfam families
+```
 python pfam_tophit.py GCF/ -t 45
 python pfam_tophit.py GCA/ -t 45
+```
 * tigrfam.py: run TIGRfam HMMs over called genes
-`python tigrfam.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ report_gcf.log -t 20`    
-`python tigrfam.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ extra_gbk_report_gcf.log -t 20`
+```
+python tigrfam.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ report_gcf.log -t 20    
+python tigrfam.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ extra_gbk_report_gcf.log -t 20
+```
 * tigrfam_tophit.py: identify top hits to TIGRfam families
+```
+python scripts_dev/tigrfam_tophit.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ -t 30
+python scripts_dev/tigrfam_tophit.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ -t 30
+```
 * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
 * rna_silva.py: identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in genomes against SILVA
   * check if a new version of SILVA has been released. If so, download this and update the rna_silva.py script to point to the new SILVA data and to store results in a new directory (i.e., currently rna_silva_132).
