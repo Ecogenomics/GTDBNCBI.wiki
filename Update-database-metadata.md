@@ -84,19 +84,38 @@ python scripts_dev/checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release95/genb
 With the CheckM profile generated, new and updated genomes can be pushed to the database.
 
 1. Create a duplicate of the current database in PostgresQL:
-    * CREATE DATABASE <_database_name_> (ie database_name = gtdb_release76)
+```
+CREATE DATABASE <_database_name_> (ie database_name = gtdb_release76)
+```
 2. Populate the new created database with the data from the previous version (ie gtdb_release75):
-    * pg_dump -h <_hostname_> -p <_port_> -U <_user_> gtdb_release75 -f ~/pg_dumps/gtdb_release75_duplicate.sql
-    * psql -h <_hostname_> -p <_port_> -U <_user_> -d gtdb_release76 -f ~/pg_dumps/gtdb_release75_duplicate.sql
+```
+pg_dump -h <_hostname_> -p <_port_> -U <_user_> gtdb_release75 -f ~/pg_dumps/gtdb_release75_duplicate.sql
+psql -h <_hostname_> -p <_port_> -U <_user_> -d gtdb_release76 -f ~/pg_dumps/gtdb_release75_duplicate.sql
+```
 3. In script_devs/ncbi_ftp_update/database_configuration folder, modify the [ConfigFTPUpdate](https://github.com/Ecogenomics/GTDBNCBI/blob/master/scripts_dev/ncbi_ftp_update/database_configuration/ConfigFTPUpdateTemplate.py) file to point to the new database:
-    * GTDB_DB_NAME = "gtdb_release76"
+```
+GTDB_DB_NAME = "gtdb_release76"
+```
 4. In script_devs/ncbi_ftp_update folder:
-    * python update_database.py --checkm_profile_new_genomes /srv/whitlam/bio/db/gtdb/metadata/release76/checkm/checkm.profiles.tsv --genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv --ftp_download_date 2016-05-17 --database refseq
-    * python update_database.py --checkm_profile_new_genomes /srv/whitlam/bio/db/gtdb/metadata/release76/checkm/checkm.profiles.tsv --genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/genbank/genome_dirs.tsv --ftp_download_date 2016-05-17 --database genbank
+```
+python update_database.py 
+--checkm_profile_new_genomes /srv/whitlam/bio/db/gtdb/metadata/release76/checkm/checkm.profiles.tsv 
+--genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv 
+--ftp_download_date 2016-05-17 
+--database refseq
+
+python update_database.py 
+--checkm_profile_new_genomes /srv/whitlam/bio/db/gtdb/metadata/release76/checkm/checkm.profiles.tsv 
+--genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/genbank/genome_dirs.tsv 
+--ftp_download_date 2016-05-17 
+--database genbank
+```
 
 ### Realign updated NCBI genomes
 When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.1 -> GCF_000000.2) needs to be realigned because all aligned markers have been removed.  
-* gtdb -r power realign_updated_genomes
+```
+gtdb -r power realign_updated_genomes
+```
 
 ### Metadata
 1. import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
