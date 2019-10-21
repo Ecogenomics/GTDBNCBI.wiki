@@ -73,14 +73,11 @@ python ~/development/GTDBNCBI/scripts_dev/trnascan.py refseq/GCF
 The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
 
 1. estimate genome quality for new genomes in RefSeq and GenBank:
-    * * module load biolib checkm
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/refseq/archaea/ /srv/db/gtdb/genomes/ncbi/release#/refseq/report_gcf.log ./refseq/archaea -c 32
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/refseq/bacteria/ /srv/db/gtdb/genomes/ncbi/release#/refseq/report_gcf.log ./refseq/bacteria -c 32
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/genbank/archaea/ /srv/db/gtdb/genomes/ncbi/release#/genbank/extra_gbk_report_gcf.log ./genbank/archaea -c 32
-    * checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release#/genbank/bacteria/ /srv/db/gtdb/genomes/ncbi/release#/genbank/extra_gbk_report_gcf.log ./genbank/bacteria -c 32
-
-
-
+```
+module load biolib checkm
+python scripts_dev/checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ /srv/db/gtdb/genomes/ncbi/release95/refseq/report_gcf.log checkm/refseq/ -c 35
+python scripts_dev/checkm_lineage_ms.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ /srv/db/gtdb/genomes/ncbi/release95/genbank/extra_gbk_report_gcf.log checkm/genbank/ -c 35
+```
 
 ### Add new genomes to the DB
 
