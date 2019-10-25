@@ -118,10 +118,17 @@ gtdb -r power realign_updated_genomes
 ```
 
 ### Metadata
+
 1. import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
-    * ./metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv checkm.qa_sh100.tsv --genome_list metadata_r78.csv
+```
+metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv checkm.qa_sh100.tsv --genome_list metadata_r78.csv
+```
 2. create tables with metadata for all genomes:
-    * metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
+```
+scripts_dev/metadata_create_tables.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ /srv/db/gtdb/genomes/user_r95/ metadata_tables/
+```
+metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
+
 3. create NCBI specific metadata tables
     * ncbi_assembly_file_metadata.py assembly_summary_refseq.txt assembly_summary_genbank.txt gtdb_r89_metadata.20181203.tsv ncbi_assembly_summary.tsv
     * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release#/genbank/ ncbi_genbank_assembly_metadata.tsv
