@@ -130,11 +130,14 @@ scripts_dev/metadata_create_tables.py /srv/db/gtdb/genomes/ncbi/release95/genban
 metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
 
 3. create NCBI specific metadata tables
-    * ncbi_assembly_file_metadata.py assembly_summary_refseq.txt assembly_summary_genbank.txt gtdb_r89_metadata.20181203.tsv ncbi_assembly_summary.tsv
-    * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release#/genbank/ ncbi_genbank_assembly_metadata.tsv
-    * ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release#/refseq/ ncbi_refseq_assembly_metadata.tsv
-    * ncbi_strain_summary.py --genome_dir_file /srv/db/gtdb/genomes/ncbi/release83/refseq/genome_dirs.tsv --out_dir output_directory --header refseq
-    * ncbi_strain_summary.py --genome_dir_file /srv/db/gtdb/genomes/ncbi/release89/genome_dirs.tsv --assembly_summary_genbank /srv/db/gtdb/metadata/release89/ncbi/taxonomy/assembly_summary_genbank.txt --assembly_summary_refseq /srv/db/gtdb/metadata/release89/ncbi/taxonomy/assembly_summary_refseq.txt --out_dir output_directory
+```
+scripts_dev/ncbi_assembly_file_metadata.py /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_refseq.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt ~/tmp_dir/update_gtdb_to_r95/r95_metadata.csv ncbi_assembly_summary.tsv
+
+scripts_dev/ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ ncbi_genbank_assembly_metadata.tsv
+scripts_dev/ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ ncbi_refseq_assembly_metadata.tsv
+
+scripts_dev/ncbi_strain_summary.py --assembly_summary_bacteria_genbank /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --assembly_summary_archaea_genbank /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt --assembly_summary_bacteria_refseq /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --assembly_summary_archaea_refseq /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --out_dir . --genome_dir_file /srv/db/gtdb/genomes/ncbi/release95/genome_dirs.tsv
+```
 
 4. import all metadata tables into the database:
     * metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
