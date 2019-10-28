@@ -140,30 +140,32 @@ scripts_dev/ncbi_strain_summary.py --assembly_summary_bacteria_genbank /srv/db/g
 ```
 
 4. import all metadata tables into the database:
-    * metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
-    * metadata_add_to_database.py metadata_nt.tsv /srv/db/gtdb/metadata/metadata_nt.desc.tsv
-    * metadata_add_to_database.py metadata_ssu_gg.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
-    * metadata_add_to_database.py metadata_ssu_silva.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
-    * metadata_add_to_database.py metadata_lsu_silva_23s.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
-    * metadata_add_to_database.py metadata_lsu_5S.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
-    * metadata_add_to_database.py metadata_ssu_silva_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
-    * metadata_add_to_database.py metadata_lsu_silva_23s_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
-    * metadata_add_to_database.py metadata_lsu_5S_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
-    * metadata_add_to_database.py metadata_ssu_silva.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
-    * metadata_add_to_database.py metadata_lsu_silva_23s.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
-    * metadata_add_to_database.py metadata_lsu_5S.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
-    * metadata_add_to_database.py metadata_trna_count.tsv /srv/db/gtdb/metadata/metadata_trna.desc.tsv
-
+```
+metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
+metadata_add_to_database.py metadata_nt.tsv /srv/db/gtdb/metadata/metadata_nt.desc.tsv
+metadata_add_to_database.py metadata_ssu_gg.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
+metadata_add_to_database.py metadata_ssu_silva.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
+metadata_add_to_database.py metadata_lsu_silva_23s.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
+metadata_add_to_database.py metadata_lsu_5S.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
+metadata_add_to_database.py metadata_ssu_silva_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
+metadata_add_to_database.py metadata_lsu_silva_23s_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
+metadata_add_to_database.py metadata_lsu_5S_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
+metadata_add_to_database.py metadata_ssu_silva.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
+metadata_add_to_database.py metadata_lsu_silva_23s.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
+metadata_add_to_database.py metadata_lsu_5S.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
+metadata_add_to_database.py metadata_trna_count.tsv /srv/db/gtdb/metadata/metadata_trna.desc.tsv
+```
 5. add NCBI metadata:
-    * UPDATE metadata_taxonomy SET ncbi_type_material_designation = NULL
-    * metadata_add_to_database.py ncbi_assembly_summary.tsv  /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
+```
+UPDATE metadata_taxonomy SET ncbi_type_material_designation = NULL
+metadata_add_to_database.py ncbi_assembly_summary.tsv  /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
 
-    * metadata_add_to_database.py strain_summary_file.txt /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
-    * metadata_add_to_database.py strain_summary_file.txt /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
+metadata_add_to_database.py strain_summary_file.txt /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+metadata_add_to_database.py strain_summary_file.txt /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
 
-    * metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
-    * metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
-
+metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+```
 ### Generate 7-rank NCBI taxonomy
 NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
 
