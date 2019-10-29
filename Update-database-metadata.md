@@ -158,13 +158,14 @@ metadata_add_to_database.py metadata_trna_count.tsv /srv/db/gtdb/metadata/metada
 5. add NCBI metadata:
 ```
 UPDATE metadata_taxonomy SET ncbi_type_material_designation = NULL
-metadata_add_to_database.py ncbi_assembly_summary.tsv  /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
+scripts_dev/metadata_add_to_database.py ncbi_assembly_summary.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv --genome_list r95_metadata.csv --gtdb_version gtdb_pierre
 
 metadata_add_to_database.py strain_summary_file.txt /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
 metadata_add_to_database.py strain_summary_file.txt /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
 
-metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
-metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
+scripts_dev/metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv --genome_list ~/tmp_dir/update_gtdb_to_r95/r95_metadata.csv --gtdb_version gtdb_pierre
+scripts_dev/metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv --genome_list ~/tmp_dir/update_gtdb_to_r95/r95_metadata.csv --gtdb_version gtdb_pierre --do_not_null_field
+
 ```
 ### Generate 7-rank NCBI taxonomy
 NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
