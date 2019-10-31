@@ -210,16 +210,18 @@ New genomes from NCBI may not yet have a designated domain under the GTDB taxono
 
 ### Set genome categoryfield
 Update the "ncbi_genome_category" field to indicate if a genome is marked as a MAG or SAG at NCBI:
+```
  * ncbi_genome_category.py gtdb_r89_genome_paths.tsv ncbi_genome_category.tsv
- * UPDATE metadata_ncbi SET ncbi_genome_category= NULL
  * metadata_add_to_database.py ncbi_genome_category.tsv /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv
-
+```
 
 ### Select type genomes
-1. gtdb_type_information_table.py --lpsn_dir /srv/db/gtdb/metadata/release89/lpsn/lpsn_results/ --dsmz_dir /srv/db/gtdb/metadata/release89/dsmz/ --straininfo_dir /srv/db/gtdb/metadata/release89/straininfo/ --metadata_file gtdb_r89_metadata.20181218.tsv --cpus 38 --output_dir ./results_20181219 --ncbi_names /srv/db/gtdb/metadata/release89/ncbi/taxonomy/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/release89/ncbi/taxonomy/nodes.dmp --source_strain all --year_table year_table.txt
-2. metadata_add_to_database.py gtdb_type_strain_summary.tsv /srv/db/gtdb/metadata/metadata_type_material.desc.tsv
-3. Run GenomeTreeTk workflow for selecting type genomes
-4. Add representative genomes and clustering information to the GTDB:
+1. Add strain summary
+```
+metadata_add_to_database.py gtdb_type_strain_summary.tsv /srv/db/gtdb/metadata/metadata_type_material.desc.tsv
+```
+2. Run GenomeTreeTk workflow for selecting type genomes
+3. Add representative genomes and clustering information to the GTDB:
   * metadata_add_representatives_to_database.py cluster_named_types/gtdb_type_genome_clusters.tsv cluster_de_novo/gtdb_rep_genome_clusters.tsv
 
 ### Type genomes for species clusters
