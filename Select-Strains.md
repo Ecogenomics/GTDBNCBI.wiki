@@ -1,14 +1,3 @@
-### NCBI type strains (DEPRECATED)
-1. Identify type strains in NCBI taxonomy:    
-    `ncbi_type_strains.py ./ncbi/taxonomy ncbi_type_strains.tsv`
-2. Get metadata for GTDB genomes:    
-    `gtdb metadata export --output gtdb_metadata.tsv`
-3. Generate table indicating type stains:    
-    `ncbi_type_strain_metadata_table.py gtdb_metadata.tsv ncbi_type_strains.tsv ncbi_type_strain_table.tsv`
-4. Add to database:    
-    `./metadata_add_to_database.py ncbi_type_strain_table.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv`
-
-
 ### Scrape LPSN
 ```
 gtdb_release_tk lpsn lpsn_wf /srv/db/gtdb/metadata/release95/lpsn/
