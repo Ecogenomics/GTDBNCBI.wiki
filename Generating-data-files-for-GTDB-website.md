@@ -67,6 +67,15 @@ MSA files used to produce the GTDB reference trees are created by the `gtdb tree
 to be processed to contain suitable genome IDs for GTDB user genomes:
 >gtdb_release_tk msa_files gtdb_r89_bac_filtered_msa.faa gtdb_r89_ar_filtered_msa.faa gtdb_r89_metadata_20190612.tsv user_gid_table.tsv 89 .
 
+## Json Reference Tree
+The JSON tree is used as a reference file to load the tree browser on the website
+Join both taxonomy and metadata files:
+```
+cat bac120_taxonomy_r89.tsv ar122_taxonomy_r89.tsv > taxonomy_r89.tsv
+cat bac120_metadata_r89.tsv ar122_metadata_r89.tsv > metadata_r89.tsv
+gtdb_release_tk json_tree_file --taxonomy_file taxonomy_r89.tsv --metadata_file metadata_r89.tsv --output_dir . --release_number 89
+```
+
 ## Taxonomy Comparison file
 This tool tracks changes between 2 different taxonomy files. The genomes ids in those files are automatically changed to Genbank of UBA ids to run the comparison.
 This functionality will return 10 files ( 5 Bacterial and 5 Archaeal from phylum to genus ) that can be copied to an excel spreadsheet.
