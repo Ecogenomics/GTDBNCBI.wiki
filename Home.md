@@ -8,6 +8,7 @@ Updating to a new release of RefSeq/GenBank:
 * [[Infer and decorate tree for new release]]
 * [[Create SILVA SSU mapping file]]
 * [[Check Integrity of GTDB]]
+* [[Internal GTDB Release Notes]]
 
 Other guides:
 * [[Update GTDB taxonomy]]
