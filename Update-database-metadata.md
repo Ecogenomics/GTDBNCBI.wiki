@@ -7,7 +7,7 @@ All scripts are in the _scripts_dev_ directory.
 ### Call genes on RefSeq and GenBank genomes
 NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and result in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal:
 
-WARNING!!!!! We need to revisit this step. Genes should be called using the translation table indicated by NCBI as done in the `gtdb_protein_pipeline.py` script! The prodigal.py script needs to be updated to reflect this or the entire workflow moved over to use `gtdb_protein_pipeline.py`.
+**WARNING!!!!! We need to revisit this step. Genes should be called using the translation table indicated by NCBI as done in the `gtdb_protein_pipeline.py` script! The prodigal.py script needs to be updated to reflect this or the entire workflow moved over to use `gtdb_protein_pipeline.py`.**
 
 ```
 module load biolib prodigal
