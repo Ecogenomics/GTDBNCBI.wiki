@@ -19,8 +19,14 @@ NCBI taxonomy information should be downloaded on the same day that we sync with
     * rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/bacteria/assembly_summary.txt assembly_summary_bacteria_genbank.txt    
 
 2. For EACH of the assembly summary file downloaded get the 20th colum of the file ( this is the ftp URL for each assemblies):
-    * cut -f20 assembly_summary_bacteria_refseq.txt > bac120_refseq_r95.lst
+    * export VERSION=95
+    * cut -f20 assembly_summary_bacteria_refseq.txt > bac120_refseq_r$VERSION.lst
+    * cut -f20 assembly_summary_archaea_refseq.txt > ar122_refseq_r$VERSION.lst
+    * cut -f20 assembly_summary_bacteria_genbank.txt > bac120_genbank_r$VERSION.lst
+    * cut -f20 assembly_summary_archaea_genbank.txt > ar122_genbank_r$VERSION.lst
+
     * remove the 2 first line of each list
+
 3. Run the rsync command for each of them
     * cd /srv/db/ncbi/from_ftp/
     * cat /srv/db/gtdb/metadata/release95/ncbi/taxonomy/bac120_genbank_r95.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
