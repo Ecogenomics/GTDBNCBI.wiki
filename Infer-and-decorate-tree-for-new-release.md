@@ -3,11 +3,11 @@
   * >gtdbtk align --skip_gtdb_refs --prefix gtdb_r95_ar --cpus 96 --custom_msa_filters --identify_dir ./curation_trees/ar --out_dir ./curation_trees/ar
 
 * Infer new bacterial tree with:
-  * > FastTreeMP -wag -nosupport -log <log_file> < gtdb_<release>_bac120_msa.faa > gtdb_<release>_bac120.tree
+  * > FastTreeMP -wag -nosupport -log gtdb_r95_bac120_fasttree.log < gtdb_r95_bac120_msa.faa > gtdb_r95_bac120.tree
 
 * Infer new archaeal tree with:
-  * > FastTreeMP -lg -gamma -nosupport -log <log_file> < gtdb_<release>_ar122_msa.faa > gtdb_<release>_ar122_guide_tree.tree
-  * > iqtree -nt 96 -s gtdb_<release>_ar122_msa.faa -m LG+C10+F+G -ft gtdb_<release>_ar122_guide_tree.tree -pre <output_dir>/gtdb_<release>_ar122
+  * > FastTreeMP -lg -gamma -nosupport -log gtdb_r95_ar122_fasttree.log < gtdb_r95_ar122_msa.faa > gtdb_r95_ar122_guide_tree.tree
+  * > iqtree -nt 96 -s gtdb_r95_ar122_msa.faa -m LG+C10+F+G -ft gtdb_r95_ar122_guide_tree.tree -pre <output_dir>/gtdb_r95_ar122
 
 * Export initial GTDB taxonomy (deprecated: need workflow that uses GTDB-Tk results and initial curation efforts):
   * > gtdb taxonomy gtdb_export --output gtdb_r83_init_taxonomy.20171117.tsv
