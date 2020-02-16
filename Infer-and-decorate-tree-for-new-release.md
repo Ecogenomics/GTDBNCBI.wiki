@@ -3,7 +3,7 @@
 
 * The archaeal tree can be inferred using:
   * gtdb -t 96 tree create --genome_batchfile ./u_species_names/ar_genomes.lst --guaranteed_batchfile ./u_species_names/ar_genomes.lst --marker_set_ids 2 --output ./curation_trees/ar --custom_msa_filters --prot_model WAG --no_support --prefix gtdb_r95_ar --individual
-  * iqtree -nt 96 -s gtdb_r95_ar122_msa.faa -m LG+C10+F+G -ft gtdb_r95_ar122_guide_tree.tree -pre <output_dir>/gtdb_r95_ar122
+  * iqtree -nt 96 -s gtdb_r95_ar_concatenated.faa -m LG+C10+F+G -ft gtdb_r95_ar_phylogeny.wag_gamma.tree -pre gtdb_r95_ar122_iqtree
 
 * Export initial GTDB taxonomy (deprecated: need workflow that uses GTDB-Tk results and initial curation efforts):
   * > gtdb taxonomy gtdb_export --output gtdb_r83_init_taxonomy.20171117.tsv
