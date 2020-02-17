@@ -5,9 +5,13 @@ https://data.ace.uq.edu.au/public/gtdb/data/releases
 * GTDB database must be updated to contain latest species clustering information
 * GTDB database must be updated to contain the latest GTDB taxonomy
 * Data in the updated database should be dumped to a TSV file, e.g.:
-> gtdb metadata export --format tab --output gtdb_r89_metadata_20190612.tsv
+```
+gtdb metadata export --format tab --output gtdb_r89_metadata_20190612.tsv
+```
 * The path to the data directory for each genome in the GTDB should be dumped to a TSV file, e.g.:
-> gtdb power genome_paths --output gtdb_r89_genome_paths_20190612.tsv
+```
+gtdb power genome_paths --output gtdb_r89_genome_paths_20190612.tsv
+```
 
 # Updating config.py
 
@@ -21,7 +25,9 @@ to reflect the current release.
 
 ## Taxonomy files
 Bacterial and archaeal taxonomy files spanning the species representative genomes can be obtained with:
-> gtdb_release_tk taxonomy_files gtdb_r89_metadata_20190612.tsv user_gid_table.tsv 89 .
+```
+gtdb_release_tk taxonomy_files gtdb_r89_metadata_20190612.tsv user_gid_table.tsv 89
+```
 
 This creates the `bac120_taxonomy_r89.tsv` and `ar122_taxonomy_r89.tsv` taxonomy files. GTDB user genome IDs are
 replaced with a NCBI genome accession where available and a UBA ID otherwise.
@@ -29,16 +35,19 @@ replaced with a NCBI genome accession where available and a UBA ID otherwise.
 ## Reference trees
 The archaeal and bacterial trees used during curation must be modified to replace all GTDB user genomes IDs. Reference trees for the GTDB website can be created
 with:
-> gtdb_release_tk tree_files gtdb_r89_bac.tree gtdb_ar_r89_4_0.tree user_gid_table.tsv 89 .
+```
+gtdb_release_tk tree_files gtdb_r89_bac.tree gtdb_ar_r89_4_0.tree user_gid_table.tsv 89
+```
 
-The input trees must already be stripped of dummy curation nodes. This can be done with the `remove_dummy` method of
-the [GTDB Validation Tk](https://github.com/Ecogenomics/gtdb_validation_tk).
+The input trees must already be stripped of dummy curation nodes. This can be done with the `remove_dummy` method of the [GTDB Validation Tk](https://github.com/Ecogenomics/gtdb_validation_tk).
 
 ## Species cluster file
 The species cluster file `gtdb_clusters_final.tsv` produced by the [GenomeTreeTk](https://github.com/dparks1134/GenomeTreeTk/) must be modified to ensure correct genome
 IDs for GTDB user genomes. The file place on the website is also slightly simplified. The
 species cluster file for the website can be created with:
-> gtdb_release_tk sp_cluster_file gtdb_r89_metadata_20190612.tsv gtdb_clusters_final.tsv user_gid_table.tsv 89 .
+```
+gtdb_release_tk sp_cluster_file gtdb_r89_metadata_20190612.tsv gtdb_clusters_final.tsv user_gid_table.tsv 89 .
+```
 
 ## SSU files
 Three files spanning different sets of 16S rRNA sequences are placed on the GTDB website:
@@ -47,16 +56,22 @@ Three files spanning different sets of 16S rRNA sequences are placed on the GTDB
 * ssu_r89.fna: contains all 16S rRNA sequences identified across the set of GTDB genomes passing QC.
 
 There files can be created with:
-> gtdb_release_tk ssu_files gtdb_r89_metadata_20190612.tsv gtdb_clusters_final.tsv user_gid_table.tsv gtdb_r89_genome_paths_20190612.tsv 89 .
+```
+gtdb_release_tk ssu_files gtdb_r89_metadata_20190612.tsv gtdb_clusters_final.tsv user_gid_table.tsv gtdb_r89_genome_paths_20190612.tsv 89
+```
 
 ## Gene files for representative genomes
 Information about individual marker genes along with individual MSAs are provided on the GTDB website. Initial version of these files can be obtained from the GTDB:
-> gtdb -t 40 tree create --no_tree --no_trim --individual --prefix bac120 --taxa_filter d__Bacteria --genome_batchfile gtdb_r89_bac_taxonomy.tsv --marker_set_ids 1 --guaranteed_batchfile gtdb_r89_bac_taxonomy.tsv --output bac120_individual_gene_files
+```
+gtdb -t 40 tree create --no_tree --no_trim --individual --prefix bac120 --taxa_filter d__Bacteria --genome_batchfile gtdb_r89_bac_taxonomy.tsv --marker_set_ids 1 --guaranteed_batchfile gtdb_r89_bac_taxonomy.tsv --output bac120_individual_gene_files
 
-> gtdb tree create --no_tree --no_trim --individual --prefix ar122 --taxa_filter d__Archaea --genome_batchfile gtdb_r89_ar_taxonomy.tsv --marker_set_ids 2 --guaranteed_batchfile gtdb_r89_ar_taxonomy.tsv --output ar122_individual_gene_files
+gtdb tree create --no_tree --no_trim --individual --prefix ar122 --taxa_filter d__Archaea --genome_batchfile gtdb_r89_ar_taxonomy.tsv --marker_set_ids 2 --guaranteed_batchfile gtdb_r89_ar_taxonomy.tsv --output ar122_individual_gene_files
+```
 
-The `gtdb_ar_r89_taxonomy.tsv` indicates the taxonomy of all representative genomes and must still contain GTDB user genomes as U_ identifiers. These files can then be modified for the GTDB website:  
-> gtdb_release_tk marker_files bac120_individual_gene_files ar122_individual_gene_files user_gid_table.tsv 89 .
+The `gtdb_ar_r89_taxonomy.tsv` indicates the taxonomy of all representative genomes and must still contain GTDB user genomes as U_ identifiers. These files can then be modified for the GTDB website:
+```
+gtdb_release_tk marker_files bac120_individual_gene_files ar122_individual_gene_files user_gid_table.tsv 89
+```
 
 This produces the files:
 * bac120/ar122_msa_marker_info_r89.tsv 
@@ -65,7 +80,9 @@ This produces the files:
 ## MSA files
 MSA files used to produce the GTDB reference trees are created by the `gtdb tree create` command. These files need
 to be processed to contain suitable genome IDs for GTDB user genomes:
->gtdb_release_tk msa_files gtdb_r89_bac_filtered_msa.faa gtdb_r89_ar_filtered_msa.faa gtdb_r89_metadata_20190612.tsv user_gid_table.tsv 89 .
+```
+gtdb_release_tk msa_files gtdb_r89_bac_filtered_msa.faa gtdb_r89_ar_filtered_msa.faa gtdb_r89_metadata_20190612.tsv user_gid_table.tsv 89
+```
 
 ## Json Reference Tree
 The JSON tree is used as a reference file to load the tree browser on the website
@@ -79,4 +96,6 @@ gtdb_release_tk json_tree_file --taxonomy_file taxonomy_r89.tsv --metadata_file 
 ## Taxonomy Comparison file
 This tool tracks changes between 2 different taxonomy files. The genomes ids in those files are automatically changed to Genbank of UBA ids to run the comparison.
 This functionality will return 10 files ( 5 Bacterial and 5 Archaeal from phylum to genus ) that can be copied to an excel spreadsheet.
-> gtdb_release_tk tax_comp_files --reference_taxonomy_file input/r86_taxonomy.tsv --new_taxonomy_file input/r89_taxonomy.tsv --output_dir results --user_gid_table user_gid_table.tsv
+```
+gtdb_release_tk tax_comp_files --reference_taxonomy_file input/r86_taxonomy.tsv --new_taxonomy_file input/r89_taxonomy.tsv --output_dir results --user_gid_table user_gid_table.tsv
+```
