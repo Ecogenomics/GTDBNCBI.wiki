@@ -2,6 +2,7 @@
   * bac120: gtdb -t 96 tree create --genome_batchfile ./u_species_names/bac_genomes.lst --guaranteed_batchfile ./u_species_names/bac_genomes.lst --marker_set_ids 1 --output ./curation_trees/bac --custom_msa_filters --no_gamma --prefix gtdb_r95_bac --individual
   * rp1: gtdb -t 96 tree create --genome_batchfile ./u_species_names/bac_genomes.lst --marker_set_ids 12 --output ./curation_trees/bac/rp1 --custom_msa_filters --cols_per_gene 10000 --no_gamma --prefix gtdb_r95_bac_rp1 --individual --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --min_perc_aa 40 --min_rep_perc_aa 40 --taxa_filter d__Bacteria
   * rp2: gtdb -t 96 tree create --genome_batchfile ./u_species_names/bac_genomes.lst --marker_set_ids 11 --output ./curation_trees/bac/rp2 --custom_msa_filters --cols_per_gene 10000 --no_gamma --prefix gtdb_r95_bac_rp2 --individual --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --min_perc_aa 40 --min_rep_perc_aa 40 --taxa_filter d__Bacteria
+  * Non-parametric bootstraps are calculated with the GenomeTreeTk. GTDB R95 required ~10 hours and ~15 GB per tree so it is possible to do 50 trees at a time on a 1 TB machine. 
 
 * The archaeal tree can be inferred using:
   * ar122: gtdb -t 96 tree create --genome_batchfile ./u_species_names/ar_genomes.lst --guaranteed_batchfile ./u_species_names/ar_genomes.lst --marker_set_ids 2 --output ./curation_trees/ar --custom_msa_filters --prot_model WAG --no_support --prefix gtdb_r95_ar --individual
