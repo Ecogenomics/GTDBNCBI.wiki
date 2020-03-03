@@ -6,3 +6,10 @@ Please add information about any exceptions or other details that occur during t
 
 - 552 genomes did not have an NCBI Taxonomy at the time of processing genomes for this release. This genomes have not been included in R95 and will be picked up next release.
 - NCBI deposited a large number of genome assemblies as part of their Pathogen Surveillance project. These genomes are not included in the GTDB. These genomes are marked as being excluded from RefSeq with the string "derived from surveillance project".
+
+## GTDB R98
+- FTP Archaeal finished downloaded on the 29th of Jan 2020
+- FTP Bacterial finished downloaded on the 1st of Feb 2020
+- NCBI Taxonomy downloaded on the 29th of Jan 2020
+- LPSN data downloaded on the 19-Feb-2020 from https://bacterio.net/archive/
+- DSMZ data downloaded on the 20-Feb-2020 
