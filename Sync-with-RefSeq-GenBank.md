@@ -55,11 +55,11 @@ gtdb_migration_tk update_refseq --ftp_refseq_directory /srv/db/ncbi/new_ftp_stru
 
 List all records in the new RefSeq folder
 ```
-python scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ /srv/db/gtdb/genomes/ncbi/release95/refseq/genome_dirs.tsv
+gtdb_migration_tk list_genomes /srv/db/gtdb/genomes/ncbi/release98/refseq /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv
 ```
 Update GenBank folder
 ```
-python scripts_dev/ncbi_ftp_update/update_genbank_from_ftp_files_uncompressed.py    
+gtdb_migration_tk update_genbank    
 --ftp_genbank_directory /srv/db/ncbi/new_ftp_structure/genomes/all/    
 --new_genbank_directory ~/tmp_dir/test_update_refseq_multithreads/    
 --ftp_genbank_genome_dirs_file /srv/db/gtdb/metadata/release95/ncbi/ftp_genome_dirs.tsv    
@@ -69,7 +69,7 @@ python scripts_dev/ncbi_ftp_update/update_genbank_from_ftp_files_uncompressed.py
 --cpus 30    
 --new_refseq_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release95/refseq/genome_dirs.tsv
 ```
-List all records in the new RefSeq folder
+List all records in the new Genbank folder:
 ```
 python scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ /srv/db/gtdb/genomes/ncbi/release95/genbank/genome_dirs.tsv
 ```
