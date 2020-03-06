@@ -8,7 +8,7 @@
   * ar122: gtdb -t 96 tree create --genome_batchfile ./u_species_names/ar_genomes.lst --guaranteed_batchfile ./u_species_names/ar_genomes.lst --marker_set_ids 2 --output ./curation_trees/ar --custom_msa_filters --prot_model WAG --no_support --prefix gtdb_r95_ar --individual
   * rp1: gtdb -t 16 tree create --genome_batchfile ./u_species_names/ar_genomes.lst --marker_set_ids 13 --output ./curation_trees/ar/rp1 --custom_msa_filters --cols_per_gene 10000 --no_gamma --prefix gtdb_r95_ar_rp1 --individual --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --min_perc_aa 40 --min_rep_perc_aa 40 --taxa_filter d__Archaea
   * rp2: gtdb -t 16 tree create --genome_batchfile ./u_species_names/ar_genomes.lst --marker_set_ids 11 --output ./curation_trees/ar/rp2 --custom_msa_filters --cols_per_gene 10000 --no_gamma --prefix gtdb_r95_ar_rp2 --individual --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --min_perc_aa 40 --min_rep_perc_aa 40 --taxa_filter d__Archaea
-  * IQ-TREE with bootstraps: iqtree -nt 96 -s gtdb_r95_ar_concatenated.faa -m LG+C10+F+G -ft gtdb_r95_ar_phylogeny.wag_gamma.tree -pre gtdb_r95_ar122_iqtree -b 100
+  * Inferring 10 tree with 9 CPUs per tree took 171 hours for GTDB R95 (see run_iqtree_bootstraps.py)
   * repeat IQ-TREE for rp1 and rp2
 
 * Export initial GTDB taxonomy (deprecated: need workflow that uses GTDB-Tk results and initial curation efforts):
