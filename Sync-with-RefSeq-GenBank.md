@@ -71,7 +71,7 @@ gtdb_migration_tk update_genbank
 ```
 List all records in the new Genbank folder:
 ```
-python scripts_dev/ncbi_genome_dirs.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ /srv/db/gtdb/genomes/ncbi/release95/genbank/genome_dirs.tsv
+gtdb_migration_tk list_genomes /srv/db/gtdb/genomes/ncbi/release98/genbank/ /srv/db/gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv
 ```
 
 For the next steps of the update, go to [[Update database metadata]]
