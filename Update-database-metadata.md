@@ -8,11 +8,11 @@ All scripts are in the _scripts_dev_ directory.
 NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and result in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal:
 
 **WARNING!!!!! We need to revisit this step. Genes should be called using the translation table indicated by NCBI as done in the `gtdb_protein_pipeline.py` script! The prodigal.py script needs to be updated to reflect this or the entire workflow moved over to use `gtdb_protein_pipeline.py`.**
+** UPDATE `gtdb_protein_pipeline.py` is getting moved to gtdb_migration_Tk **
 
 ```
 module load biolib prodigal
-prodigal.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ -t 30
-prodigal.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ -t 30
+gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/release98/genome_dirs.tsv -c 30
 ```
 
 ### Search and Align HMMs:
