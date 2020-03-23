@@ -8,7 +8,7 @@ All scripts are in the _scripts_dev_ directory.
 NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and result in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal:
 
 **WARNING!!!!! We need to revisit this step. Genes should be called using the translation table indicated by NCBI as done in the `gtdb_protein_pipeline.py` script! The prodigal.py script needs to be updated to reflect this or the entire workflow moved over to use `gtdb_protein_pipeline.py`.**
-** UPDATE `gtdb_protein_pipeline.py` is getting moved to gtdb_migration_Tk **
+**UPDATE `gtdb_protein_pipeline.py` is getting moved to gtdb_migration_Tk.**
 
 ```
 module load biolib prodigal
@@ -17,28 +17,18 @@ gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/release98/genome_dirs.ts
 
 ### Search and Align HMMs:
 ```
-module load pfam_search/0.1 hmmer
+module load pfam_search/0.1 hmmer/3.1b2 ( it is important to get this version of hmmer to get the same annotations of previous versions.
 ```
-* pfam_search.py: runs Pfam HMMs over called genes    
-```
-python pfam_search.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ report_gcf.log -t 20    
-python pfam_search.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ extra_gbk_report_gcf.log -t 20
-```
-* pfam_tophit.py: identify top hits to Pfam families
-```
-python pfam_tophit.py GCF/ -t 45
-python pfam_tophit.py GCA/ -t 45
-```
-* tigrfam.py: run TIGRfam HMMs over called genes
-```
-python tigrfam.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ report_gcf.log -t 20    
-python tigrfam.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ extra_gbk_report_gcf.log -t 20
-```
-* tigrfam_tophit.py: identify top hits to TIGRfam families
-```
-python scripts_dev/tigrfam_tophit.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ -t 30
-python scripts_dev/tigrfam_tophit.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ -t 30
-```
+`gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release98/refseq/report_gcf.log --db tigrfam -g /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -c 30`
+`gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release98/refseq/report_gcf.log --db pfam -g /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -c 30`
+
+`gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv -c 30 -d pfam -r /srv/db/gtdb/genomes/ncbi/release98/genbank/extra_gbk_report_gcf.log`
+`gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv -c 30 -d tigrfam -r /srv/db/gtdb/genomes/ncbi/release98/genbank/extra_gbk_report_gcf.log`
+
+`gtdb_migration_tk hmmsearch`
+
+
+
 * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
 * rna_silva.py: identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in genomes against SILVA
   * check if a new version of SILVA has been released. If so, download this and update the rna_silva.py script to point to the new SILVA data and to store results in a new directory (i.e., currently rna_silva_132).
