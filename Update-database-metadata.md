@@ -17,16 +17,29 @@ gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/release98/genome_dirs.ts
 
 ### Search and Align HMMs:
 ```
-module load pfam_search/0.1 hmmer/3.1b2 ( it is important to get this version of hmmer to get the same annotations of previous versions.
+module load pfam_search/0.1 hmmer/3.1b2 
 ```
-`gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release98/refseq/report_gcf.log --db tigrfam -g /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -c 30`
-`gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release98/refseq/report_gcf.log --db pfam -g /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -c 30`
+It is important to get this version of hmmer to get the same annotations of previous versions.**
 
-`gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv -c 30 -d pfam -r /srv/db/gtdb/genomes/ncbi/release98/genbank/extra_gbk_report_gcf.log`
-`gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv -c 30 -d tigrfam -r /srv/db/gtdb/genomes/ncbi/release98/genbank/extra_gbk_report_gcf.log`
+```
+gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release98/refseq/report_gcf.log --db tigrfam -g /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -c 30
+gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release98/refseq/report_gcf.log --db pfam -g /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -c 30
+```
 
-`gtdb_migration_tk hmmsearch`
+```
+gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv -c 30 -d pfam -r /srv/db/gtdb/genomes/ncbi/release98/genbank/extra_gbk_report_gcf.log
+gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv -c 30 -d tigrfam -r /srv/db/gtdb/genomes/ncbi/release98/genbank/extra_gbk_report_gcf.log
+```
 
+
+OPTIONAL:
+You can run 
+```
+gtdb_migration_tk top_hit
+``` 
+to regenerate top_files without running hmmsearch first
+
+###Generate Metadata:
 
 
 * metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
