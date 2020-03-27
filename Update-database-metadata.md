@@ -39,10 +39,12 @@ gtdb_migration_tk top_hit
 ``` 
 to regenerate top_files without running hmmsearch first
 
-###Generate Metadata:
+### Generate Metadata:
+generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files:
+```
+gtdb_migration_tk metadata -g /srv/db/gtdb/genomes/ncbi/release98/genome_dirs.tsv -c 30
+```
 
-
-* metadata_generate.py: generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files
 * rna_silva.py: identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in genomes against SILVA
   * check if a new version of SILVA has been released. If so, download this and update the rna_silva.py script to point to the new SILVA data and to store results in a new directory (i.e., currently rna_silva_132).
   * need to run for 16S, 23S, and 5S rRNA genes
