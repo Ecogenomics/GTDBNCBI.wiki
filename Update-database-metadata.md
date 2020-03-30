@@ -52,7 +52,7 @@ Identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in gen
 module load blast
 gtdb_migration_tk rna_silva -v 138 -r ssu -g /srv/db/gtdb/genomes/ncbi/release98/genome_dirs.tsv -c 30
 ```
-
+================ deprecated for now===================
 * rna_ltp.py: identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in genomes against the Living Tree Project (LTP)
   * check if a new version of LTP has been released. If so, download this and update the rna_ltp.py script to point to the new LTP data and to store results in a new directory (i.e., currently rna_ltp_132).
   * need to run for 16S    
@@ -60,23 +60,22 @@ In /srv/db/gtdb/genomes/ncbi/release95
 ````
 python scripts_dev/rna_ltp.py . NONE -t 45
 ````
-* trnascan.py: identify tRNAs in genomes    
-In /srv/db/gtdb/genomes/ncbi/release95
+
+=====================
+
+* trnascan: identify tRNAs in genomes    
 ```
-python ~/development/GTDBNCBI/scripts_dev/trnascan.py genbank/GCA 
---gbk_bac_assembly_file /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt 
---gbk_arc_assembly_file /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt 
---rfq_arc_assembly_file /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_refseq.txt 
---rfq_bac_assembly_file /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt
+module load trnascan-se
+gtdb_migration_tk trnascan -g /srv/db/gtdb/genomes/ncbi/release98/genome_dirs.tsv -c 30 
+--gbk_bac_assembly_file /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt 
+--gbk_arc_assembly_file /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_archaea_genbank.txt 
+--rfq_arc_assembly_file /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_archaea_refseq.txt 
+--rfq_bac_assembly_file /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt
 ```
-```
-python ~/development/GTDBNCBI/scripts_dev/trnascan.py refseq/GCF
---gbk_bac_assembly_file /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt 
---gbk_arc_assembly_file /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt 
---rfq_arc_assembly_file /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_refseq.txt 
---rfq_bac_assembly_file /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt
-```
+
+=====Deprecated=======
 * trnascan_user_genomes.py: identify tRNAs in User genomes
+=======================
 
 ### Estimate genome quality
 The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
