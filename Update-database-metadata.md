@@ -129,16 +129,21 @@ metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv checkm.qa_sh100.tsv 
 ```
 2. create tables with metadata for all genomes:
 ```
-scripts_dev/metadata_create_tables.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ /srv/db/gtdb/genomes/user_r95/ metadata_tables/
+gtdb_migration_tk create_tables -g /srv/db/gtdb/genomes/ncbi/release95/genome_dirs.tsv -o .
 ```
-metadata_create_tables.py: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
+gtdb_migration_tk create_tables: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
 
 3. create NCBI specific metadata tables
 ```
+
+
 scripts_dev/ncbi_assembly_file_metadata.py /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_refseq.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt ~/tmp_dir/update_gtdb_to_r95/r95_metadata.csv ncbi_assembly_summary.tsv
+=> replaced with gtdb_migration_tk parse_assemblies
 
 scripts_dev/ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ ncbi_genbank_assembly_metadata.tsv
 scripts_dev/ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ ncbi_refseq_assembly_metadata.tsv
+=> replaced with gtdb_migration_tk parse_ncbi_dir
+
 
 scripts_dev/ncbi_strain_summary.py --assembly_summary_bacteria_genbank /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --assembly_summary_archaea_genbank /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt --assembly_summary_bacteria_refseq /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --assembly_summary_archaea_refseq /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --out_dir . --genome_dir_file /srv/db/gtdb/genomes/ncbi/release95/genome_dirs.tsv
 ```
