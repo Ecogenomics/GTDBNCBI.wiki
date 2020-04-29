@@ -182,7 +182,9 @@ NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>
 Using the taxdump.tar.gz, assembly_summary_refseq.txt and assembly_summary_genbank.txt downloaded previously:
 
 1. Run the ncbi_taxonomy.py script to create summary files of the NCBI taxonomy file:
-    * ncbi_taxonomy.py . assembly_summary_refseq.txt assembly_summary_genbank.txt ncbi_r<#>
+```
+gtdb_migration_tk parse_ncbi_taxonomy -t 20190725/ --rb assembly_summary_bacteria_refseq.txt --ra assembly_summary_archaea_refseq.txt --gb assembly_summary_bacteria_genbank.txt --ga assembly_summary_archaea_genbank.txt -p ncbi_r95
+```
 2. Add NCBI organism names to database:
     * ncbi_add_organism_name_to_database.py ncbi_r<#>_organism_names.tsv --genome_list gtdb_metadata.tsv
 3. Add standardized and unfiltered NCBI taxonomies to database:
