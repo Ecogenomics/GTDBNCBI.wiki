@@ -96,23 +96,19 @@ CREATE DATABASE <_database_name_> (ie database_name = gtdb_release76)
 pg_dump -h <_hostname_> -p <_port_> -U <_user_> gtdb_release75 -f ~/pg_dumps/gtdb_release75_duplicate.sql
 psql -h <_hostname_> -p <_port_> -U <_user_> -d gtdb_release76 -f ~/pg_dumps/gtdb_release75_duplicate.sql
 ```
-3. In script_devs/ncbi_ftp_update/database_configuration folder, modify the [ConfigFTPUpdate](https://github.com/Ecogenomics/GTDBNCBI/blob/master/scripts_dev/ncbi_ftp_update/database_configuration/ConfigFTPUpdateTemplate.py) file to point to the new database:
+3. Run the commands
 ```
-GTDB_DB_NAME = "gtdb_release76"
-```
-4. In script_devs/ncbi_ftp_update folder:
-```
-python update_database.py 
---checkm_profile_new_genomes /srv/whitlam/bio/db/gtdb/metadata/release76/checkm/checkm.profiles.tsv 
---genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/refseq/genome_dirs.tsv 
---ftp_download_date 2016-05-17 
---database refseq
+gtdb_migration_tk update_db 
+--hostname <hostname> -u <user>-p <password> -d <database> 
+--path_to_log /srv/db/gtdb/metadata/release98/update_log 
+-c gtdb/metadata/release98/checkm/refseq/checkm.profiles.tsv
+-g gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -f 2020-01-29 -r refseq --cpus 20
 
-python update_database.py 
---checkm_profile_new_genomes /srv/whitlam/bio/db/gtdb/metadata/release76/checkm/checkm.profiles.tsv 
---genome_dirs_file /srv/db/gtdb/genomes/ncbi/release76/genbank/genome_dirs.tsv 
---ftp_download_date 2016-05-17 
---database genbank
+gtdb_migration_tk update_db 
+--hostname <hostname> -u <user>-p <password> -d <database> 
+--path_to_log /srv/db/gtdb/metadata/release98/update_log 
+-c gtdb/metadata/release98/checkm/refseq/checkm.profiles.tsv
+-g gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -f 2020-01-29 -r refseq --cpus 20
 ```
 
 ### Realign updated NCBI genomes
