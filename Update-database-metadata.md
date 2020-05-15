@@ -107,8 +107,8 @@ gtdb_migration_tk update_db
 gtdb_migration_tk update_db 
 --hostname <hostname> -u <user>-p <password> -d <database> 
 --path_to_log /srv/db/gtdb/metadata/release98/update_log 
--c gtdb/metadata/release98/checkm/refseq/checkm.profiles.tsv
--g gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -f 2020-01-29 -r refseq --cpus 20
+-c gtdb/metadata/release98/checkm/genbank/checkm.profiles.tsv
+-g gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv -f 2020-01-29 -r genbank --cpus 20
 ```
 
 ### Realign updated NCBI genomes
