@@ -13,3 +13,8 @@ Please add information about any exceptions or other details that occur during t
 - NCBI Taxonomy downloaded on the 29th of Jan 2020
 - LPSN data downloaded on the 19-Feb-2020 from https://bacterio.net/archive/
 - DSMZ data downloaded on the 20-Feb-2020 
+
+## GTDB R200
+- Assembly summary files downloaded on the 29th of May 2020
+- FTP Archaeal finished downloaded on the 
+- FTP Bacterial finished downloaded on the 
