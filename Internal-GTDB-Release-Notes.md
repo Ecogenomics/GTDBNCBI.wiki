@@ -15,6 +15,6 @@ Please add information about any exceptions or other details that occur during t
 - DSMZ data downloaded on the 20-Feb-2020 
 
 ## GTDB R200
-- Assembly summary files downloaded on the 29th of May 2020
+- Assembly summary files downloaded on the 1st of June 2020
 - FTP Archaeal finished downloaded on the 
 - FTP Bacterial finished downloaded on the 
