@@ -16,7 +16,13 @@ NCBI taxonomy information should be downloaded on the same day that we sync with
     * rsync ftp.ncbi.nlm.nih.gov::genomes/refseq/archaea/assembly_summary.txt assembly_summary_archaea_refseq.txt    
     * rsync ftp.ncbi.nlm.nih.gov::genomes/refseq/bacteria/assembly_summary.txt assembly_summary_bacteria_refseq.txt    
     * rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/archaea/assembly_summary.txt assembly_summary_archaea_genbank.txt    
-    * rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/bacteria/assembly_summary.txt assembly_summary_bacteria_genbank.txt    
+    * rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/bacteria/assembly_summary.txt assembly_summary_bacteria_genbank.txt
+
+2. Remove all genomes associated with 'surveillance project':
+    * grep -v 'derived from surveillance project' assembly_summary_archaea_genbank.txt > assembly_summary_archaea_genbank_nosurveillance.txt
+    * grep -v 'derived from surveillance project' assembly_summary_bacteria_genbank.txt > assembly_summary_bacteria_genbank_nosurveillance.txt
+    * grep -v 'derived from surveillance project' assembly_summary_bacteria_refseq.txt > assembly_summary_bacteria_refseq_nosurveillance.txt
+    * grep -v 'derived from surveillance project' assembly_summary_archaea_refseq.txt > assembly_summary_archaea_refseq_nosurveillance.txt
 
 2. For EACH of the assembly summary file downloaded get the 20th colum of the file ( this is the ftp URL for each assemblies):
     * export VERSION=95
