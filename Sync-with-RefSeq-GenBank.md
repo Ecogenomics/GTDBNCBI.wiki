@@ -34,7 +34,6 @@ NCBI taxonomy information should be downloaded on the same day that we sync with
 
 **4. TODO:**
 **Because we run the rsync step individually for each genome present in the assembly summary file, we dont know which one have been remove. We need to write a script comparing the genome_dirs.tsv file form the previous release to the assembly summary file / *_r$VERSION.lst  To know which one to remove before starting rsync. **
-=========================================
 
 5. Run the rsync command for each of them
     * cd /srv/db/ncbi/from_ftp/
