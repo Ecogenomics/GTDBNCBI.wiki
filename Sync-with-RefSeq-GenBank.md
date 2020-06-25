@@ -59,6 +59,19 @@ gtdb_migration_tk update_refseq --ftp_refseq_directory /srv/db/ncbi/new_ftp_stru
 
 ```
 
+***
+
+**Optional Step**: Manually curate conflicting genomes.    
+Sometimes, NCBI versioning of assembly is conflicting(GCF_000026325.1_ASM2632v1,GCF_000026325.1_ASM2632v2). The log has to be updated manually.
+To track which assembly is conflicting:
+```
+grep 'to_curate' report_gcf.log
+```
+Go to the genome directory, clean it ( remove duplicate assembly report, copy the proper version..etc) and updated the status ( unmodified/modified...) in report_gcf.log
+
+***
+
+
 List all records in the new RefSeq folder
 ```
 gtdb_migration_tk list_genomes /srv/db/gtdb/genomes/ncbi/release98/refseq /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv
