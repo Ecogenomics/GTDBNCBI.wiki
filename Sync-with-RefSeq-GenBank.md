@@ -30,7 +30,7 @@ NCBI taxonomy information should be downloaded on the same day that we sync with
     * cut -f20 assembly_summary_archaea_refseq_nosurveillance.txt > ar122_refseq_r$VERSION.lst
     * cut -f20 assembly_summary_bacteria_genbank_nosurveillance.txt > bac120_genbank_r$VERSION.lst
     * cut -f20 assembly_summary_archaea_genbank_nosurveillance.txt > ar122_genbank_r$VERSION.lst
-    * remove the 2 first line of each list
+    * remove the 2 first line of each list ( `sed -i '1,2d' *.lst` )
 
 **4. TODO:**
 **Because we run the rsync step individually for each genome present in the assembly summary file, we dont know which one have been remove. We need to write a script comparing the genome_dirs.tsv file form the previous release to the assembly summary file / *_r$VERSION.lst  To know which one to remove before starting rsync. **
