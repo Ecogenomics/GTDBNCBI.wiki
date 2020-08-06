@@ -19,3 +19,11 @@ Please add information about any exceptions or other details that occur during t
 - NCBI Taxonomy downloaded on the 1st of June 2020
 - FTP Archaeal finished downloaded on the 1st of June 2020
 - FTP Bacterial finished downloaded on the 10th of June 2020
+
+## GTDB R201
+- Assembly summary files downloaded on the 6st of August 2020
+- Assembly summary files downloaded on the 6st of August 2020
+
+### Step timeline
+- Rsync genomes : in progress
+
