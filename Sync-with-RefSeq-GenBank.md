@@ -39,8 +39,8 @@ gtdb_migration_tk clean_ftp
 ```
 
 5. Run the rsync command for each of them
-    * cd /srv/db/ncbi/from_ftp/
-    * cat /srv/db/gtdb/metadata/release95/ncbi/taxonomy/bac120_genbank_r95.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
+    * `cd /srv/db/ncbi/from_ftp/`
+    * `cat /srv/db/gtdb/metadata/release95/ncbi/taxonomy/bac120_genbank_r95.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log`
 
 
 ### Copy from NCBI Folder to GTDB Folder
@@ -65,7 +65,7 @@ gtdb_migration_tk update_refseq --ftp_refseq_directory /srv/db/ncbi/new_ftp_stru
 ***
 
 **Optional Step**: Manually curate conflicting genomes.    
-Sometimes, NCBI versioning of assembly is conflicting(GCF_000026325.1_ASM2632v1,GCF_000026325.1_ASM2632v2). The log has to be updated manually.
+Sometimes (rarely), NCBI versioning of assembly is conflicting(GCF_000026325.1_ASM2632v1,GCF_000026325.1_ASM2632v2). The log has to be updated manually.
 To track which assembly is conflicting:
 ```
 grep 'to_curate' report_gcf.log
