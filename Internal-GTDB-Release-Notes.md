@@ -22,8 +22,8 @@ Please add information about any exceptions or other details that occur during t
 
 ## GTDB R201
 - Assembly summary files downloaded on the 6st of August 2020
-- Assembly summary files downloaded on the 6st of August 2020
-
-### Step timeline
+- Assembly summary files downloaded on the 6st of August 2020    
+    
+_**Step timeline**_
 - Rsync genomes : in progress
 
