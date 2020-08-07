@@ -26,5 +26,5 @@ Please add information about any exceptions or other details that occur during t
 - 447,313 (445,491GB + 1,822RS) genomes are from surveillance project and wont be processed
     
 _**Step timeline**_
-- Rsync genomes : in progress
+- Rsync genomes : ~22h with 2 x 75cpus
 
