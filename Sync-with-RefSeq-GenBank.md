@@ -64,7 +64,7 @@ mkdir -p /srv/db/gtdb/genomes/ncbi/<release#>/genbank/
 
 Before copying, list all records in GenBank and RefSeq FTP folders:	
 ```
-gtdb_migration_tk list_genomes /srv/db/ncbi/new_ftp_structure/genomes/all/ /srv/db/gtdb/metadata/<release#>/ncbi/genome_dirs.tsv
+gtdb_migration_tk list_genomes /srv/db/ncbi/new_ftp_structure/genomes/all/ /srv/db/gtdb/metadata/<release#>/ncbi/genome_dirs_ftp.tsv
 ```
 
 Update RefSeq
