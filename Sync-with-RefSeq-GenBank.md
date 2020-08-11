@@ -69,7 +69,7 @@ gtdb_migration_tk list_genomes /srv/db/ncbi/new_ftp_structure/genomes/all/ /srv/
 
 Update RefSeq
 ```
-gtdb_migration_tk update_refseq --ftp_refseq_directory /srv/db/ncbi/new_ftp_structure/genomes/all/ --new_refseq_directory /srv/db/gtdb/genomes/ncbi/release98/refseq/ --ftp_genome_dirs_file /srv/db/gtdb/metadata/release98/ncbi/genome_dirs.tsv --old_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release95/refseq/genome_dirs.tsv --arc_assembly_summary /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --bac_assembly_summary /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt > /srv/db/gtdb/genomes/ncbi/release98/refseq/update_refseq_from_ftp_files.log
+gtdb_migration_tk update_refseq --cpus 10 --ftp_refseq_directory /srv/db/ncbi/new_ftp_structure/genomes/all/ --new_refseq_directory /srv/db/gtdb/genomes/ncbi/release98/refseq/ --ftp_genome_dirs_file /srv/db/gtdb/metadata/release98/ncbi/genome_dirs.tsv --old_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release95/refseq/genome_dirs.tsv --arc_assembly_summary /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --bac_assembly_summary /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt > /srv/db/gtdb/genomes/ncbi/release98/refseq/update_refseq_from_ftp_files.log
 
 ```
 
