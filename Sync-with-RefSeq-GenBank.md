@@ -69,7 +69,7 @@ gtdb_migration_tk list_genomes /srv/db/ncbi/new_ftp_structure/genomes/all/ /srv/
 
 Update RefSeq
 ```
-gtdb_migration_tk update_refseq --cpus 10 --ftp_refseq_directory /srv/db/ncbi/new_ftp_structure/genomes/all/ --new_refseq_directory /srv/db/gtdb/genomes/ncbi/release98/refseq/ --ftp_genome_dirs_file /srv/db/gtdb/metadata/release98/ncbi/genome_dirs.tsv --old_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release95/refseq/genome_dirs.tsv --arc_assembly_summary /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --bac_assembly_summary /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt > /srv/db/gtdb/genomes/ncbi/release98/refseq/update_refseq_from_ftp_files.log
+gtdb_migration_tk update_refseq --cpus 10 --ftp_refseq_directory /srv/db/ncbi/new_ftp_structure/genomes/all/ --new_refseq_directory /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/ --ftp_genome_dirs_file /srv/db/gtdb/metadata/release<current_release#>/ncbi/genome_dirs_ftp.tsv --old_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release<old_release#>/refseq/genome_dirs.tsv --arc_assembly_summary /srv/db/gtdb/metadata/release<current_release#>/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --bac_assembly_summary /srv/db/gtdb/metadata/release<current_release#>/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt > /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/update_refseq_from_ftp_files.log
 
 ```
 
@@ -88,23 +88,23 @@ Go to the genome directory, clean it ( remove duplicate assembly report, copy th
 
 List all records in the new RefSeq folder
 ```
-gtdb_migration_tk list_genomes /srv/db/gtdb/genomes/ncbi/release98/refseq /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv
+gtdb_migration_tk list_genomes /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv
 ```
 Update GenBank folder
 ```
 gtdb_migration_tk update_genbank    
 --ftp_genbank_directory /srv/db/ncbi/new_ftp_structure/genomes/all/    
 --new_genbank_directory ~/tmp_dir/test_update_refseq_multithreads/    
---ftp_genbank_genome_dirs_file /srv/db/gtdb/metadata/release95/ncbi/ftp_genome_dirs.tsv    
---old_genbank_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release89/genbank/genome_dirs.tsv    
---arc_assembly_summary /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt    
---bac_assembly_summary /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt    
+--ftp_genbank_genome_dirs_file /srv/db/gtdb/metadata/release<current_release#>/ncbi/ftp_genome_dirs.tsv    
+--old_genbank_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release<old_release#>/genbank/genome_dirs.tsv    
+--arc_assembly_summary /srv/db/gtdb/metadata/release<current_release#>/ncbi/taxonomy/assembly_summary_archaea_genbank.txt    
+--bac_assembly_summary /srv/db/gtdb/metadata/release<current_release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt    
 --cpus 30    
---new_refseq_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release95/refseq/genome_dirs.tsv
+--new_refseq_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv
 ```
 List all records in the new Genbank folder:
 ```
-gtdb_migration_tk list_genomes /srv/db/gtdb/genomes/ncbi/release98/genbank/ /srv/db/gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv
+gtdb_migration_tk list_genomes /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/ /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv
 ```
 
 For the next steps of the update, go to [[Update database metadata]]
