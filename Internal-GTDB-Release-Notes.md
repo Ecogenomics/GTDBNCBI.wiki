@@ -30,5 +30,6 @@ Please add information about any exceptions or other details that occur during t
 
     
 _**Step timeline**_
-- Rsync genomes : ~22h with 2 x 75cpus
+- Rsync genomes : ~ 22h with 2 x 75cpus
+- Update Refseq genomes: ~ 43h with 1x50cpus
 
