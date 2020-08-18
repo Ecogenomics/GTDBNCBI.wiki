@@ -12,7 +12,7 @@ NCBI gene calling is very conservative. This can negatively impact the CheckM es
 
 ```
 module load biolib prodigal
-gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/release98/genome_dirs.tsv -c 30
+gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genome_dirs.tsv -c 30
 ```
 
 ### Search and Align HMMs:
@@ -22,13 +22,13 @@ module load pfam_search/0.1 hmmer/3.1b2
 It is important to get this version of hmmer to get the same annotations of previous versions.**
 
 ```
-gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release98/refseq/report_gcf.log --db tigrfam -g /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -c 30
-gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release98/refseq/report_gcf.log --db pfam -g /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -c 30
+gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/report_gcf.log --db tigrfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv -c 30
+gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/report_gcf.log --db pfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv -c 30
 ```
 
 ```
-gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv -c 30 -d pfam -r /srv/db/gtdb/genomes/ncbi/release98/genbank/extra_gbk_report_gcf.log
-gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv -c 30 -d tigrfam -r /srv/db/gtdb/genomes/ncbi/release98/genbank/extra_gbk_report_gcf.log
+gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv -c 30 -d pfam -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/extra_gbk_report_gcf.log
+gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv -c 30 -d tigrfam -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/extra_gbk_report_gcf.log
 ```
 
 
