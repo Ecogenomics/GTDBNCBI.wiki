@@ -33,6 +33,8 @@ _**Step timeline**_
 - Rsync genomes : ~ 22h with 2 x 75cpus
 - Update Refseq genomes: ~ 43h with 1x50cpus
 - Update Genbank genomes: ~ 16h with 1x50cpus
+- Prodigal : ~10h with 1x75cpus (~25K genomes)
+
 
 
 
