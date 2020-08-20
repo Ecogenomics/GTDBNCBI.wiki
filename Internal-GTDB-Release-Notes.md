@@ -34,6 +34,7 @@ _**Step timeline**_
 - Update Refseq genomes: ~ 43h with 1x50cpus
 - Update Genbank genomes: ~ 16h with 1x50cpus
 - Prodigal : ~10h with 1x75cpus (~25K genomes)
+- Hmmsearch : ~14 with 1x30 (7,6K genomes)
 
 
 
