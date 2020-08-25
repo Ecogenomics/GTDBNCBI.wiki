@@ -37,7 +37,7 @@ _**Step timeline**_
 - Hmmsearch TIGR RS : ~14 with 1x30 (7,6K genomes)
 - Hmmsearch TIGR GB : ~10h30 with 1x75 (18K genomes)
 - Hmmsearch PFAM RS : 
-- Hmmsearch PFAM GB : 
+- Hmmsearch PFAM GB : 3days16hrs with 1x75cpus (~85K genomes)
 
 
 
