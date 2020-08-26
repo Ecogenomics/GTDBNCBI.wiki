@@ -36,9 +36,5 @@ _**Step timeline**_
 - Prodigal : ~10h with 1x75cpus (~25K genomes)
 - Hmmsearch TIGR RS : ~14 with 1x30 (7,6K genomes)
 - Hmmsearch TIGR GB : ~10h30 with 1x75 (18K genomes)
-- Hmmsearch PFAM RS : 
+- Hmmsearch PFAM RS : ~14h with 1x75cpus (8K genomes)
 - Hmmsearch PFAM GB : 3days16hrs with 1x75cpus (~85K genomes)
-
-
-
-
