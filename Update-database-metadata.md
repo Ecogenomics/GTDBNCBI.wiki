@@ -78,9 +78,9 @@ The quality of new genomes can be estimated with CheckM. Estimates should be put
 1. estimate genome quality for new genomes in RefSeq and GenBank:
 ```
 module load biolib checkm
-gtdb_migration_tk checkm -g /srv/db/gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv --report /srv/db/gtdb/genomes/ncbi/release98/genbank/extra_gbk_report_gcf.log -o /srv/db/gtdb/metadata/release98/checkm/genbank/ -c 40
+gtdb_migration_tk checkm -g /srv/db/gtdb/genomes/ncbi/<release#>/genbank/genome_dirs.tsv --report /srv/db/gtdb/genomes/ncbi/release<release#>/genbank/extra_gbk_report_gcf.log -o /srv/db/gtdb/metadata/release<release#>/checkm/genbank/ -c 40
 
-gtdb_migration_tk checkm -g /srv/db/gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv --report /srv/db/gtdb/genomes/ncbi/release98/refseq/report_gcf.log -o /srv/db/gtdb/metadata/release98/checkm/refseq/ -c 40
+gtdb_migration_tk checkm -g /srv/db/gtdb/genomes/ncbi/release<release#>/refseq/genome_dirs.tsv --report /srv/db/gtdb/genomes/ncbi/release<release#>/refseq/report_gcf.log -o /srv/db/gtdb/metadata/release<release#>/checkm/refseq/ -c 40
 ```
 
 ### Add new genomes to the DB
