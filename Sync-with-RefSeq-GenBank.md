@@ -61,13 +61,13 @@ gtdb_migration_tk parse_ncbi_taxonomy -t ../20190725/ --rb ../assembly_summary_b
 1. Remove deprecated genomes from FTP directory:
 **Because we run the rsync step individually for each genome present in the assembly summary file, we dont know which one have been remove. We need to write a script comparing the genome_dirs.tsv file form the previous release to the assembly summary file / *_r$VERSION.lst  To know which one to remove before starting rsync. **
 ```
-gtdb_migration_tk clean_ftp
+gtdb_migration_tk clean_ftp -n assembly_summary_archaea_genbank_nosurveillance.txt,assembly_summary_archaea_refseq_nosurveillance.txt,assembly_summary_bacteria_genbank_nosurveillance.txt,assembly_summary_bacteria_refseq_nosurveillance.txt -f /srv/db/gtdb/metadata/release201/ncbi/genome_dirs_ftp.tsv -d /srv/db/ncbi/new_ftp_structure/ -r report_clean_ftp/ -t standardized_taxonomy/ncbi_202_standardized.tsv
 ```
 
 2. Run the rsync command for each of them
 ```
 cd /srv/db/ncbi/from_ftp/
-cat /srv/db/gtdb/metadata/release95/ncbi/taxonomy/bac120_genbank_r95.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
+cat /srv/db/gtdb/metadata/release<release_number>/ncbi/taxonomy/bac120_genbank_r<release_number>.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
 ```
 
 ### Copy from NCBI Folder to GTDB Folder
