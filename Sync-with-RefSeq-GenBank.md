@@ -32,6 +32,8 @@ grep -v 'derived from surveillance project' assembly_summary_bacteria_refseq.txt
 grep -v 'derived from surveillance project' assembly_summary_archaea_refseq.txt > assembly_summary_archaea_refseq_nosurveillance.txt
 ```
 
+remove the 2 first line of each nosurveillance.txt ( sed -i '1,2d' *_nosurveillance.txt)
+
 3. For EACH of the assembly summary file downloaded get the 20th column of the file ( this is the ftp URL for each assemblies):
 ```
 export VERSION=95
@@ -40,7 +42,6 @@ cut -f20 assembly_summary_archaea_refseq_nosurveillance.txt > ar122_refseq_r$VER
 cut -f20 assembly_summary_bacteria_genbank_nosurveillance.txt > bac120_genbank_r$VERSION.lst
 cut -f20 assembly_summary_archaea_genbank_nosurveillance.txt > ar122_genbank_r$VERSION.lst
 ```
-remove the 2 first line of each list ( `sed -i '1,2d' *.lst` )
 
 ### Generate 7-rank NCBI taxonomy
 NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
