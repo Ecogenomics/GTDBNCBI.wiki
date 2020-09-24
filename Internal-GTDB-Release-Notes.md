@@ -28,6 +28,11 @@ Please add information about any exceptions or other details that occur during t
 - FTP Archaeal finished downloaded on the 7th of August 2020
 - FTP Bacterial finished downloaded on the 7th of August 2020
 
+## GTDB R202
+- Assembly summary files downloaded on the 23th of Sept 2020
+- Assembly summary files downloaded on the 23th of Sept 2020
+- LPSN data downloaded on the 24th of Sept 2020
+
     
 _**Step timeline**_
 - Rsync genomes : ~ 22h with 2 x 75cpus
