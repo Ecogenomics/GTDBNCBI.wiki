@@ -1,12 +1,12 @@
 ### Scrape LPSN
 ```
-gtdb_release_tk lpsn lpsn_wf /srv/db/gtdb/metadata/release95/lpsn/
+gtdb_migration_tk lpsn pull_html /srv/db/gtdb/metadata/release<version>/lpsn/
 ```
 
 ### Scrape DSMZ
 1. Run the script scripts_dev/dsmz_scrape/dsmz_api_scraper.py test_out to generate 3 files (dsmz_genera,dsmz_species,dsmz_strains):    
 ```
-gtdb_release_tk bacdive download_strains /srv/db/gtdb/metadata/release95/bacdive --username <username> -p <password>
+gtdb_migration_tk bacdive download_strains /srv/db/gtdb/metadata/release<version>/bacdive --username <username> -p <password>
 ``` 
 This script requires a login to connect to the DSMZ API and few special python library (unidecode and requests).
 
