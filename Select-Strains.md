@@ -1,6 +1,7 @@
 ### Scrape LPSN
 ```
 gtdb_migration_tk lpsn pull_html /srv/db/gtdb/metadata/release<version>/lpsn/
+gtdb_migration_tk lpsn parse_html
 ```
 
 ### Scrape DSMZ
