@@ -132,7 +132,7 @@ gtdb -r power realign_updated_genomes
 
 1. import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
 ```
-metadata_add_checkm_ncbi_to_database.py checkm.profiles.tsv checkm.qa_sh100.tsv --genome_list metadata_r78.csv
+gtdb_migration_tk update_checkm_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp --checkm_profiles checkm/join_releases/checkm_profile_genbank.tsv -q checkm/join_releases/checkm_qa_sh100_genbank.tsv -m metadata_r202.tsv -l logs/update_checkm_db_genbank.log
 ```
 2. create tables with metadata for all genomes:
 ```
@@ -142,7 +142,6 @@ gtdb_migration_tk create_tables: creates the metadata_nt.tsv, metadata_gene.tsv,
 
 3. create NCBI specific metadata tables
 ```
-
 
 scripts_dev/ncbi_assembly_file_metadata.py /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_refseq.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt ~/tmp_dir/update_gtdb_to_r95/r95_metadata.csv ncbi_assembly_summary.tsv
 => replaced with gtdb_migration_tk parse_assemblies
@@ -157,6 +156,8 @@ scripts_dev/ncbi_strain_summary.py --assembly_summary_bacteria_genbank /srv/db/g
 
 4. import all metadata tables into the database:
 ```
+gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp -i /srv/db/gtdb/metadata/release<releasenumber>/metadata_tables/ --genome_list metadata_r202.tsv
+
 metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
 metadata_add_to_database.py metadata_nt.tsv /srv/db/gtdb/metadata/metadata_nt.desc.tsv
 metadata_add_to_database.py metadata_ssu_gg.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
