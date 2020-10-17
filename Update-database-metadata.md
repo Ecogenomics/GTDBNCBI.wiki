@@ -143,12 +143,9 @@ gtdb_migration_tk create_tables: creates the metadata_nt.tsv, metadata_gene.tsv,
 3. create NCBI specific metadata tables
 ```
 
-scripts_dev/ncbi_assembly_file_metadata.py /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_refseq.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt ~/tmp_dir/update_gtdb_to_r95/r95_metadata.csv ncbi_assembly_summary.tsv
-=> replaced with gtdb_migration_tk parse_assemblies
+gtdb_migration_tk parse_assemblies --rb /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --ra /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --gb /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --ga /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_archaea_genbank.txt -l ~/tmp_dir/migration_tk_pycharm_tmp/metadata_r202.tsv -o ncbi_assembly_summary.tsv
 
-scripts_dev/ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release95/genbank/GCA/ ncbi_genbank_assembly_metadata.tsv
-scripts_dev/ncbi_assembly_metadata.py /srv/db/gtdb/genomes/ncbi/release95/refseq/GCF/ ncbi_refseq_assembly_metadata.tsv
-=> replaced with gtdb_migration_tk parse_ncbi_dir
+gtdb_migration_tk parse_ncbi_dir -g /srv/db/gtdb/genomes/ncbi/release202/genome_dirs.tsv -o ncbi_assembly_metadata.tsv
 
 
 scripts_dev/ncbi_strain_summary.py --assembly_summary_bacteria_genbank /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --assembly_summary_archaea_genbank /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt --assembly_summary_bacteria_refseq /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --assembly_summary_archaea_refseq /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --out_dir . --genome_dir_file /srv/db/gtdb/genomes/ncbi/release95/genome_dirs.tsv
