@@ -148,7 +148,7 @@ gtdb_migration_tk parse_assemblies --rb /srv/db/gtdb/metadata/release202/ncbi/ta
 gtdb_migration_tk parse_ncbi_dir -g /srv/db/gtdb/genomes/ncbi/release202/genome_dirs.tsv -o ncbi_assembly_metadata.tsv
 
 
-scripts_dev/ncbi_strain_summary.py --assembly_summary_bacteria_genbank /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --assembly_summary_archaea_genbank /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_genbank.txt --assembly_summary_bacteria_refseq /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --assembly_summary_archaea_refseq /srv/db/gtdb/metadata/release95/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --out_dir . --genome_dir_file /srv/db/gtdb/genomes/ncbi/release95/genome_dirs.tsv
+gtdb_migration_tk ncbi_strains --assembly_summary_bacteria_genbank /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --assembly_summary_archaea_genbank /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_archaea_genbank.txt --assembly_summary_bacteria_refseq /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --assembly_summary_archaea_refseq /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --out_dir . --genome_dir_file /srv/db/gtdb/genomes/ncbi/release202/genome_dirs.tsv -l /srv/db/gtdb/genomes/ncbi/release202/logs/ncbi_strains.log
 ```
 
 4. import all metadata tables into the database:
