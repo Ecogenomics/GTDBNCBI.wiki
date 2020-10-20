@@ -153,34 +153,11 @@ gtdb_migration_tk ncbi_strains --assembly_summary_bacteria_genbank /srv/db/gtdb/
 
 4. import all metadata tables into the database:
 ```
+UPDATE metadata_taxonomy SET ncbi_type_material_designation = NULL
 gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp -i /srv/db/gtdb/metadata/release<releasenumber>/metadata_tables/ --genome_list metadata_r202.tsv
 
-metadata_add_to_database.py metadata_gene.tsv /srv/db/gtdb/metadata/metadata_gene.desc.tsv
-metadata_add_to_database.py metadata_nt.tsv /srv/db/gtdb/metadata/metadata_nt.desc.tsv
-metadata_add_to_database.py metadata_ssu_gg.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
-metadata_add_to_database.py metadata_ssu_silva.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
-metadata_add_to_database.py metadata_lsu_silva_23s.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
-metadata_add_to_database.py metadata_lsu_5S.tsv /srv/db/gtdb/metadata/metadata_rna.table.desc.tsv
-metadata_add_to_database.py metadata_ssu_silva_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
-metadata_add_to_database.py metadata_lsu_silva_23s_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
-metadata_add_to_database.py metadata_lsu_5S_count.tsv /srv/db/gtdb/metadata/metadata_ssu_count.desc.tsv
-metadata_add_to_database.py metadata_ssu_silva.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
-metadata_add_to_database.py metadata_lsu_silva_23s.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
-metadata_add_to_database.py metadata_lsu_5S.tsv /srv/db/gtdb/metadata/metadata_sequence.desc.tsv
-metadata_add_to_database.py metadata_trna_count.tsv /srv/db/gtdb/metadata/metadata_trna.desc.tsv
 ```
-5. add NCBI metadata:
-```
-UPDATE metadata_taxonomy SET ncbi_type_material_designation = NULL
-scripts_dev/metadata_add_to_database.py ncbi_assembly_summary.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv --genome_list r95_metadata.csv --gtdb_version gtdb_pierre
 
-metadata_add_to_database.py strain_summary_file.txt /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv
-metadata_add_to_database.py strain_summary_file.txt /srv/db/gtdb/metadata/metadata_ncbi_assembly_file.desc.tsv
-
-scripts_dev/metadata_add_to_database.py ncbi_genbank_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv --genome_list ~/tmp_dir/update_gtdb_to_r95/r95_metadata.csv --gtdb_version gtdb_pierre
-scripts_dev/metadata_add_to_database.py ncbi_refseq_assembly_metadata.tsv /srv/db/gtdb/metadata/metadata_ncbi_assembly.desc.tsv --genome_list ~/tmp_dir/update_gtdb_to_r95/r95_metadata.csv --gtdb_version gtdb_pierre --do_not_null_field
-
-```
 ### Generate 7-rank NCBI taxonomy
 NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
 
@@ -190,11 +167,8 @@ Using the taxdump.tar.gz, assembly_summary_refseq.txt and assembly_summary_genba
 ```
 gtdb_migration_tk parse_ncbi_taxonomy -t 20190725/ --rb assembly_summary_bacteria_refseq.txt --ra assembly_summary_archaea_refseq.txt --gb assembly_summary_bacteria_genbank.txt --ga assembly_summary_archaea_genbank.txt -p ncbi_r95
 ```
-2. Add NCBI organism names to database:
-    * ncbi_add_organism_name_to_database.py ncbi_r<#>_organism_names.tsv --genome_list gtdb_metadata.tsv
-3. Add standardized and unfiltered NCBI taxonomies to database:
-    * ncbi_add_taxonomy_to_database.py ncbi_r<#>__standardized.tsv --genome_list gtdb_metadata.tsv
-    * ncbi_add_unfiltered_taxonomy_to_database.py ncbi_r<#>_unfiltered_taxonomy.tsv --genome_list gtdb_metadata.tsv
+2. Add Information to the database:
+    * gtdb_migration_tk update_ncbitax_db --hostname menzies.ace.uq.edu.au -u gtdb -p ecogenomicsgtdb -d gtdb_release202_temp -o ncbi_r202_organism_names.tsv --genome_list /srv/home/uqpchaum/tmp_dir/migration_tk_pycharm_tmp/metadata_r202.tsv --filtered ncbi_r202_standardized.tsv --unfiltered ncbi_r202_unfiltered_taxonomy.tsv
 
 ### Parse LPSN,DSMZ,Straininfo and NCBI 
 [[Select Strains]]
