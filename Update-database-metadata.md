@@ -168,7 +168,9 @@ Using the taxdump.tar.gz, assembly_summary_refseq.txt and assembly_summary_genba
 gtdb_migration_tk parse_ncbi_taxonomy -t 20190725/ --rb assembly_summary_bacteria_refseq.txt --ra assembly_summary_archaea_refseq.txt --gb assembly_summary_bacteria_genbank.txt --ga assembly_summary_archaea_genbank.txt -p ncbi_r95
 ```
 2. Add Information to the database:
-    * gtdb_migration_tk update_ncbitax_db --hostname menzies.ace.uq.edu.au -u gtdb -p ecogenomicsgtdb -d gtdb_release202_temp -o ncbi_r202_organism_names.tsv --genome_list /srv/home/uqpchaum/tmp_dir/migration_tk_pycharm_tmp/metadata_r202.tsv --filtered ncbi_r202_standardized.tsv --unfiltered ncbi_r202_unfiltered_taxonomy.tsv
+```
+gtdb_migration_tk update_ncbitax_db --hostname menzies.ace.uq.edu.au -u gtdb -p ecogenomicsgtdb -d gtdb_release202_temp -o ncbi_r202_organism_names.tsv --genome_list /srv/home/uqpchaum/tmp_dir/migration_tk_pycharm_tmp/metadata_r202.tsv --filtered ncbi_r202_standardized.tsv --unfiltered ncbi_r202_unfiltered_taxonomy.tsv
+```
 
 ### Parse LPSN,DSMZ,Straininfo and NCBI 
 [[Select Strains]]
