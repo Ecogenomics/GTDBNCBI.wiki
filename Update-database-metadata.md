@@ -172,8 +172,7 @@ gtdb_migration_tk parse_ncbi_taxonomy -t 20190725/ --rb assembly_summary_bacteri
 gtdb_migration_tk update_ncbitax_db --hostname menzies.ace.uq.edu.au -u gtdb -p ecogenomicsgtdb -d gtdb_release202_temp -o ncbi_r202_organism_names.tsv --genome_list /srv/home/uqpchaum/tmp_dir/migration_tk_pycharm_tmp/metadata_r202.tsv --filtered ncbi_r202_standardized.tsv --unfiltered ncbi_r202_unfiltered_taxonomy.tsv
 ```
 
-### Parse LPSN,DSMZ,Straininfo and NCBI 
-[[Select Strains]]
+
 		
 
 
@@ -187,9 +186,10 @@ The final GTDB taxonomy from the previous release should be propagated to new re
     * Load current version of database
     * gtdb metadata export --output gtdb_metadata_cur.csv
 3. Propagate over previous taxonomy were possible:
-    * propagate_gtdb_taxonomy.py gtdb_metadata_prev.csv gtdb_metadata_cur.csv gtdb_taxonomy_propagate.tsv gtdb_rep_ids.txt
-    * metadata_add_taxonomy_to_database.py gtdb_taxonomy_propagate.tsv
-    * gtdb -r metadata import --table metadata_taxonomy --field gtdb_representative --type BOOLEAN --metadatafile gtdb_rep_ids.txt
+```
+gtdb_migration_tk propagate_gtdb_taxonomy --gtdb_metadata_prev metadata_r95.tsv --gtdb_metadata_cur metadata_r202_20201020.tsv --taxonomy_file gtdb_taxonomy_propagate.tsv --rep_file gtdb_rep_ids.txt --log propagate_taxonomy/propagate.log
+gtdb_migration_tk update_propagated_tax --hostname <hostname> -u <user> -p <password> -d <db> --taxonomy_file gtdb_taxonomy_propagate.tsv --rep_id_file gtdb_rep_ids.txt -l update_taxonomy.log
+```
 
 The last command marks GTDB representatives with modified NCBI Accession numbers in the database. This should be done before assigning new NCBI genomes to representatives.
 
@@ -197,15 +197,18 @@ The last command marks GTDB representatives with modified NCBI Accession numbers
 
 New genomes from NCBI may not yet have a designated domain under the GTDB taxonomy. Setting the GTDB domain is critical since this field is often used for filtering (e.g., to create archaeal and bacterial specific trees). The following script propagates the domain designated within the NCBI taxonomy to the GTDB domain field:
 
-* `>set_gtdb_domain_from_ncbi_taxonomy.py`
+* `>gtdb_migration_tk set_gtdb_domain --hostname <hostname> -u <user> -p <password> -d <db>`
 * `>gtdb power taxonomy_check`
 
 ### Set genome categoryfield
 Update the "ncbi_genome_category" field to indicate if a genome is marked as a MAG or SAG at NCBI:
 ```
- * ncbi_genome_category.py gtdb_r89_genome_paths.tsv ncbi_genome_category.tsv
+ * gtdb_migration_tk ncbi_genome_category -g ncbi/taxonomy/assembly_summary_genbank_20201022.txt -r ncbi/taxonomy/assembly_summary_refseq.txt -p /srv/db/gtdb/genomes/ncbi/release202/genome_dirs.tsv -o category_field/ncbi_genome_category.tsv -l category_field/ncbi_genome_category.log
  * metadata_add_to_database.py ncbi_genome_category.tsv /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv
 ```
+
+### Parse LPSN,DSMZ,Straininfo and NCBI 
+[[Select Strains]]
 
 ### Select type genomes
 1. Add strain summary
