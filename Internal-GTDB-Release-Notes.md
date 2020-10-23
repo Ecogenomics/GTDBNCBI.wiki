@@ -33,6 +33,7 @@ Please add information about any exceptions or other details that occur during t
 - Assembly summary files downloaded on the 23th of Sept 2020
 - LPSN data downloaded on the 24th of Sept 2020
 - BacDive processed on the 14th of October 2020
+- RS_GCF_005860925.2,RS_GCF_005862185.2,RS_GCF_011765685.1 didn not have a ncbi_taxonomy so it has been added manually
     
 _**Step timeline**_
 - Rsync genomes : ~ 22h with 2 x 75cpus
