@@ -169,7 +169,7 @@ gtdb_migration_tk parse_ncbi_taxonomy -t 20190725/ --rb assembly_summary_bacteri
 ```
 2. Add Information to the database:
 ```
-gtdb_migration_tk update_ncbitax_db --hostname menzies.ace.uq.edu.au -u gtdb -p ecogenomicsgtdb -d gtdb_release202_temp -o ncbi_r202_organism_names.tsv --genome_list /srv/home/uqpchaum/tmp_dir/migration_tk_pycharm_tmp/metadata_r202.tsv --filtered ncbi_r202_standardized.tsv --unfiltered ncbi_r202_unfiltered_taxonomy.tsv
+gtdb_migration_tk update_ncbitax_db --hostname <hostname> -u <user> -p <password> -d <db> -o ncbi_r202_organism_names.tsv --genome_list /srv/home/uqpchaum/tmp_dir/migration_tk_pycharm_tmp/metadata_r202.tsv --filtered ncbi_r202_standardized.tsv --unfiltered ncbi_r202_unfiltered_taxonomy.tsv
 ```
 
 
