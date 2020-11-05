@@ -198,6 +198,7 @@ The last command marks GTDB representatives with modified NCBI Accession numbers
 New genomes from NCBI may not yet have a designated domain under the GTDB taxonomy. Setting the GTDB domain is critical since this field is often used for filtering (e.g., to create archaeal and bacterial specific trees). The following script propagates the domain designated within the NCBI taxonomy to the GTDB domain field:
 
 * `>gtdb_migration_tk set_gtdb_domain --hostname <hostname> -u <user> -p <password> -d <db>`
+Check the log to see the conflict of domain 
 * `>gtdb power taxonomy_check`
 
 ### Set genome categoryfield
@@ -218,6 +219,10 @@ metadata_add_to_database.py gtdb_type_strain_summary.tsv /srv/db/gtdb/metadata/m
 2. Run GenomeTreeTk workflow for selecting type genomes
 3. Add representative genomes and clustering information to the GTDB:
   * metadata_add_representatives_to_database.py cluster_named_types/gtdb_type_genome_clusters.tsv cluster_de_novo/gtdb_rep_genome_clusters.tsv
+
+### Realign all markers for new genomes
+`gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 1,2 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
+
 
 ### Type genomes for species clusters
 
