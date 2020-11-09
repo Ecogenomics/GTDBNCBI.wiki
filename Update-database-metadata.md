@@ -201,27 +201,40 @@ New genomes from NCBI may not yet have a designated domain under the GTDB taxono
 Check the log to see the conflict of domain 
 * `>gtdb power taxonomy_check`
 
+
 ### Set genome categoryfield
 Update the "ncbi_genome_category" field to indicate if a genome is marked as a MAG or SAG at NCBI:
 ```
  * gtdb_migration_tk ncbi_genome_category -g ncbi/taxonomy/assembly_summary_genbank_20201022.txt -r ncbi/taxonomy/assembly_summary_refseq.txt -p /srv/db/gtdb/genomes/ncbi/release202/genome_dirs.tsv -o category_field/ncbi_genome_category.tsv -l category_field/ncbi_genome_category.log
- * metadata_add_to_database.py ncbi_genome_category.tsv /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv
+ * gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp -f ncbi_genome_category.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv
 ```
 
 ### Parse LPSN,DSMZ,Straininfo and NCBI 
 [[Select Strains]]
 
+### Realign all markers for new genomes
+`gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 1,2 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
+We need to compare compare_markers to make sure all markers are properly aligned
+* `>gtdb power compare_markers`
+
+### Add surveillance genomes
+There is more and more surveillance genomes in NCBI. We do not analyse those genomes but need to store them to show on the website
+Get the list of surveillance genomes with 
+`grep -h surveillance assembly_summary_bacteria_genbank.txt assembly_summary_bacteria_refseq.txt assembly_summary_archaea_genbank.txt assembly_summary_archaea_refseq.txt > surveillance_genomes/surveillance_genomes_assembly_summary.txt`
+`cut -f 1 surveillance_genomes_assembly_summary.txt > surveillance_genomes_list.lst`
+`gtdb_migration_tk add_surveillance_genomes --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp surveillance_genomes_list.lst`
+
 ### Select type genomes
 1. Add strain summary
 ```
-metadata_add_to_database.py gtdb_type_strain_summary.tsv /srv/db/gtdb/metadata/metadata_type_material.desc.tsv
+gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp -f gtdb_type_strain_summary.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_type_material.desc.tsv 
 ```
+
 2. Run GenomeTreeTk workflow for selecting type genomes
 3. Add representative genomes and clustering information to the GTDB:
   * metadata_add_representatives_to_database.py cluster_named_types/gtdb_type_genome_clusters.tsv cluster_de_novo/gtdb_rep_genome_clusters.tsv
 
-### Realign all markers for new genomes
-`gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 1,2 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
+
 
 
 ### Type genomes for species clusters
