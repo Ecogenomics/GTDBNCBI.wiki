@@ -22,7 +22,7 @@ gtdb_migration_tk strains date_table
 
 ### Create a summary table for each source
 ```
-gtdb_migration_tk strains type_table --lpsn_dir lpsn/ --dsmz_dir bacdive/
---year_table year_table.txt 
---metadata_file ~/gtdbtk/release89/data_for_ms/benchmark/genomes/10K_UBAs/compare_taxonomy/gtdb_metadata_r89.tsv --ncbi_names /srv/db/gtdb/metadata/release95/ncbi/taxonomy/download_from_desktop/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/release95/ncbi/taxonomy/download_from_desktop/nodes.dmp --cpus 2 --output_dir . --source_strain all
+gtdb_migration_tk strains type_table --lpsn_dir ./lpsn/parse_html/ --dsmz_dir /srv/db/gtdb/metadata/release202/dsmz/ --year_table year_table.txt --metadata_file /srv/db/gtdb/metadata/release202/strains_table/metadata_r202_20201028.tsv --ncbi_names /srv/db/gtdb/metadata/release202/ncbi/taxonomy/20200923/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/release202/ncbi/taxonomy/20200923/nodes.dmp --cpus 2 --output_dir . --source_strain all
+```
+
 
