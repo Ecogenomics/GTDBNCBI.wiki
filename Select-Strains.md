@@ -15,10 +15,12 @@ This script requires a login to connect to the DSMZ API and few special python l
 ### Create the date table
 ``` 
 gtdb_migration_tk strains date_table 
---lpsn_species_info /srv/db/gtdb/metadata/release95/lpsn/lpsn_species.tsv 
---dsmz_species_info bacdive/dsmz_species.tsv 
+--lpsn_scraped_species_info /srv/db/gtdb/metadata/release<version>/lpsn/lpsn_species.tsv 
+ --lpsn_gss_file lpsn_gss_<date>.csv
 --output_file year_table.txt
 ```
+
+The `lpsn_gss_file` file is obtained from the Download section of the [LPSN website](https://lpsn.dsmz.de/).
 
 ### Create a summary table for each source
 ```
