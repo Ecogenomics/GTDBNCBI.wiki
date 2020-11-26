@@ -212,6 +212,11 @@ Update the "ncbi_genome_category" field to indicate if a genome is marked as a M
 ### Parse LPSN, DSMZ, and NCBI 
 [[Select Strains]]
 
+Add type material information (gtdb_type_designation, gtdb_type_designation_sources, lpsn_priority_year, gtdb_type_species_of_genus) to database:
+```
+gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp -f gtdb_type_strain_summary.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_type_material.desc.tsv 
+```
+
 ### Realign all markers for new genomes
 `gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 1,2 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
 We need to compare compare_markers to make sure all markers are properly aligned
@@ -225,102 +230,6 @@ Get the list of surveillance genomes with
 `gtdb_migration_tk add_surveillance_genomes --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp surveillance_genomes_list.lst`
 
 ### Select type genomes
-1. Add strain summary
-```
-gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp -f gtdb_type_strain_summary.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_type_material.desc.tsv 
-```
-
-2. Run GenomeTreeTk workflow for selecting type genomes
-3. Add representative genomes and clustering information to the GTDB:
+1. Run the GTDB Species Tk workflow and perform manual curation (DHP to add more detail here!)
+2. Add representative genomes and clustering information to the GTDB:
   * metadata_add_representatives_to_database.py cluster_named_types/gtdb_type_genome_clusters.tsv cluster_de_novo/gtdb_rep_genome_clusters.tsv
-
-
-
-
-### Type genomes for species clusters
-
-Each species in the GTDB is represented by a single type genome. Ideally, this is the type strain of the species as determined by consulting LPSN and DSMZ. When a genome from the type strain is not available, a proxytype is selected to act as the type genome for the species. 
-
-1. Export metadata for genomes in the GTDB (should contain update NCBI taxonomy and type material information):
-    * gtdb metadata export --format tab --output gtdb_r86_metadata.tsv
-2. Run the GenomeTreeTk's _Select representative genomes_ workflow, e.g.:
-    * genometreetk qc_genomes ...
-    * genometreetk tree_gids ...
-3. Update GTDB with proposed species assignments so this information is available for curation:
-    * metadata_add_gtdb_proposed_species.py gtdb_user_clusters.tsv gtdb_ncbi
-4. Update GTDB with representative information:
-    * metadata_add_representatives_to_database.py gtdb_user_clusters.tsv gtdb_ncbi
-5. Dump unfiltered MSA from GTDB:
-    * gtdb -t 40 tree create --genome_batchfile gids_bac_validation.lst --marker_set_ids 1 --output bac_val --no_trim --guaranteed_batchfile gids_bac_validation.lst --prefix gtdb_r89_bac_val --no_tree --no_alignment --taxa_filter d__Bacteria
-    * gtdb -t 40 tree create --genome_batchfile gids_ar_validation.lst --marker_set_ids 2 --output ar_val --no_trim --guaranteed_batchfile gids_ar_validation.lst --prefix gtdb_r89_ar_val --no_tree --no_alignment --taxa_filter d__Archaea
-6. Trim the MSA using GTDB-Tk:
-    * trim_msa.py --min_perc_aa 0 --msa gtdb_r89_bac_val_concatenated.faa --marker_list gtdb_r89_bac_val_markers_info.tsv --out_dir trim_msa
-7. Infer tree with FastTree:
-    * FastTreeMP -wag -log fasttree.log < ./trim_msa/filtered_msa.faa > gtdb_r89_bac.sh_support.tree
-8. Calculate bootstraps:
-    * genometreetk bootstrap gtdb_r89_bac_val.sh_support.tree ./trim_msa/filtered_msa.faa bootstrap -c 15
-9. Root, decorate, and scale tree:
-    * genometreetk outgroup ...
-    * phylorank decorate ...
-    * phylorank outliers ...
-
-### Representative genomes [DEPRECATED]
-
-GTDB representatives are selected based on their estimated genome quality, qualitative quality information at NCBI (e.g., elected as a "reference" genomes), and the Mash distance between genomes. The Mash distance provides a good approximation for ANI.
-
-1. Export metadata for all genomes in the GTDB (should contain updated NCBI taxonomy,type material information, and propagated representative information):
-    * gtdb metadata export --output gtdb_r80_metadata.csv
-2. Calculate Mash distance between all GTDB genomes (~24 hours):
-    * put results in /srv/db/gtdb/metadata/<release#>/mash
-    * gtdb power genome_paths --output genome_paths.tsv
-    * mash_distances.py genome_paths.tsv . -t 38
-3. Select representative genomes from named GTDB species (~11,000 genomes):
-    * genometreetk dereplicate r86_20180328.csv gtdb_r83_reps.tsv endosymbiants_trusted.tsv uba_genomes.tsv gtdb_r86_derep.tsv
-    * the _endosymbiants_trusted.tsv_ file should contain genomes that would be filtered due to their CheckM quality estimates, but are believed to actually be of high quality (e.g., endosymbionts). 
-4. Greedily select additional representatives that are from unnamed species or that fail to satisfy the Mash distance thresholds:
-    * genometreetk reps gtdb_r86_derep.tsv r86_20180328.csv gtdb_r83_reps.tsv uba_genomes.tsv ../mash/gtdb_mash_dist.tsv genome_paths.tsv gtdb_r86_reps.tsv
-5. Assign remaining genomes to representatives:
-    * genometreetk cluster gtdb_r86_reps.tsv r86_20180328.csv ../mash/gtdb_mash_dist.tsv genome_paths.tsv gtdb_r86_clusters.tsv
-		
-The new representative genomes and clustering information can be added to the GTDB with:
-* metadata_add_representatives_to_database.py gtdb_r86_clusters.tsv
-
-Taxonomic information for clusters should now be propagated:
-* set_gtdb_taxonomy_to_reps.py
-
-There still seems to be an issue with the domain field not being set correctly, so:
-* set_gtdb_domain_from_ncbi_taxonomy.py
-* gtdb power taxonomy_check
-
-Compare representatives between the current and previous release:
-  * genometreetk rep_compare gtdb_r86_metadata.final.csv gtdb_r83_metadata.final.csv
-
-Both these metadata files should contain the representatives and associated GTDB taxonomy that is to be compared. Generally, this will be the metadata from the final version of the previous GTDB release and the metadata contained in the current database immediately following the above steps.
-		
-====================================================================================================================
-*_How update_database.py works:_
-
-There are 3 files listing the records:
-        dict_existing_records = that gets all records present in GTDB
-        list_checkm_records = that gets all records present in the new CheckM File ( All new/updated genomes)
-        genome_dirs_dict = that gets all records present in the latest GTDB folder ( from genome_dirs.tsv)
-
-* For the following case:
-    * New genomes:
-        * Present in list_checkm_records but not in dict_existing_records
-        * All info(genomes,path,sha256....) are inserted
-    * New versions of the genomes:
-        * Present in list_checkm_records and previous version in dict_existing_records
-        * All info are updated
-    * Existing genomes present in list_checkm_records:
-        * This means that the protein.faa file has changed
-        * All info are updated
-    * Missing genomes:
-        * Present in dict_existing_records  but not in genome_dirs_dict
-        * Track this to warn users having those genomes in some lists
-        * All info are removed
-    * Existing genomes not present in list_checkm_records:
-        * Those genomes are not new and do not have new pretein.faa file.
-        * But it can happen that they have been moved to another specie/genus or even higher.
-        * So the path need to be check to see if this is the same folder. If so file_path is updated
-        * Basically this test need to be done to all records that are not part of the 4 first tests.
