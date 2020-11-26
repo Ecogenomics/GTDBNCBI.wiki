@@ -232,4 +232,6 @@ Get the list of surveillance genomes with
 ### Select type genomes
 1. Run the GTDB Species Tk workflow and perform manual curation (DHP to add more detail here!)
 2. Add representative genomes and clustering information to the GTDB:
-  * metadata_add_representatives_to_database.py cluster_named_types/gtdb_type_genome_clusters.tsv cluster_de_novo/gtdb_rep_genome_clusters.tsv
+```
+metadata_add_representatives_to_database.py cluster_named_types/gtdb_type_genome_clusters.tsv cluster_de_novo/gtdb_rep_genome_clusters.tsv
+```
