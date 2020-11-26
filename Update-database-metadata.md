@@ -229,8 +229,8 @@ Get the list of surveillance genomes with
 `cut -f 1 surveillance_genomes_assembly_summary.txt > surveillance_genomes_list.lst`
 `gtdb_migration_tk add_surveillance_genomes --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp surveillance_genomes_list.lst`
 
-### Select type genomes
-1. Run the GTDB Species Tk workflow and perform manual curation (DHP to add more detail here!)
+### Update and select new GTDB representative genomes
+1. Run workflow in [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters)and perform manual curation (DHP to add more detail here!)
 2. Add representative genomes and clustering information to the GTDB:
 ```
 metadata_add_representatives_to_database.py cluster_named_types/gtdb_type_genome_clusters.tsv cluster_de_novo/gtdb_rep_genome_clusters.tsv
