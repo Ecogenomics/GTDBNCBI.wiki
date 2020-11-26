@@ -209,7 +209,7 @@ Update the "ncbi_genome_category" field to indicate if a genome is marked as a M
  * gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp -f ncbi_genome_category.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv
 ```
 
-### Parse LPSN,DSMZ,Straininfo and NCBI 
+### Parse LPSN, DSMZ, and NCBI 
 [[Select Strains]]
 
 ### Realign all markers for new genomes
@@ -239,7 +239,7 @@ gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <passwor
 
 ### Type genomes for species clusters
 
-Each species in the GTDB is represented by a single type genome. Ideally, this is the type strain of the species as determined by consulting LPSN, DSMZ, and/or StrainInfo. When a genome from the type strain is not available, a proxytype is selected to act as the type genome for the species. 
+Each species in the GTDB is represented by a single type genome. Ideally, this is the type strain of the species as determined by consulting LPSN and DSMZ. When a genome from the type strain is not available, a proxytype is selected to act as the type genome for the species. 
 
 1. Export metadata for genomes in the GTDB (should contain update NCBI taxonomy and type material information):
     * gtdb metadata export --format tab --output gtdb_r86_metadata.tsv
