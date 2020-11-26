@@ -28,11 +28,3 @@ The `lpsn_gss_file` file is obtained from the Download section of the [LPSN webs
 ```
 gtdb_migration_tk strains type_table --lpsn_dir ./lpsn/parse_html/ --dsmz_dir /srv/db/gtdb/metadata/release202/dsmz/ --year_table year_table.txt --metadata_file /srv/db/gtdb/metadata/release202/strains_table/metadata_r202_20201028.tsv --ncbi_names /srv/db/gtdb/metadata/release202/ncbi/taxonomy/20200923/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/release202/ncbi/taxonomy/20200923/nodes.dmp --cpus 2 --output_dir . --source_strain all
 ```
-
-### Add data to database
-Key fields in `gtdb_type_strain_summary.tsv` can be added to the database with:
-```
-metadata_add_to_database.py gtdb_type_strain_summary.tsv ../../../metadata_type_material.desc.tsv --gtdb_version gtdb_pierre_r202
-```
-**Note: This functionality should be put in the GTDB Migration TK!**
-
