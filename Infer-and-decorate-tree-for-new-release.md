@@ -3,11 +3,11 @@ The u_cluster_de_novo method of the [GTDB Species Cluster Toolkit](https://githu
 Bacterial reference trees can be inferred as follows:
   * bac120 marker set 
     * MSA: ```gtdb -t 32 tree create --genome_batchfile ./u_cluster_de_novo/gtdb_reps_bac.lst --guaranteed_batchfile ./u_cluster_de_novo/gtdb_reps_bac.lst --marker_set_ids 1 --output ./reference_trees/bac/bac120_ms/msa --custom_msa_filters --no_tree --individual --prefix gtdb_r202_bac120```
-    * Tree: ```FastTreeMP -nosupport -wag -log gtdb_r202_bac120_fasttree.log > gtdb_r202_bac120_fasttree.tree 2> gtdb_r202_bac120_fasttree.out```
+    * Tree inference: ```FastTreeMP -nosupport -wag -log gtdb_r202_bac120_fasttree.log > gtdb_r202_bac120_fasttree.tree 2> gtdb_r202_bac120_fasttree.out```
+    * Non-parametric bootstraps are calculated with the GenomeTreeTk. GTDB R95 required ~10 hours and ~15 GB per bac120 tree so it is possible to do 50 trees at a time on a 1 TB machine. Bootstraps *must* be done with the WAG model and *without* the GAMMA model. For GenomeTreeTk v0.0.54 the command is as followed, but be warned older version of GenomeTreeTk are loaded on some machines: ```genometreetk bootstrap gtdb_r202_bac120_fasttree.tree gtdb_r202_bac120_concatenated.faa bootstraps -c 50```
   * rp1: gtdb -t 96 tree create --genome_batchfile ./u_species_names/bac_genomes.lst --marker_set_ids 12 --output ./curation_trees/bac/rp1 --custom_msa_filters --cols_per_gene 10000 --no_gamma --prefix gtdb_r95_bac_rp1 --individual --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --min_perc_aa 40 --min_rep_perc_aa 40 --taxa_filter d__Bacteria
   * rp2: gtdb -t 96 tree create --genome_batchfile ./u_species_names/bac_genomes.lst --marker_set_ids 11 --output ./curation_trees/bac/rp2 --custom_msa_filters --cols_per_gene 10000 --no_gamma --prefix gtdb_r95_bac_rp2 --individual --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --min_perc_aa 40 --min_rep_perc_aa 40 --taxa_filter d__Bacteria
-  * Non-parametric bootstraps are calculated with the GenomeTreeTk. GTDB R95 required ~10 hours and ~15 GB per bac120 tree so it is possible to do 50 trees at a time on a 1 TB machine. Bootstraps *must* be done with the WAG model and *without* the GAMMA model. For GenomeTreeTk v0.0.54 the command is as followed, but be warned older version of GenomeTreeTk are loaded on some machines:
-    * genometreetk bootstrap gtdb_r95_bac_phylogeny.wag.tree gtdb_r95_bac_concatenated.faa bootstraps -c 50
+  
 
 Archaeal reference trees can be inferred as follows:
   * ar122: gtdb -t 96 tree create --genome_batchfile ./u_species_names/ar_genomes.lst --guaranteed_batchfile ./u_species_names/ar_genomes.lst --marker_set_ids 2 --output ./curation_trees/ar --custom_msa_filters --prot_model WAG --no_support --prefix gtdb_r95_ar --individual
