@@ -23,15 +23,15 @@ Archaeal reference trees are inferred with IQ-Tree using initial guide trees inf
     * Non-parametric bootstraps: each IQ-Tree requires ~82 GB of memory which allows 10 tree with 9 CPUs per tree to be inferred at once on a machine with 96 CPUs and 1 TB of memory. Each set of 10 bootstrap trees requires ? hours for GTDB R202. A simple script, `run_iqtree_bootstraps.py`, was used to infer the bootstrap trees. 
 
   * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
-    * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --marker_set_ids 19 --output ./reference_trees/ar/ar53_ms/msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --cols_per_gene 10000 --contamination_threshold 100 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r202_ar53```
+    * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --marker_set_ids 19 --output ./reference_trees/ar/ar53_ms/msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r202_ar53```
     * Tree inference with support values are computed in an analogous manner to the ar122 marker set.
 
   * Ribosomal protein set 1 (16 archaeal-specific ribosomal proteins; set used by Banfield Lab):
-    * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --marker_set_ids 13 --output ./reference_trees/ar/rp1_ms/msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --cols_per_gene 10000 --contamination_threshold 100 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r202_ar_rp1```
+    * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --marker_set_ids 13 --output ./reference_trees/ar/rp1_ms/msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r202_ar_rp1```
     * Tree inference with support values are computed in an analogous manner to the ar122 marker set.
 
   * Ribosomal protein set 2 (23 universal ribosomal proteins; modified from Rinke et al. 2013):
-    * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --marker_set_ids 11 --output ./reference_trees/ar/rp2_ms/msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --cols_per_gene 10000 --contamination_threshold 100 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r202_ar_rp2```
+    * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --marker_set_ids 11 --output ./reference_trees/ar/rp2_ms/msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r202_ar_rp2```
     * Tree inference with support values are computed in an analogous manner to the ar122 marker set.
 
 
