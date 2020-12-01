@@ -22,10 +22,9 @@ Archaeal reference trees are inferred with IQ-Tree using initial guide trees inf
     * Infer IQ-Tree with [UFBoot and SH-aLRT support values](http://www.iqtree.org/doc/Frequently-Asked-Questions#how-do-i-interpret-ultrafast-bootstrap-ufboot-support-values) : ```iqtree -nt 96 -s gtdb_r202_ar122_concatenated.faa -m LG+C10+F+G -ft gtdb_r202_ar122_fasttree.tree -pre gtdb_r202_ar122_ufboot_shalrt -bb 1000 -alrt 1000 -safe```
     * Non-parametric bootstraps: each IQ-Tree requires ~82 GB of memory which allows 10 tree with 9 CPUs per tree to be inferred at once on a machine with 96 CPUs and 1 TB of memory. Each set of 10 bootstrap trees requires ? hours for GTDB R202. A simple script, `run_iqtree_bootstraps.py`, was used to infer the bootstrap trees. 
 
-* Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
+  * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
     * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --marker_set_ids 19 --output ./curation_trees/ar/ar53_ms/msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --cols_per_gene 10000 --contamination_threshold 100 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r202_ar53```
     * Tree inference with support values are computed in an analogous manner to the ar122 marker set.
-
 
   * Ribosomal protein set 1 (16 archaeal-specific ribosomal proteins; set used by Banfield Lab):
     * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --marker_set_ids 13 --output ./curation_trees/ar/rp1_ms/msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --cols_per_gene 10000 --contamination_threshold 100 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r202_ar_rp1```
