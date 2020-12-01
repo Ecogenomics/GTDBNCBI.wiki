@@ -222,7 +222,7 @@ gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <passwor
 We need to compare compare_markers to make sure all markers are properly aligned
 * `>gtdb power compare_markers`
 
-**(Note by DHP on Dec. 1, 2020)**Pierre, can we also do marker sets 11, 12, 13 (these are the ribosomal sets) and marker set 19 (this is the new archaeal marker set with 53 genes)? These marker sets will be used each release.
+**(Note by DHP on Dec. 1, 2020)** Pierre, can we also do marker sets 11, 12, 13 (these are the ribosomal sets) and marker set 19 (this is the new archaeal marker set with 53 genes)? These marker sets will be used each release.
 
 ### Add surveillance genomes
 There is more and more surveillance genomes in NCBI. We do not analyse those genomes but need to store them to show on the website
@@ -232,7 +232,7 @@ Get the list of surveillance genomes with
 `gtdb_migration_tk add_surveillance_genomes --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp surveillance_genomes_list.lst`
 
 ### Update and select new GTDB representative genomes
-1. Run workflow in [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). Full documentation is still needed, but briefly  this involves running each commands that starts with a "u", followed by manual curation, and then finalizing and validating results by running each commandsthat starts with "pmc" (post-manual curation).
+1. Run workflow in [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). Full documentation is still needed, but briefly  this involves running each commands that starts with a "u", followed by [inference of reference trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release), followed by manual curation, and then finalizing and validating results by running each commands that starts with "pmc" (post-manual curation).
 2. New GTDB representative genomes and clustering information can be added to the GTDB after running all "u" commands:
 ```
 metadata_add_representatives_to_database.py ./u_cluster_de_novo/gtdb_clusters_de_novo.tsv <db_name>
