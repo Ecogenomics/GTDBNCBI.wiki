@@ -1,3 +1,5 @@
+# Tree inference
+
 The `u_cluster_de_novo` method of the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters) creates the files `gtdb_reps_bac.lst` and `gtdb_reps_ar.lst` which list the NCBI accession numbers for all GTDB bacterial and archaeal reference genomes. 
 
 Two bacterial reference trees are inferred with FastTree as follows:
@@ -25,6 +27,8 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
   * Ribosomal protein set 2 (23 universal ribosomal proteins; modified from Rinke et al. 2013):
     * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --marker_set_ids 11 --output ./reference_trees/ar/rp2_ms/msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r202_ar_rp2```
     * Tree inference with support values are computed in an analogous manner to the ar122 marker set.
+
+# Producing decorated and RED scaled trees
 
 The `u_pmc_species_names` method of the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters) produces initial bacterial and archaeal taxonomy files which should be used to root and decorating the reference trees.
 
