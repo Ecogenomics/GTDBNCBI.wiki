@@ -33,16 +33,17 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
 The `u_pmc_species_names` method of the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters) produces initial bacterial and archaeal taxonomy files which should be used to root and decorating the reference trees.
 
 Trees can be rooted using:
-  * Bacteria: ```genometreetk outgroup./bootstraps/xxx u_ ./u_pmc_species_names_bac/final_taxonomy.tsv p__Chloroflexota gtdb_r202_bac120.rooted.tree```
-  * Archaea: ```genometreetk outgroup./bootstraps/xxx u_ ./u_pmc_species_names_ar/final_taxonomy.tsv p__Undinarchaeota gtdb_r202_ar53.rooted.tree```
+  * Bacteria: ```genometreetk outgroup ./bootstraps/gtdb_r202_bac120_fasttree.bootstrap.tree ./u_pmc_species_names_bac/final_taxonomy.tsv p__Chloroflexota gtdb_r202_bac120.rooted.tree```
+  * Archaea: ```genometreetk outgroup./bootstraps/xxx ./u_pmc_species_names_ar/final_taxonomy.tsv p__Undinarchaeota gtdb_r202_ar53.rooted.tree```
 
-    * It is important to verify the selected outgroup phylum is monophyletic in the tree. A warning will be produced if this is not the case. Other recommended outgroup phyla are p__UBP4 for the bacterial trees and p__QMZS01 for the archaeal trees.
+    * It is important to verify the selected outgroup phylum is monophyletic in the tree. A warning will be produced if this is not the case. Other recommended outgroup phyla are p__Patescibacteria for the bacterial trees and p__QMZS01 for the archaeal trees.
 
 Dummy leaf nodes used to provide an internal node for species labels useful during manual curation can be added to reference trees using:
-    > ????
+  > gtdb_validation_tk add_dummy gtdb_r202_bac_rp2.rooted.tree gtdb_r202_bac_rp2.dummy_nodes.tree
+  * Note: perhaps this functionality should be moved to genometreetk or gtdb_migration_tk
 
-* Trees can be decorated with [PhyloRank](https://github.com/dparks1134/PhyloRank) as follows:
-    >phylorank decorate gtdb_r202_bac120_fasttree.rooted.tree ./u_pmc_species_names_bac/final_taxonomy.tsv gtdb_r202_bac120_fasttree.decorated.tree
+Trees can be decorated with [PhyloRank](https://github.com/dparks1134/PhyloRank) as follows:
+  > phylorank decorate gtdb_r202_bac120.dummy_nodes.tree ./u_pmc_species_names_bac/final_taxonomy.tsv gtdb_r202_bac120.decorated.tree
 
-* PhyloRank is used to calculated RED values, the RED plot, and RED scaled tree:
-  * > phylorank outliers gtdb.decorated.tree gtdb_r83_init_taxonomy.20171117.tsv phylorank_decorate --fmeasure_table gtdb.decorated.tree-table --highlight_polyphyly --dpi 300
+PhyloRank is used to calculated RED values, the RED plot, and RED scaled tree:
+  > phylorank outliers gtdb_r202_bac120.decorated.tree ./u_pmc_species_names_bac/final_taxonomy.tsv phylorank_outliers --fmeasure_table gtdb_r202_bac120.decorated.tree-table --highlight_polyphyly --dpi 300
