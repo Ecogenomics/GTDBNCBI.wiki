@@ -28,7 +28,9 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
 
 
 * Trees can be rooted using:
-    > ????
+    > ????p__Chloroflexota
+    >
+  * It is important to verify the selected phyla for rooting is monophyletic in the tree. A warning will be produced if this is not the case. Other recommended outgroup phyla are p__UBP4 for the bacterial trees and p__Undinarchaeota for the archaeal trees.
 
 * Dummy leaf nodes used to provide an internal node for species labels useful during manual curation can be added to reference trees using:
     > ????
