@@ -41,11 +41,11 @@ Trees can be rooted using:
 Dummy leaf nodes used to provide an internal node for species labels useful during manual curation can be added to reference trees and their corresponding taxonomy filesusing:
   > gtdb_validation_tk add_dummy gtdb_r202_bac_rp2.rooted.tree --taxonomy_file ./u_pmc_species_names_bac/final_taxonomy.tsv
 
- * This produces the output files `gtdb_r202_bac_rp2.dummy_nodes.tree` and `final_taxonomy.dummy_nodes.tsv`.
+ * This produces the output files `gtdb_r202_bac_rp2.rooted.dummy_nodes.tree` and `final_taxonomy.dummy_nodes.tsv`.
  * Note: perhaps this functionality should be moved to genometreetk or gtdb_migration_tk
 
 Trees can be decorated with [PhyloRank](https://github.com/dparks1134/PhyloRank) as follows:
-  > phylorank decorate gtdb_r202_bac120.dummy_nodes.tree final_taxonomy.dummy_nodes.tsv gtdb_r202_bac120.decorated.tree --skip_rd_refine
+  > phylorank decorate gtdb_r202_bac120.rooted.dummy_nodes.tree final_taxonomy.dummy_nodes.tsv gtdb_r202_bac120.decorated.tree --skip_rd_refine
 
 PhyloRank is used to calculated RED values, the RED plot, and RED scaled tree:
   > phylorank outliers gtdb_r202_bac120.decorated.tree final_taxonomy.dummy_nodes.tsv phylorank_outliers --fmeasure_table gtdb_r202_bac120.decorated.tree-table --highlight_polyphyly --dpi 300
