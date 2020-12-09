@@ -38,9 +38,11 @@ Trees can be rooted using:
 
     * It is important to verify the selected outgroup phylum is monophyletic in the tree. A warning will be produced if this is not the case. Other recommended outgroup phyla are p__Patescibacteria for the bacterial trees and p__QMZS01 for the archaeal trees.
 
-Dummy leaf nodes used to provide an internal node for species labels useful during manual curation can be added to reference trees using:
-  > gtdb_validation_tk add_dummy gtdb_r202_bac_rp2.rooted.tree gtdb_r202_bac_rp2.dummy_nodes.tree
-  * Note: perhaps this functionality should be moved to genometreetk or gtdb_migration_tk
+Dummy leaf nodes used to provide an internal node for species labels useful during manual curation can be added to reference trees and their corresponding taxonomy filesusing:
+  > gtdb_validation_tk add_dummy gtdb_r202_bac_rp2.rooted.tree --taxonomy_file ./u_pmc_species_names_bac/final_taxonomy.tsv
+
+ * This produces the output files `gtdb_r202_bac_rp2.dummy_nodes.tree` and `final_taxonomy.dummy_nodes.tsv`.
+ * Note: perhaps this functionality should be moved to genometreetk or gtdb_migration_tk
 
 Trees can be decorated with [PhyloRank](https://github.com/dparks1134/PhyloRank) as follows:
   > phylorank decorate gtdb_r202_bac120.dummy_nodes.tree ./u_pmc_species_names_bac/final_taxonomy.tsv gtdb_r202_bac120.decorated.tree --skip_rd_refine
