@@ -51,7 +51,7 @@ Using the taxdump.tar.gz, assembly_summary_refseq.txt and assembly_summary_genba
 1. Run the ncbi_taxonomy.py script to create summary files of the NCBI taxonomy file:
 ```
 mkdir standardised_taxonomy
-cdstandardised_taxonomy
+cd standardised_taxonomy
 gtdb_migration_tk parse_ncbi_taxonomy -t ../20190725/ --rb ../assembly_summary_bacteria_refseq.txt --ra ../assembly_summary_archaea_refseq.txt --gb ../assembly_summary_bacteria_genbank.txt --ga ../assembly_summary_archaea_genbank.txt -p ncbi_r202
 ```
 
@@ -66,7 +66,7 @@ gtdb_migration_tk clean_ftp -n assembly_summary_archaea_genbank_nosurveillance.t
 
 2. Run the rsync command for each of them
 ```
-cd /srv/db/ncbi/from_ftp/
+cd /srv/db/ncbi/new_ftp_structure/
 cat /srv/db/gtdb/metadata/release<release_number>/ncbi/taxonomy/bac120_genbank_r<release_number>.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
 ```
 
