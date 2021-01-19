@@ -21,6 +21,7 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
     * Non-parametric bootstraps: each IQ-Tree requires ~82 GB of memory which allows 10 tree with 9 CPUs per tree to be inferred at once on a machine with 96 CPUs and 1 TB of memory. Each set of 10 bootstrap trees requires ? hours for GTDB R202. A simple script, `run_iqtree_bootstraps.py`, was used to infer the bootstrap trees. This script can currently be obtained from the previous GTDB release and needs to be customized for each release and reference tree. Ultimately, this should be built into one of the toolkits. Once all bootstrap trees have been inferred, support values can be determined on the original tree with: 
       * ```genometreetk strip gtdb_r202_ar122_ufboot_shalrt.treefile gtdb_r202_ar122_no_support.treefile```
       * ```genometreetk bootstrap gtdb_r202_ar122_no_support.treefile NONE . --boot_dir ./bootstrap_trees```
+      * ```mv gtdb_r202_ar122_no_support.bootstrap.tree gtdb_r202_ar122.bootstrap.tree```
 
   * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
     * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 19 --output ./reference_trees/ar/ar53_ms/msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r202_ar53```
@@ -36,18 +37,18 @@ The `u_pmc_species_names` method of the [GTDB Species Cluster Toolkit](https://g
 
 Trees can be rooted using:
   * Bacteria: ```genometreetk outgroup ./bootstraps/gtdb_r202_bac120_fasttree.bootstrap.tree ./u_pmc_species_names_bac/final_taxonomy.tsv p__Chloroflexota gtdb_r202_bac120.rooted.tree```
-  * Archaea: ```genometreetk outgroup./bootstraps/xxx ./u_pmc_species_names_ar/final_taxonomy.tsv p__Undinarchaeota gtdb_r202_ar53.rooted.tree```
+  * Archaea: ```genometreetk outgroup gtdb_r202_ar122.bootstrap.tree ./u_pmc_species_names_ar/final_taxonomy.tsv p__Undinarchaeota gtdb_r202_ar53.rooted.tree```
 
     * It is important to verify the selected outgroup phylum is monophyletic in the tree. A warning will be produced if this is not the case. Other recommended outgroup phyla are p__Patescibacteria for the bacterial trees and p__QMZS01 for the archaeal trees.
 
-Dummy leaf nodes used to provide an internal node for species labels useful during manual curation can be added to reference trees and their corresponding taxonomy filesusing:
+Dummy leaf nodes used to provide an internal node for species labels useful during manual curation can be added to reference trees and their corresponding taxonomy files using:
   > gtdb_validation_tk add_dummy gtdb_r202_bac_rp2.rooted.tree --taxonomy_file ./u_pmc_species_names_bac/final_taxonomy.tsv
 
  * This produces the output files `gtdb_r202_bac_rp2.rooted.dummy_nodes.tree` and `final_taxonomy.dummy_nodes.tsv`.
  * Note: perhaps this functionality should be moved to genometreetk or gtdb_migration_tk
 
 Trees can be decorated with [PhyloRank](https://github.com/dparks1134/PhyloRank) as follows:
-  > phylorank decorate gtdb_r202_bac120.rooted.dummy_nodes.tree final_taxonomy.dummy_nodes.tsv gtdb_r202_bac120.decorated.tree --skip_rd_refine
+  > phylorank decorate gtdb_r202_bac120.rooted.dummy_nodes.tree final_taxonomy.dummy_nodes.tsv gtdb_r202_bac120.decorated.tree --skip_rd_refine --gtdb_metadata ../../../gtdb_r202_metadata.20201201.with_new_reps.tsv
 
 PhyloRank is used to calculated RED values, the RED plot, and RED scaled tree:
   > phylorank outliers gtdb_r202_bac120.decorated.tree final_taxonomy.dummy_nodes.tsv phylorank_outliers --fmeasure_table gtdb_r202_bac120.decorated.tree-table --highlight_polyphyly --dpi 300
