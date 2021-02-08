@@ -104,14 +104,14 @@ Go to the genome directory, clean it ( remove duplicate assembly report, copy th
 
 List all records in the new RefSeq folder
 ```
-gtdb_migration_tk list_genomes /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv
+gtdb_migration_tk list_genomes -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq -o /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv
 ```
 Update GenBank folder
 ```
 gtdb_migration_tk update_genbank    
 --ftp_genbank_directory /srv/db/ncbi/new_ftp_structure/genomes/all/    
 --new_genbank_directory ~/tmp_dir/test_update_refseq_multithreads/    
---ftp_genbank_genome_dirs_file /srv/db/gtdb/metadata/release<current_release#>/ncbi/ftp_genome_dirs.tsv    
+--new_ftp_genbank_dirs_file /srv/db/gtdb/metadata/release<current_release#>/ncbi/ftp_genome_dirs.tsv    
 --old_genbank_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release<old_release#>/genbank/genome_dirs.tsv    
 --arc_assembly_summary /srv/db/gtdb/metadata/release<current_release#>/ncbi/taxonomy/assembly_summary_archaea_genbank.txt    
 --bac_assembly_summary /srv/db/gtdb/metadata/release<current_release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt    
