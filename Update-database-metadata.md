@@ -12,7 +12,7 @@ NCBI gene calling is very conservative. This can negatively impact the CheckM es
 
 ```
 module load biolib prodigal
-gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genome_dirs.tsv -c 30
+gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genome_dirs.tsv -c 30 -l logs/prodigal.log
 ```
 
 ### Search and Align HMMs:
