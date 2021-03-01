@@ -42,7 +42,7 @@ to regenerate top_files without running hmmsearch first
 ### Generate Metadata:
 generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files:
 ```
-gtdb_migration_tk metadata -g /srv/db/gtdb/genomes/ncbi/release98/genome_dirs.tsv -c 30
+gtdb_migration_tk metadata -g /srv/db/gtdb/genomes/ncbi/release204/genome_dirs.tsv -c 30 -l logs/gtdb_metadata.log
 ```
 
 Identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in genomes against SILVA
@@ -51,8 +51,7 @@ Identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in gen
   * need to run for 16S, 23S, and 5S rRNA genes
 ```
 module load blast
-gtdb_migration_tk rna_silva -v 138 -r ssu -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome_dirs.tsv -c 30
-```
+gtdb_migration_tk rna_silva -v 138 -r ssu -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome_dirs.tsv -c 30 -l logs/rna_silva_138_ssu.log
 
 Identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes against the Living Tree Project (LTP)
   * check if a new version of LTP has been released. If so, download this and update the rna_ltp.py script to point to the new LTP data and to store results in a new directory (i.e., currently rna_ltp_132).
