@@ -239,3 +239,11 @@ metadata_add_representatives_to_database.py ./u_cluster_de_novo/gtdb_clusters_de
 ```
 
 **(Note by DHP on Dec. 1, 2020)** Pierre, can you please add the `metadata_add_representatives_to_database.py` as a command in the GTDB Migration Tk?
+
+### Manual curation
+Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators:
+* <TBD>
+
+### Post-manual curation
+After manual curation, GTDB species names must be finalized and validated as follows:
+1. `>TBD`
