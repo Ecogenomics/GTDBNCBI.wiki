@@ -246,4 +246,19 @@ Manual curation is performed after updating the GTDB species clusters. The follo
 
 ### Post-manual curation
 After manual curation, GTDB species names must be finalized and validated as follows:
-1. `>TBD`
+1. `>gtdb_species_clusters pmc_manual_species taxonomy.pre_curation.tsv gtdb_r202_bac120_scaled_20210319.tree 1_pmc_manual_species`
+2. `gtdb_species_clusters pmc_replace_generic ./1_pmc_manual_species/manual_species_names.tsv gtdb_r202_bac120_scaled_20210319_tax.tsv 2_pmc_replace_generic`
+3. `pmc_check_type_species ./2_pmc_replace_generic/taxonomy_updated_sp.tsv qc_passed.tsv assembly_summary_genbank.txt untrustworthy_type_material.tsv ./ledgers/gtdb_type_strains.20201029.tsv ./ledgers/species_priority.20201126.tsv ./ledgers/genus_priority.20201103.tsv assembly_summary_genbank.txt lpsn_gss_2020-11-24.csv 3_pmc_check_type_species`
+   * `amiguous_sp_priority.tsv` should be empty or any reported cases manually verified
+4. `gtdb_species_clusters pmc_check_type_strains ./2_pmc_replace_generic/taxonomy_updated_sp.tsv gtdb_r202_metadata.20201201.with_new_reps.tsv qc_passed.tsv assembly_summary_genbank.txt untrustworthy_type_material.tsv ./ledgers/gtdb_type_strains.20201029.tsv ./ledgers/ncbi_env_bioprojects.20201105.tsv 4_pmc_check_type_strains`
+   * send `type_species_incongruencies.tsv` from previous step and `type_strains_incongruencies.tsv` to curation team (Masha) for manual inspection as ideally these files should be empty
+5. `gtdb_species_clusters pmc_species_names gtdb_r202_bac120_scaled_20210319.tree ./1_pmc_manual_species/manual_species_names.tsv ./2_pmc_replace_generic/taxonomy_updated_sp.tsv pmc_custom_species.tsv gtdb_clusters_de_novo.tsv gtdb_r95_metadata.tsv ./gtdb_r202_metadata.20201201.with_new_reps.tsv qc_passed.tsv ncbi_misclassified_sp.gtdb_clustering.tsv assembly_summary_genbank.txt untrustworthy_type_material.tsv synonyms.tsv updated_species_reps.tsv ./ledgers/gtdb_type_strains.20201029.tsv ./ledgers/species_classification.20201110.tsv ./ledgers/species_priority.20201126.tsv ./ledgers/genus_priority.20201103.tsv ./ledgers/specific_epithet_transfer_map.with_r86_MC.tsv ./ledgers/ncbi_env_bioprojects.20201105.tsv lpsn_gss_2020-11-24.csv 5_pmc_species_names`
+    * any reported errors should be manually resolved by adding desired species name to `pmc_custom_species.tsv`
+    * I have also been manually resolving all `Finalized GTDB species name` warnings by adding cases to `pmc_custom_species.tsv` though this may not be necessary - more investigation is needed
+    * `specific_epithet_map.new_cases.tsv` should be send to curation team (Masha) and results added to the `specific_epithet_transfer_map` ledger
+    * the `Species classification ledger` warnings should also be brought to the attention of the curation team (Masha) to see if the species classification ledger for these cases is still valid
+    * this step should be repeated with updated `specific_epithet_transfer_map` ledger and after resolving of type material issues from steps 3 and 4
+6. Final taxonomy should be verified by running:
+    * `gtdb_validation_tk check_file ./5_pmc_species_names/final_taxonomy.tsv --include_species`
+    * `gtdb_validation_tk check_generic`
+    * `gtdb_validation_tk check_specific`
