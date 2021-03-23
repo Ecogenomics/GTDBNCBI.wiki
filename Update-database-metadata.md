@@ -258,7 +258,10 @@ After manual curation, GTDB species names must be finalized and validated as fol
     * `specific_epithet_map.new_cases.tsv` should be send to curation team (Masha) and results added to the `specific_epithet_transfer_map` ledger
     * the `Species classification ledger` warnings should also be brought to the attention of the curation team (Masha) to see if the species classification ledger for these cases is still valid
     * this step should be repeated with updated `specific_epithet_transfer_map` ledger and after resolving of type material issues from steps 3 and 4
-6. Final taxonomy should be verified by running:
+6. Taxonomy should be verified by running:
     * `gtdb_validation_tk check_file ./5_pmc_species_names/final_taxonomy.tsv --include_species`
-    * `gtdb_validation_tk check_generic`
-    * `gtdb_validation_tk check_specific`
+    * `gtdb_validation_tk check_generic ./5_pmc_species_names/final_taxonomy.tsv gtdb_r202_metadata.20201201.with_new_reps.tsv ./ledgers/species_classification.20201110.tsv None ./5_pmc_species_names/check_generic`
+      * `unsupported_generic_names.tsv` should be empty or only have a few exceptions due to retired genomes at NCBI, but this is still a work in progress
+    * `gtdb_validation_tk check_specific ./5_pmc_species_names/final_taxonomy.tsv gtdb_r202_metadata.20201201.with_new_reps.tsv ./ledgers/species_classification.20201110.tsv synonyms.tsv ./5_pmc_species_names/check_specific`
+      * `invalid_specific_names.tsv` should be empty or only have a few exceptions due to retired genomes at NCBI, but this is still a work in progress
+7. `gtdb_species_clusters pmc_validate ...`
