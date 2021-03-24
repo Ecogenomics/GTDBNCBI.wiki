@@ -37,10 +37,10 @@ remove the 2 first line of each nolargeproject.txt ( sed -i '1,2d' *_nolargeproj
 3. For EACH of the assembly summary file downloaded get the 20th column of the file ( this is the ftp URL for each assemblies):
 ```
 export VERSION=95
-cut -f20 assembly_summary_bacteria_refseq_nolargeproject.txt > bac120_refseq_r$VERSION.lst
-cut -f20 assembly_summary_archaea_refseq_nolargeproject.txt > ar122_refseq_r$VERSION.lst
-cut -f20 assembly_summary_bacteria_genbank_nolargeproject.txt > bac120_genbank_r$VERSION.lst
-cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt > ar122_genbank_r$VERSION.lst
+cut -f20 assembly_summary_bacteria_refseq_nolargeproject.txt | grep 'ftp' > bac120_refseq_r$VERSION.lst
+cut -f20 assembly_summary_archaea_refseq_nolargeproject.txt | grep 'ftp' > ar122_refseq_r$VERSION.lst
+cut -f20 assembly_summary_bacteria_genbank_nolargeproject.txt | grep 'ftp' > bac120_genbank_r$VERSION.lst
+cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt | grep 'ftp' > ar122_genbank_r$VERSION.lst
 ```
 
 ### Generate 7-rank NCBI taxonomy
