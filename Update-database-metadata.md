@@ -265,3 +265,6 @@ After manual curation, GTDB species names must be finalized and validated as fol
     * `gtdb_validation_tk check_specific ./5_pmc_species_names/final_taxonomy.tsv gtdb_r202_metadata.20201201.with_new_reps.tsv ./ledgers/species_classification.20201110.tsv synonyms.tsv ./5_pmc_species_names/check_specific`
       * `invalid_specific_names.tsv` should be empty or only have a few exceptions due to retired genomes at NCBI, but this is still a work in progress
 7. `gtdb_species_clusters pmc_validate ...`
+
+### Updating of ledgers to reflect final taxonomy
+Any manually modified species names which are reported by the `pmc_manual_species` likely need to be added to an official ledger so these changes can be retained moving forward. The ledger are currently are only mechanism for ensuring a name persists between releases. Otherwise, names are always determined `de novo` based on NCBI assignments as, in general, we want the GTDB to reflect changing taxonomic opinion as reflected by changes at NCBI.
