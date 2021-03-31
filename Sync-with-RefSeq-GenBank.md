@@ -120,7 +120,7 @@ gtdb_migration_tk update_genbank
 ```
 List all records in the new Genbank folder:
 ```
-gtdb_migration_tk list_genomes /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/ /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv
+gtdb_migration_tk list_genomes -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/ -o /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv
 ```
 
 For the next steps of the update, go to [[Update database metadata]]
