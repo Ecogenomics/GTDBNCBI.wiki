@@ -257,8 +257,10 @@ After manual curation, GTDB species names must be finalized and validated as fol
     * the taxonomy is `finalized` once this step and steps 4, 5, or 6 pass without any reported errors or all such errors are considered acceptable
 4. `pmc_check_type_species ./3_pmc_species_names/final_taxonomy.tsv gtdb_r202_metadata.20201201.with_new_reps.tsv qc_passed.tsv assembly_summary_genbank.txt untrustworthy_type_material.tsv ./ledgers/gtdb_type_strains.20201029.tsv ./ledgers/species_priority.20201126.tsv ./ledgers/genus_priority.20210407.tsv assembly_summary_genbank.txt lpsn_gss_2020-11-24.csv 4_pmc_check_type_species`
    * `amiguous_sp_priority.tsv` should be empty or any reported cases manually verified
+   * TBD: the `species_classification.<date>.tsv` ledger should be considered to remove known cases of incongruence between GTDB and NCBI
 5. `gtdb_species_clusters pmc_check_type_strains ./3_pmc_species_names/final_taxonomy.tsv gtdb_r202_metadata.20201201.with_new_reps.tsv qc_passed.tsv assembly_summary_genbank.txt untrustworthy_type_material.tsv ./ledgers/gtdb_type_strains.20201029.tsv ./ledgers/ncbi_env_bioprojects.20201105.tsv 5_pmc_check_type_strains`
    * send `type_species_incongruencies.tsv` from previous step and `type_strains_incongruencies.tsv` to curation team (Masha) for manual inspection as ideally these files should be empty
+   * TBD: the `species_classification.<date>.tsv` ledger should be considered to remove known cases of incongruence between GTDB and NCBI
 6. Taxonomy should be verified by running:
     * `gtdb_validation_tk check_file ./3_pmc_species_names/final_taxonomy.tsv --include_species`
     * `gtdb_validation_tk check_generic ./3_pmc_species_names/final_taxonomy.tsv gtdb_r202_metadata.20201201.with_new_reps.tsv ./ledgers/species_classification.20210407.tsv None ./3_pmc_species_names/check_generic`
