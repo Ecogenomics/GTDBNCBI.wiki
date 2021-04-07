@@ -264,7 +264,7 @@ After manual curation, GTDB species names must be finalized and validated as fol
 6. Taxonomy should be verified by running:
     * `gtdb_validation_tk check_file ./3_pmc_species_names/final_taxonomy.tsv --include_species`
     * `gtdb_validation_tk check_generic ./3_pmc_species_names/final_taxonomy.tsv gtdb_r202_metadata.20201201.with_new_reps.tsv ./ledgers/species_classification.20210407.tsv None ./3_pmc_species_names/check_generic`
-      * `unsupported_generic_names.tsv` should be empty or only have a few exceptions due to retired genomes at NCBI, but this is still a work in progress
+      * `unsupported_generic_names.tsv` indicates GTDB genera where it is unclear where the genus name originates from; ideally we would be able to account for all GTDB genera; however, perhaps there is too much historical issues (e.g. names changing at NCBI; changing GTDB rules) for this check to be useful
     * `gtdb_validation_tk check_specific ./3_pmc_species_names/final_taxonomy.tsv gtdb_r202_metadata.20201201.with_new_reps.tsv ./ledgers/species_classification.20210407.tsv synonyms.tsv ./3_pmc_species_names/check_specific`
       * `invalid_specific_names.tsv` should be empty or only have a few exceptions due to retired genomes at NCBI, but this is still a work in progress
     * `gtdb_species_clusters pmc_validate ...`
