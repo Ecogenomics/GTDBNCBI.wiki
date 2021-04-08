@@ -245,7 +245,7 @@ Manual curation is performed after updating the GTDB species clusters. The follo
 * <TBD>
 
 ### Post-manual curation
-After manual curation, GTDB species names must be finalized and validated as follows:
+After manual curation, GTDB species names must be finalized and validated. This should be performed in the directory `/srv/whitlam/projects1/gtdb/<gtdb_release>/<domain>/post_curation/<date>` as follows:
 1. `gtdb_species_clusters pmc_manual_species taxonomy.pre_curation.tsv gtdb_r202_bac120_scaled_20210408.tree 1_pmc_manual_species`
     * `taxonomy.pre_curation.tsv` is a concatenation of `u_pmc_species_names_ar/final_taxonomy.tsv` and `u_pmc_species_names_bac/final_taxonomy.tsv`
 2. `gtdb_species_clusters pmc_replace_generic ./1_pmc_manual_species/manual_species_names.tsv gtdb_r202_bac120_scaled_20210408_tax.tsv 2_pmc_replace_generic`
