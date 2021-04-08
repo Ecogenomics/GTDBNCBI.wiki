@@ -274,9 +274,9 @@ After manual curation, GTDB species names must be finalized and validated as fol
       * this runs a lot of different validation tests; ideally, all tests should past, but in practice there are challenging cases that are exceptions so it is more a matter of manually inspecting cases that fail to establish if they are acceptable and improving the code to better handle identified exceptions for the next releas
       * the `pmc_custom_species.tsv` should be consulted and `ALPHANUMERIC -> ALPHANUMERIC`, `ALPHANUMERIC -> SUFFIXED_LATIN`, `SUFFIXED_LATIN -> ALPHANUMERIC` transitions added to the `pmc_custom_species.tsv` file as a placeholder name should not replace a placeholder. The `SUFFIXED_LATIN -> SUFFIXED_LATIN` are harder to verify as a species may be split up or a genome legitimately reassigned to a different species. Steps 3 to 6 should then be repeated to take these new species names into account.
 7. The final taxonomy and curation tree for GTDB representatives is./3_pmc_species_names/final_taxonomy.tsv and ./3_pmc_species_names/curation_tree.final_species.tree. These files should be renamed with an appropriate prefix (e.g., gtdb_r202_bac_) and sent to the curation team. These files are also uses as the bases for creating the final data files for the GTDB website (Pierre: where have we documented the next steps?)
-  * we also need an unscaled tree with the finalized taxonomy which can be obtained by stripping and decorating a tree:
-    * `genometreetk strip gtdb_r202_bac120_20210319_unscaled_decorated.tree gtdb_r202_bac120_unscaled.tree`
-    * `phylorank decorate gtdb_r202_bac120_unscaled.tree final_taxonomy.tsv gtdb_r202_bac120_unscaled_decorated.tree`
+    * we also need an unscaled tree with the finalized taxonomy which can be obtained by stripping and decorating a tree:
+      * `genometreetk strip gtdb_r202_bac120_20210319_unscaled_decorated.tree gtdb_r202_bac120_unscaled.tree`
+      * `phylorank decorate gtdb_r202_bac120_unscaled.tree final_taxonomy.tsv gtdb_r202_bac120_unscaled_decorated.tree`
 
 ### Updating of ledgers to reflect final taxonomy
 Any manually modified species names which are reported by the `pmc_manual_species` likely need to be added to an official ledger so these changes can be retained moving forward. The ledger are currently are only mechanism for ensuring a name persists between releases. Otherwise, names are always determined `de novo` based on NCBI assignments as, in general, we want the GTDB to reflect changing taxonomic opinion as reflected by changes at NCBI.
