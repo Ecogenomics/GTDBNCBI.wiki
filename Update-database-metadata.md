@@ -275,8 +275,9 @@ After manual curation, GTDB species names must be finalized and validated. This 
       * the `pmc_custom_species.tsv` should be consulted and `ALPHANUMERIC -> ALPHANUMERIC`, `ALPHANUMERIC -> SUFFIXED_LATIN`, `SUFFIXED_LATIN -> ALPHANUMERIC` transitions added to the `pmc_custom_species.tsv` file as a placeholder name should not replace a placeholder. The `SUFFIXED_LATIN -> SUFFIXED_LATIN` are harder to verify as a species may be split up or a genome legitimately reassigned to a different species. Steps 3 to 6 should then be repeated to take these new species names into account.
 7. The final taxonomy and curation tree for GTDB representatives is`./3_pmc_species_names/final_taxonomy.tsv` and `./3_pmc_species_names/curation_tree.final_species.tree`. These files should be renamed with an appropriate prefix (e.g., gtdb_r202_bac_) and sent to the curation team. The final GTDB synonyms file is `./3_pmc_species_names/gtdb_synonyms_final.tsv`. These files are uses as the bases for creating the final data files for the GTDB website (Pierre: where have we documented the next steps?)
     * we also need an unscaled tree with the finalized taxonomy which can be obtained by stripping and decorating a tree:
+      * `gtdb_validation_tk add_dummy NONE --taxonomy_file final_taxonomy.tsv`
       * `genometreetk strip gtdb_r202_bac120_20210319_unscaled_decorated.tree gtdb_r202_bac120_unscaled.tree`
-      * `phylorank decorate gtdb_r202_bac120_unscaled.tree final_taxonomy.tsv gtdb_r202_bac120_unscaled_decorated.tree --skip_rd_refine`
+      * `phylorank decorate gtdb_r202_bac120_unscaled.tree final_taxonomy.dummy_nodes.tsv gtdb_r202_bac120_unscaled_decorated.tree --skip_rd_refine`
       * `gtdb_validation_tk branch_len gtdb_r202_bac120_unscaled_decorated.tree`
 
 ### Updating of ledgers to reflect final taxonomy
