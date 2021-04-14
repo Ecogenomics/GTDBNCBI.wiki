@@ -1,16 +1,26 @@
 A number of data files must be created for each GTDB release and placed on the GTDB website at:
 https://data.ace.uq.edu.au/public/gtdb/data/releases
 
+# Propagating latest taxonomy
+* We need to combine the 2 final taxonomy files:    
+`cat final_taxonomy_ar122.tsv final_taxonomy_bac120.tsv >> final_taxonomy_combined.tsv`
+* We propagate the Taxonomy from reps to all genomes in their clusters.   
+`gtdb_migration_tk propagate_curated_taxonomy -t final_taxonomy_combined.tsv -m gtdb_r202_metadata_20210413.tsv -o propagated_taxonomy.tsv`
+* We push the new taxonomy to the database.    
+`gtdb_migration_tk add_taxonomy_to_database --hostname $hostname -u $user -d $db -p password -t propagated_taxonomy.tsv -m gtdb_r202_metadata_20210413.tsv --truncate_taxonomy`
+* Makes sure sure we have the same number of genomes propagated_taxonomy and the DB.   
+`wc -l propagated_taxonomy.tsv` should be equals to `SELECT * from metadata_view where gtdb_species not like 's__'`
+
 # Prerequisites
 * GTDB database must be updated to contain latest species clustering information
 * GTDB database must be updated to contain the latest GTDB taxonomy
 * Data in the updated database should be dumped to a TSV file, e.g.:
 ```
-gtdb metadata export --format tab --output gtdb_r89_metadata_20190612.tsv
+gtdb metadata export --format tab --output gtdb_r202_metadata_20210414.tsv
 ```
 * The path to the data directory for each genome in the GTDB should be dumped to a TSV file, e.g.:
 ```
-gtdb power genome_paths --output gtdb_r89_genome_paths_20190612.tsv
+gtdb power genome_paths --output gtdb_r202_genome_paths_20210414.tsv
 ```
 
 # Updating config.py
@@ -23,10 +33,17 @@ Functionality for generating website data files is being moved into the [GTDB Re
 and SQL scripts. The examples below are all for GTDB r89 and version numbers should be updated
 to reflect the current release.
 
+## Species Cluster file
+* We get the `gtdb_clusters_de_novo.tsv` from /srv/db/gtdb/metadata/release202/representatives/sp_cluster_update/u_cluster_de_novo/   
+* We generate canonicals_to_ncbi.tsv   
+`awk '{ print  "\t" }' gtdb_r202_metadata_20210414.tsv > canonicals_to_ncbi.tsv `
+* file creation:    
+`gtdb_release_tk sp_cluster_file data_from_db/gtdb_r202_metadata_20210414.tsv data_from_db/gtdb_clusters_de_novo.tsv data_from_db/canonicals_to_ncbi.tsv 202 sp_cluster_file`
+
 ## Taxonomy files
 Bacterial and archaeal taxonomy files spanning the species representative genomes can be obtained with:
 ```
-gtdb_release_tk taxonomy_files gtdb_r89_metadata_20190612.tsv user_gid_table.tsv 89
+gtdb_release_tk taxonomy_files gtdb_r202_metadata_20210414.tsv sp_clusters_r202.tsv 202 taxonomy_files
 ```
 
 This creates the `bac120_taxonomy_r89.tsv` and `ar122_taxonomy_r89.tsv` taxonomy files. GTDB user genome IDs are
