@@ -72,9 +72,9 @@ gtdb_release_tk sp_cluster_file gtdb_r89_metadata_20190612.tsv gtdb_clusters_fin
 
 ## SSU files
 Three files spanning different sets of 16S rRNA sequences are placed on the GTDB website:
-* bac120_ssu_r89.fna: a single 16S rRNA sequence for each bacterial representative genomes. The longest identified 16S rRNA sequence is selected for each representative genome.
-* ar122_ssu_r89.fna: a single 16S rRNA sequence for each bacterial representative genomes. The longest identified 16S rRNA sequence is selected for each representative genome.
-* ssu_r89.fna: contains all 16S rRNA sequences identified across the set of GTDB genomes passing QC.
+* bac120_ssu_reps_r<release#>.fna: a single 16S rRNA sequence for each bacterial representative genomes. The longest identified 16S rRNA sequence is selected for each representative genome.
+* ar122_ssu_reps_r<release#>.fna: a single 16S rRNA sequence for each bacterial representative genomes. The longest identified 16S rRNA sequence is selected for each representative genome.
+* ssu_all_r<release#>.fna: contains all 16S rRNA sequences identified across the set of GTDB genomes passing QC.
 
 There files can be created with:
 ```
