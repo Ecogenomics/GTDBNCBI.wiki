@@ -98,6 +98,13 @@ This produces the files:
 * bac120/ar122_msa_marker_info_r89.tsv 
 * bac120/ar122_msa_individual_genes_r89.tar.gz
 
+Protein and Nucleotide files
+you need to use the combined taxonomy file
+```
+gtdb_release_tk nucleotide_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --metadata_file data_from_db/gtdb_r202_metadata_20210414.tsv --release_number 202 --genome_dirs data_from_db/gtdb_r202_genome_paths_20210414.tsv --output_dir nucleotide_files
+gtdb_release_tk protein_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --metadata_file data_from_db/gtdb_r202_metadata_20210414.tsv --release_number 202 --genome_dirs data_from_db/gtdb_r202_genome_paths_20210414.tsv --output_dir protein_files
+```
+
 ## MSA files
 MSA files used to produce the GTDB reference trees are created by the `gtdb tree create` command. These files need
 to be processed to contain suitable genome IDs for GTDB user genomes:
