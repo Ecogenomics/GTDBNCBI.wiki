@@ -81,18 +81,17 @@ There files can be created with:
 gtdb_release_tk ssu_files gtdb_r202_metadata_20210414.tsv sp_clusters_r202.tsv gtdb_r202_genome_paths_20210414.tsv 202 ssu_files
 ```
 
-## Gene files for representative genomes
+## Gene files for representative/all genomes
 Information about individual marker genes along with individual MSAs are provided on the GTDB website. Initial version of these files can be obtained from the GTDB:
 ```
-gtdb -t 40 tree create --no_tree --no_trim --individual --prefix bac120 --taxa_filter d__Bacteria --genome_batchfile gtdb_r89_bac_taxonomy.tsv --marker_set_ids 1 --guaranteed_batchfile gtdb_r89_bac_taxonomy.tsv --output bac120_individual_gene_files
+gtdb -t 20 tree create --no_tree --no_trim --individual --prefix bac120 --taxa_filter d__Bacteria --genome_batchfile taxonomy_files/bac120_taxonomy_r202.tsv --marker_set_ids 1 --guaranteed_batchfile taxonomy_files/bac120_taxonomy_r202.tsv --output bac120_individual_gene_files
 
-gtdb tree create --no_tree --no_trim --individual --prefix ar122 --taxa_filter d__Archaea --genome_batchfile gtdb_r89_ar_taxonomy.tsv --marker_set_ids 2 --guaranteed_batchfile gtdb_r89_ar_taxonomy.tsv --output ar122_individual_gene_files
-```
+gtdb tree create --no_tree --no_trim --individual --prefix ar122_r202_all --taxa_filter d__Archaea --genome_batchfile taxonomy_files/ar122_taxonomy_r202.tsv --marker_set_ids 2 --guaranteed_batchfile taxonomy_files/ar122_taxonomy_r202.tsv --output ar122_individual_gene_files
 
-The `gtdb_ar_r89_taxonomy.tsv` indicates the taxonomy of all representative genomes and must still contain GTDB user genomes as U_ identifiers. These files can then be modified for the GTDB website:
+gtdb_release_tk marker_files bac120_individual_gene_files ar122_individual_gene_files 202 
 ```
-gtdb_release_tk marker_files bac120_individual_gene_files ar122_individual_gene_files user_gid_table.tsv 89
-```
+Similar operation for reps
+
 
 This produces the files:
 * bac120/ar122_msa_marker_info_r89.tsv 
@@ -101,9 +100,39 @@ This produces the files:
 Protein and Nucleotide files
 you need to use the combined taxonomy file
 ```
-gtdb_release_tk nucleotide_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --metadata_file data_from_db/gtdb_r202_metadata_20210414.tsv --release_number 202 --genome_dirs data_from_db/gtdb_r202_genome_paths_20210414.tsv --output_dir nucleotide_files
-gtdb_release_tk protein_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --metadata_file data_from_db/gtdb_r202_metadata_20210414.tsv --release_number 202 --genome_dirs data_from_db/gtdb_r202_genome_paths_20210414.tsv --output_dir protein_files
+gtdb_release_tk nucleotide_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --metadata_file data_from_db/gtdb_r202_metadata_20210414.tsv --release_number 202 --genome_dirs data_from_db/gtdb_r202_genome_paths_20210414.tsv --output_dir protein_fna_reps
+gtdb_release_tk protein_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --metadata_file data_from_db/gtdb_r202_metadata_20210414.tsv --release_number 202 --genome_dirs data_from_db/gtdb_r202_genome_paths_20210414.tsv --output_dir protein_faa_reps
 ```
+archive the results:    
+```
+tar -cv protein_fna_reps | pigz -9 > gtdb_proteins_nt_reps_r202.tar.gz
+tar -cv protein_faa_reps | pigz -9 > gtdb_proteins_aa_reps_r202.tar.gz
+```
+
+
+
+## Marker genes file
+* For reps
+`gtdb_release_tk gene_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --genome_dirs gtdb_r202_genome_paths_20210414.tsv --release_number 202 --output_dir gene_files_reps --cpus 30 --metadata_file gtdb_r202_metadata_20210414.tsv --only_reps`
+rename and archive output:    
+```
+mv ar122_202_individual_genes ar122_marker_genes_reps_r202
+mv bac120_202_individual_genes bac120_marker_genes_reps_r202
+tar cvzf ar122_marker_genes_reps_r202.tar.gz ar122_marker_genes_reps_r202
+tar cvzf bac120_marker_genes_reps_r202.tar.gz bac120_marker_genes_reps_r202
+```
+* For all genomes
+`gtdb_release_tk gene_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --genome_dirs data_from_db/gtdb_r202_genome_paths_20210414.tsv --release_number 202 --output_dir gene_files_all --cpus 30 --metadata_file data_from_db/gtdb_r202_metadata_20210414.tsv`
+rename and archive output:    
+```
+mv ar122_202_individual_genes ar122_marker_genes_all_r202
+mv bac120_202_individual_genes bac120_marker_genes_all_r202
+tar cvzf ar122_marker_genes_all_r202.tar.gz ar122_marker_genes_all_r202
+tar cvzf bac120_marker_genes_all_r202.tar.gz bac120_marker_genes_all_r202
+```
+
+### Individual marker genes
+ 
 
 ## MSA files
 MSA files used to produce the GTDB reference trees are created by the `gtdb tree create` command. These files need
