@@ -109,7 +109,11 @@ tar -cv protein_fna_reps | pigz -9 > gtdb_proteins_nt_reps_r202.tar.gz
 tar -cv protein_faa_reps | pigz -9 > gtdb_proteins_aa_reps_r202.tar.gz
 ```
 
-
+## Metadata files
+Run the command
+```
+gtdb_release_tk metadata_files data_from_db/gtdb_r202_metadata_20210414.tsv data_from_db/metadata_field_desc.tsv sp_cluster_file/sp_clusters_r202.tsv 202 metadata_files
+```
 
 ## Marker genes file
 * For reps
