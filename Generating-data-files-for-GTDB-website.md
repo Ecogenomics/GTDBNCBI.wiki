@@ -154,6 +154,23 @@ cat bac120_metadata_r89.tsv ar122_metadata_r89.tsv > metadata_r89.tsv
 gtdb_release_tk json_tree_file --taxonomy_file taxonomy_r89.tsv --metadata_file metadata_r89.tsv --output_dir . --release_number 89
 ```
 
+## Name not in litterature
+export the data from the database
+`SELECT release_ver,rank_domain,rank_phylum,rank_class,rank_order,rank_family,rank_genus,rank_species`
+`FROM taxon_hist WHERE release_ver not like '%NCBI%'`
+`ORDER BY replace(release_ver,'R','')::float`
+
+export this file as allranks_allreleases.csv
+
+download the latest information from NCBI to have the latest name
+`rsync ftp.ncbi.nih.gov::pub/taxonomy/taxdump.tar.gz .`
+
+
+```
+gtdb_release_tk nomenclatural_check --ncbi_node_file 20210420/nodes.dmp --ncbi_name_file 20210420/names.dmp --lpsn_species_file /srv/db/gtdb/metadata/release202/lpsn/20201124/species_list.lst --output_directory test --gtdb_taxonomy ../taxonomy_files/taxonomy_r202.tsv --rank_release_file ../data_from_db/allranks_allreleases.csv
+```
+
+
 ## Taxonomy Comparison file
 This tool tracks changes between 2 different taxonomy files. The genomes ids in those files are automatically changed to Genbank of UBA ids to run the comparison.
 This functionality will return 10 files ( 5 Bacterial and 5 Archaeal from phylum to genus ) that can be copied to an excel spreadsheet.
