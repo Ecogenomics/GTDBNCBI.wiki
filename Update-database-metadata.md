@@ -232,7 +232,8 @@ Get the list of surveillance genomes with
 `gtdb_migration_tk add_surveillance_genomes --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp surveillance_genomes_list.lst`
 
 ### Update and select new GTDB representative genomes
-1. Run workflow in [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). Full documentation is still needed, but briefly  this involves running each commands that starts with a "u", followed by [inference of reference trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release), followed by manual curation, and then finalizing and validating results by running each commands that starts with "pmc" (post-manual curation).
+1. Run workflow in [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). Full documentation is still needed, but briefly  this involves running each commands that starts with a "u", followed by [inference of reference trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release), followed by manual curation, and then finalizing and validating results by running each commands that starts with "pmc" (post-manual curation):
+- u_lpsn_rna_types: identifies genomes that can be considered type material based on designated 16S rRNA genes at LPSN. Genome is the output table `lpsn_ssu_type_genomes.tsv` where the `Is GTDB type genomes` is FALSE should be added to the `gtdb_type_strains` ledger. 
 2. New GTDB representative genomes and clustering information can be added to the GTDB after running all "u" commands:
 ```
 metadata_add_representatives_to_database.py ./u_cluster_de_novo/gtdb_clusters_de_novo.tsv <db_name>
