@@ -241,23 +241,24 @@ Once the GTDB species clusters are established, a new [curation tree can be infe
 
 Species clusters are updated by running all the commands beginning with a `u` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). This workflow should be performed in the directory `/srv/db/gtdb/metadata/<gtdb_release>/representatives/sp_cluster_update` as follows:
 
-1. u_new_genomes
-2. u_qc_genomes
-3. u_gtdbtk
-4. u_lpsn_rna_types
-5. u_resolve_types
-6. u_rep_changes
-7. u_rep_actions
-8. u_sel_reps
-9. u_cluster_named_reps
-10. u_cluster_de_novo
-11. u_cluster_stats
-12. u_ncbi_erroneous
-13. u_synonyms
-14. u_curation_trees
-15. u_species_init
-16. u_pmc_species_names
-
+1. u_new_genomes: identify new and updated genomes in current GTDB release
+- `gtdb_species_clusters u_new_genomes gtdb_r95_metadata.tsv gtdb_r202_metadata.20201106.tsv gtdb_r202_genome_paths.tsv assembly_summary_genbank.txt u_new_genomes`
+- good sanity checks are to ensure the number of lost GTDB representatives and genomes without GTDB metadata as indicated in the log file are both low (say, <50) and that the number of new genomes corresponds to expectations
+2. u_qc_genomes: quality check new and updated genomes
+3. u_gtdbtk: perform initial classification of new and updated genomes using GTDB-Tk
+4. u_lpsn_rna_types: identify type genomes based on type 16S rRNA sequences indicated at LPSN
+5. u_resolve_types: resolve cases where a species has multiple genomes assembled from the type strain
+6. u_rep_changes: identify lost, updated, reassigned, and unchanged species representatives
+7. u_rep_actions: perform initial actions required for modified representatives
+8. u_sel_reps: select representatives for all named species at NCBI
+9. u_cluster_named_reps: cluster genomes to selected GTDB representatives
+10. u_cluster_de_novo: infer de novo species clusters and representatives for remaining genomes
+11. u_cluster_stats: summary statistics indicating changes to GTDB species cluster membership
+12. u_ncbi_erroneous: identify genomes with erroneous NCBI species assignments under the GTDB
+13. u_synonyms: determine synonyms for validly or effectively published species
+14. u_curation_trees: produce curation trees highlighting new NCBI taxa
+15. u_species_init: produce initial best guess at names for GTDB species clusters
+16. u_pmc_species_names: refine species names using post-manual curation rules
 
 - u_lpsn_rna_types: identifies genomes that can be considered type material based on designated 16S rRNA genes at LPSN. Genome is the output table `lpsn_ssu_type_genomes.tsv` where the `Is GTDB type genomes` is FALSE should be added to the `gtdb_type_strains` ledger. 
 
