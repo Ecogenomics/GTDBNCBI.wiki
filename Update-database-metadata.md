@@ -242,7 +242,7 @@ Once the GTDB species clusters are established, a new [curation tree can be infe
 Species clusters are updated by running all the commands beginning with a `u` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). This workflow should be performed in the directory `/srv/db/gtdb/metadata/<gtdb_release>/representatives/sp_cluster_update` as follows:
 
 1. **u_new_genomes**: identify new and updated genomes in current GTDB release
-- `gtdb_species_clusters u_new_genomes gtdb_r95_metadata.tsv gtdb_r202_metadata.20201106.tsv gtdb_r202_genome_paths.tsv assembly_summary_genbank.txt u_new_genomes`
+- `gtdb_species_clusters u_new_genomes gtdb_r95_metadata.tsv gtdb_r202_metadata.tsv gtdb_r202_genome_paths.tsv assembly_summary_genbank.txt u_new_genomes`
 - good sanity checks are to ensure the number of lost GTDB representatives and genomes without GTDB metadata as indicated in the log file are both low (say, <50) and that the number of new genomes corresponds to expectations
 2. **u_qc_genomes**: quality check new and updated genomes
 - ``
