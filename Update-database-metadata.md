@@ -231,22 +231,49 @@ Get the list of surveillance genomes with
 `cut -f 1 surveillance_genomes_assembly_summary.txt > surveillance_genomes_list.lst`
 `gtdb_migration_tk add_surveillance_genomes --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp surveillance_genomes_list.lst`
 
-### Update and select new GTDB representative genomes
-1. Run workflow in [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). Full documentation is still needed, but briefly  this involves running each commands that starts with a "u", followed by [inference of reference trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release), followed by manual curation, and then finalizing and validating results by running each commands that starts with "pmc" (post-manual curation):
+## Updating and selecting new GTDB species representative genomes
+
+Updating and selecting new GTDB species representatives is done using the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). It consists of a number of steps which need to be done in serial and may require manual intervention to resolve challenging cases not currently covered by the implemented methodology. Such cases are indicated as warnings or errors in the output log of each step and may result in a specific output file which can be used to further understand the underlying issue. 
+
+Once the GTDB species clusters are established, a new [curation tree can be inferred](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release) for the species representatives and this tree provided to the curation team for manual curation of taxa above the rank of species. The curation team may also update the name (but not the representative genome) of species clusters based on the latest taxonomic opinion as expressed in published literature. Once manual curation is finished a set of post-curation validation steps have been implemented to identify common issues. It is typical for some issues to arise during validation and these must be resolved before publishing the GTDB.
+
+### Establishing GTDB species clusters
+
+Species clusters are updated by running all the commands beginning with a `u` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). This workflow should be performed in the directory `/srv/db/gtdb/metadata/<gtdb_release>/representatives/sp_cluster_update` as follows:
+
+1. u_new_genomes
+2. u_qc_genomes
+3. u_gtdbtk
+4. u_lpsn_rna_types
+5. u_resolve_types
+6. u_rep_changes
+7. u_rep_actions
+8. u_sel_reps
+9. u_cluster_named_reps
+10. u_cluster_de_novo
+11. u_cluster_stats
+12. u_ncbi_erroneous
+13. u_synonyms
+14. u_curation_trees
+15. u_species_init
+16. u_pmc_species_names
+
+
 - u_lpsn_rna_types: identifies genomes that can be considered type material based on designated 16S rRNA genes at LPSN. Genome is the output table `lpsn_ssu_type_genomes.tsv` where the `Is GTDB type genomes` is FALSE should be added to the `gtdb_type_strains` ledger. 
-2. New GTDB representative genomes and clustering information can be added to the GTDB after running all "u" commands:
+
+
+The new GTDB representative genomes and updated species clustering information should be added to the GTDB after completing the above workflow:
 ```
 metadata_add_representatives_to_database.py ./u_cluster_de_novo/gtdb_clusters_de_novo.tsv <db_name>
 ```
-
 **(Note by DHP on Dec. 1, 2020)** Pierre, can you please add the `metadata_add_representatives_to_database.py` as a command in the GTDB Migration Tk?
 
 ### Manual curation
 Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators:
 * <TBD>
 
-### Post-manual curation
-After manual curation, GTDB species names must be finalized and validated. This should be performed in the directory `/srv/whitlam/projects1/gtdb/<gtdb_release>/<domain>/post_curation/<date>` as follows:
+### Post-manual curation validation of species clusters
+After manual curation, GTDB species names must be finalized and validated by running all the commands beginning with a `pmc` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). Validation results should be performed in the directory `/srv/projects/gtdb/<gtdb_release>/<domain>/post_curation/<date>` as follows:
 1. `gtdb_species_clusters pmc_manual_species taxonomy.pre_curation.tsv gtdb_r202_bac120_scaled_20210408.tree 1_pmc_manual_species`
     * `taxonomy.pre_curation.tsv` is a concatenation of `u_pmc_species_names_ar/final_taxonomy.tsv` and `u_pmc_species_names_bac/final_taxonomy.tsv`
 2. `gtdb_species_clusters pmc_replace_generic ./1_pmc_manual_species/manual_species_names.tsv gtdb_r202_bac120_scaled_20210408_tax.tsv 2_pmc_replace_generic`
