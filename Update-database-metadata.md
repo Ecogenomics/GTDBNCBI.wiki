@@ -245,13 +245,30 @@ Species clusters are updated by running all the commands beginning with a `u` in
 - `gtdb_species_clusters u_new_genomes gtdb_r95_metadata.tsv gtdb_r202_metadata.tsv gtdb_r202_genome_paths.tsv assembly_summary_genbank.txt u_new_genomes`
 - good sanity checks are to ensure the number of lost GTDB representatives and genomes without GTDB metadata as indicated in the log file are both low (say, <50) and that the number of new genomes corresponds to expectations
 2. **u_qc_genomes**: quality check new and updated genomes
-- ``
+- `gtdb_species_clusters u_qc_genomes gtdb_r95_metadata.tsv gtdb_r202_metadata.tsv assembly_summary_genbank.txt gtdb_r202_domain_report.tsv ../ledgers/gtdb_type_strains.tsv ../ledgers/qc_exceptions.tsv ../ledgers/ncbi_env_bioprojects.tsv u_qc_genomes`
+- the ledgers are stored on OneDrive in the `ledgers` directory
+- the `domain report` is generated with the GTDB CLI: `gtdb power domain_report`
+- the log file will report any cases where the GTDB domain report, GTDB taxonomy, and NCBI taxonomy disagree. It is critical that the GTDB taxonomy indicate the correct domain as this will be used to determine which domain level tree the genome belongs in. If there is uncertainty the genome should be added to the qc_exceptions ledger and the `Include in tree` field for the genome set to FALSE.
 3. **u_gtdbtk**: perform initial classification of new and updated genomes using GTDB-Tk
+- `gtdb_species_clusters u_gtdbtk ./u_new_genomes/genomes_new_updated.tsv ./u_qc_genomes/qc_passed.tsv u_gtdbtk -c 64`
+- GTDB-Tk results are used as the initial GTDB assignment for new genomes. This helps with manual curation since the majority of new genomes now have correct GTDB classifications.
 4. **u_lpsn_rna_types**: identify type genomes based on type 16S rRNA sequences indicated at LPSN
+- `gtdb_species_clusters u_lpsn_rna_types ../../lpsn/processed_lpsn_data_v3.tsv gtdb_r202_metadata.tsv gtdb_r202_genome_paths.tsv ./u_qc_genomes/qc_passed.tsv assembly_summary_genbank.txt ../ledgers/gtdb_type_strains.tsv ../ledgers/gtdb_untrustworthy_type_genomes.tsv u_lpsn_rna_types -c 48`
+- the processed_lpsn_data_v3.tsv file should be in the `metadata/lpsn` directory
+- genome in the output table `lpsn_ssu_type_genomes.tsv` where the `Is GTDB type genomes` is FALSE should be added to the `gtdb_type_strains` ledger unless there is conflicting evidence suggesting the genome is not in fact not the type strain of the species despite having a type 16S sequence 
 5. **u_resolve_types**: resolve cases where a species has multiple genomes assembled from the type strain
+- `gtdb_species_clusters u_resolve_types gtdb_r202_metadata.tsv gtdb_r202_genome_paths.tsv ./u_qc_genomes/qc_passed.tsv assembly_summary_genbank.txt ltp_132_taxonomy.tsv ../ledgers/gtdb_type_strains.tsv ../ledgers/gtdb_untrustworthy_type_genomes.tsv ../ledgers/ncbi_env_bioprojects.tsv u_resolve_types --ani_cache_file ani_cache.tsv -c 96`
+- the `ltp_132_taxonomy.tsv` file can be found in `/srv/db/silva/ltp/132`, but should be updated to reflect the latest data on the [LPSN website](https://imedea.uib-csic.es/mmg/ltp/)
 6. **u_rep_changes**: identify lost, updated, reassigned, and unchanged species representatives
+- `gtdb_species_clusters u_rep_changes gtdb_r95_metadata.tsv gtdb_r202_metadata.tsv ./u_new_genomes/genomes_new_updated.tsv ./u_qc_genomes/qc_passed.tsv ./u_gtdbtk/gtdbtk_classify.tsv assembly_summary_genbank.txt ./u_resolve_types/untrustworthy_type_material.tsv ../ledgers/gtdb_disband_cluster.tsv ../ledgers/gtdb_type_strains.20201029.tsv ../ledgers/ncbi_env_bioprojects.tsv u_rep_changes`
+- warnings should be investigated and appopriate action taken though admittedly some of these have proven extremely hard to understand (e.g. reassignment of G000817735 in GTDB R202)
 7. **u_rep_actions**: perform initial actions required for modified representatives
+- `gtdb_species_clusters u_rep_actions ./u_rep_changes/rep_change_summary.tsv gtdb_r95_metadata.tsv gtdb_r95_genome_paths.with_uba.tsv gtdb_r202_metadata.tsv gtdb_r202_genome_paths.tsv ./u_new_genomes/genomes_new_updated.tsv ./u_qc_genomes/qc_passed.tsv ./u_gtdbtk/gtdbtk_classify.tsv assembly_summary_genbank.txt ./u_resolve_types/untrustworthy_type_material.tsv ../ledgers/gtdb_type_strains.tsv ../ledgers/species_priority.20201126.tsv ../ledgers/genus_priority.tsv ../ledgers/ncbi_env_bioprojects.tsv lpsn_gss_2020-11-24.csv u_rep_actions --ani_cache_file ani_cache.tsv -c 96`
+- the `lpsn_gss_<data>.csv` file is obtained from the download section of [LPSN](https://lpsn.dsmz.de/login?m) which requires an account and should be updated with each GTDB release 
+- warnings should be investigated, but generally indicate challenges situations which are resolved adequately 
 8. **u_sel_reps**: select representatives for all named species at NCBI
+- `gtdb_species_clusters u_sel_reps ./u_rep_actions/updated_sp_clusters.tsv gtdb_r202_metadata.tsv gtdb_r202_genome_paths.tsv ./u_qc_genomes/qc_passed.tsv ./u_gtdbtk/gtdbtk_classify.tsv assembly_summary_genbank.txt ./u_resolve_types/untrustworthy_type_material.tsv ../ledgers/gtdb_type_strains.tsv ../ledgers/ncbi_untrustworthy_sp_assignments.tsv ../ledgers/species_priority.tsv ../ledgers/genus_priority.tsv ../ledgers/ncbi_env_bioprojects.tsv lpsn_gss_2020-11-24.csv u_sel_reps --ani_cache_file ani_cache.tsv -c 96`
+- warnings should be investigated, but generally indicate challenges situations which are resolved adequately 
 9. **u_cluster_named_reps**: cluster genomes to selected GTDB representatives
 10. **u_cluster_de_novo**: infer de novo species clusters and representatives for remaining genomes
 11. **u_cluster_stats**: summary statistics indicating changes to GTDB species cluster membership
@@ -260,9 +277,6 @@ Species clusters are updated by running all the commands beginning with a `u` in
 14. **u_curation_trees**: produce curation trees highlighting new NCBI taxa
 15. **u_species_init**: produce initial best guess at names for GTDB species clusters
 16. **u_pmc_species_names**: refine species names using post-manual curation rules
-
-- u_lpsn_rna_types: identifies genomes that can be considered type material based on designated 16S rRNA genes at LPSN. Genome is the output table `lpsn_ssu_type_genomes.tsv` where the `Is GTDB type genomes` is FALSE should be added to the `gtdb_type_strains` ledger. 
-
 
 The new GTDB representative genomes and updated species clustering information should be added to the GTDB after completing the above workflow:
 ```
