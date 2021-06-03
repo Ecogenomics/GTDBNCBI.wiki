@@ -1,4 +1,4 @@
-Welcome to the GTDB wiki! This wiki contains information for developers.
+Welcome to the GTDB wiki! This wiki contains information for GTDB developers.
 
 Updating to a new release of RefSeq/GenBank:
 * [[Sync with RefSeq/GenBank]]
