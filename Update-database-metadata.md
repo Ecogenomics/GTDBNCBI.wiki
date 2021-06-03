@@ -308,9 +308,13 @@ metadata_add_representatives_to_database.py ./u_cluster_de_novo/gtdb_clusters_de
 **(Note by DHP on Dec. 1, 2020)** Pierre, can you please add the `metadata_add_representatives_to_database.py` as a command in the GTDB Migration Tk?
 
 ### Manual curation
-Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators:
-* trees produced by `u_curation_trees`
-* <DHP: I need to go through emails to see what else I've provided Masha in the past>
+Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators by creating a directory in `/srv/projects/gtdb/<release>/<domain>/pre_curation/bac120/<date> which contains the following files:
+* trees produced by `u_curation_trees` in the directory `ncbi_new_taxa_trees`
+* Bacterial and archaeal [curation trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release) and associated files: `gtdb_<release>_bac120.decorated.tree`, `gtdb_<release>_bac120.decorated.tree-table`, , `gtdb_<release>_bac120.decorated.tree-summary`, , `gtdb_<release>_bac120.decorated.tree-taxonomy`
+* Results of `phylorank outliers` in the directory `phylorank_outliers`
+* ARB database and filter file: `gtdb_r202_bac120_arb_metadata.txt`, `gtdb_r202_bac120_arb_filter.ift`
+
+Analogous data needs to be put together for Archaea. Inferring the archaea tree typically takes much longer since we use `iqtree` instead of `fasttree`. Trees with alternative marker sets (e.g., rp2) also need to be put together, but these are far less critical than the bac120 and ar122 trees since these are the primary trees used for curation.
 
 ### Post-manual curation validation of species clusters
 After manual curation, GTDB species names must be finalized and validated by running all the commands beginning with a `pmc` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). Validation results should be performed in the directory `/srv/projects/gtdb/<gtdb_release>/<domain>/post_curation/<date>` as follows:
