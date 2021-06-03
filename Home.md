@@ -10,8 +10,9 @@ Updating to a new release of RefSeq/GenBank:
 
 Other guides:
 * [[Update GTDB taxonomy]]
+* [[Updating GTDB species representatives]]
 * [[Generating data files for GTDB website]]
-* [[Create GTDB SSU tree]]
+* [[Creating GTDB SSU tree]]
 * [[Useful PostgresQL Commands]]
 
 Running the GTDB tool:
