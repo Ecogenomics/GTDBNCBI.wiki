@@ -44,3 +44,8 @@ _**Step timeline**_
 - Hmmsearch TIGR GB : ~10h30 with 1x75 (18K genomes)
 - Hmmsearch PFAM RS : ~14h with 1x75cpus (8K genomes)
 - Hmmsearch PFAM GB : 3days16hrs with 1x75cpus (~85K genomes)
+
+## GTDB R207
+- Assembly summary files downloaded on the 19th of July 2021
+- Assembly summary files downloaded on the 19th of July 2021
+- Remove 631157 from 'large multi-isolate project'
