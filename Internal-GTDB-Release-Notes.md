@@ -49,3 +49,4 @@ _**Step timeline**_
 - Assembly summary files downloaded on the 19th of July 2021
 - Assembly summary files downloaded on the 19th of July 2021
 - Remove 631157 from 'large multi-isolate project'
+- Running prodigal ( GCA_017853535 seems to have an memory issue but did generate proper file)
