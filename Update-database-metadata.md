@@ -193,6 +193,13 @@ python -m gtdb_migration_tk update_propagated_tax --hostname watson.ace.uq.edu.a
 
 The last command marks GTDB representatives with modified NCBI Accession numbers in the database. This should be done before assigning new NCBI genomes to representatives.
 
+### Realign all markers for new genomes
+`gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 1,2 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
+We need to compare compare_markers to make sure all markers are properly aligned
+* `>gtdb power compare_markers`
+
+**(Note by DHP on Dec. 1, 2020)** Pierre, can we also do marker sets 11, 12, 13 (these are the ribosomal sets) and marker set 19 (this is the new archaeal marker set with 53 genes)? These marker sets will be used each release.
+
 ### Setting GTDB domain for NCBI genomes
 
 New genomes from NCBI may not yet have a designated domain under the GTDB taxonomy. Setting the GTDB domain is critical since this field is often used for filtering (e.g., to create archaeal and bacterial specific trees). The following script propagates the domain designated within the NCBI taxonomy to the GTDB domain field:
