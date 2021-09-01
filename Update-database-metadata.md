@@ -212,8 +212,8 @@ Check the log to see the conflict of domain
 ### Set genome categoryfield
 Update the "ncbi_genome_category" field to indicate if a genome is marked as a MAG or SAG at NCBI:
 ```
- * gtdb_migration_tk ncbi_genome_category -g ncbi/taxonomy/assembly_summary_genbank_20201022.txt -r ncbi/taxonomy/assembly_summary_refseq.txt -p /srv/db/gtdb/genomes/ncbi/release202/genome_dirs.tsv -o category_field/ncbi_genome_category.tsv -l category_field/ncbi_genome_category.log
- * gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp -f ncbi_genome_category.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv
+ * python -m gtdb_migration_tk ncbi_genome_category --genbank_assembly_summary ncbi/taxonomy/assembly_summary_genbank.txt --refseq_assembly_summary ncbi/taxonomy/assembly_summary_refseq.txt -g /srv/db/gtdb/genomes/ncbi/release207/genome_dirs.tsv -o category_field/ncbi_genome_category.tsv -l category_field/ncbi_genome_category.log
+ * gtdb_migration_tk python -m gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d <db> --metadata_table category_field/ncbi_genome_category.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv -l /srv/db/gtdb/genomes/ncbi/release207/logs/update_ncbi_genome_category.log
 ```
 
 ### Parse LPSN, DSMZ, and NCBI 
