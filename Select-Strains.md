@@ -26,5 +26,5 @@ The `lpsn_gss_file` file is obtained from the Download section of the [LPSN webs
 
 ### Create a summary table for each source
 ```
-gtdb_migration_tk strains type_table --lpsn_dir ./lpsn/parse_html/ --dsmz_dir /srv/db/gtdb/metadata/release202/dsmz/ --year_table year_table.txt --metadata_file /srv/db/gtdb/metadata/release202/strains_table/metadata_r202_20201028.tsv --ncbi_names /srv/db/gtdb/metadata/release202/ncbi/taxonomy/20200923/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/release202/ncbi/taxonomy/20200923/nodes.dmp --cpus 2 --output_dir . --source_strain all
+python -m gtdb_migration_tk strains type_table --lpsn_dir ../lpsn/parse_html/all_ranks/ --year_table year_table.tsv --metadata /srv/db/gtdb/metadata/release207/metadata_for_import/metadata207.tsv --ncbi_names /srv/db/gtdb/metadata/release207/ncbi/taxonomy/taxdump/20210719/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/release207/ncbi/taxonomy/taxdump/20210719/nodes.dmp --cpus 2 --output_dir . --lpsn_gss_file ../lpsn/lpsn_gss_2021-08-23.csv
 ```
