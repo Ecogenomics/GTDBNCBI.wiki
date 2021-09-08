@@ -66,3 +66,5 @@ GCA_017610485.1: NCBI (d__Bacteria) and GTDB (d__Archaea) domains disagree in do
 GCA_017610425.1: NCBI (d__Bacteria) and GTDB (d__Archaea) domains disagree in domain report (Bac = 15.0%; Ar = 65.57%).    
 GCA_017610445.1: NCBI (d__Bacteria) and GTDB (d__Archaea) domains disagree in domain report (Bac = 13.33%; Ar = 59.02%).
 ```
+
+LPT should be migrated to the new LTP data (https://imedea.uib-csic.es/mmg/ltp/) for next iteration
