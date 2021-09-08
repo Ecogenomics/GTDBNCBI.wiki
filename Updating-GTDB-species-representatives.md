@@ -7,8 +7,8 @@ Once the GTDB species clusters are established, a new [curation tree can be infe
 Species clusters are updated by running all the commands beginning with a `u` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). This workflow should be performed in the directory `/srv/db/gtdb/metadata/<gtdb_release>/representatives/sp_cluster_update` as follows:
 
 1. **u_new_genomes**: identify new and updated genomes in current GTDB release
-  - `gtdb_species_clusters u_new_genomes gtdb_r202_metadata.tsv gtdb_r207_metadata.tsv gtdb_r207_genome_paths.tsv assembly_summary_genbank.txt 1_u_new_genomes`
-  - good sanity checks are to ensure the number of lost GTDB representatives and genomes without GTDB metadata as indicated in the log file are both low (say, <50) and that the number of new genomes corresponds to expectations
+    - `gtdb_species_clusters u_new_genomes gtdb_r202_metadata.tsv gtdb_r207_metadata.tsv gtdb_r207_genome_paths.tsv assembly_summary_genbank.txt 1_u_new_genomes`
+    - good sanity checks are to ensure the number of lost GTDB representatives and genomes without GTDB metadata as indicated in the log file are both low (say, <50) and that the number of new genomes corresponds to expectations
 2. **u_qc_genomes**: quality check new and updated genomes
 - `gtdb_species_clusters u_qc_genomes gtdb_r95_metadata.tsv gtdb_r202_metadata.tsv assembly_summary_genbank.txt gtdb_r202_domain_report.tsv ../ledgers/gtdb_type_strains.tsv ../ledgers/qc_exceptions.tsv ../ledgers/ncbi_env_bioprojects.tsv u_qc_genomes`
 - the ledgers are stored on OneDrive in the `ledgers` directory; files should be copied from the previous release (r202) to a new directory (r207); ledgers entries must be copied into a TSV files for processing by the GTDB Species Cluster Toolkit (note that some ledgers have 2 sheets!)
