@@ -43,6 +43,10 @@ cut -f20 assembly_summary_bacteria_genbank_nolargeproject.txt | grep 'ftp' > bac
 cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt | grep 'ftp' > ar122_genbank_r$VERSION.lst
 ```
 
+### Download LPSN data.   
+[[Select Strains]]
+
+
 ### Generate 7-rank NCBI taxonomy
 NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
 
