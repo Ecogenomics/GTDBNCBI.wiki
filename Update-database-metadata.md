@@ -192,12 +192,11 @@ python -m gtdb_migration_tk update_propagated_tax --hostname watson.ace.uq.edu.a
 
 The last command marks GTDB representatives with modified NCBI Accession numbers in the database. This should be done before assigning new NCBI genomes to representatives.
 
-### Realign all markers for new genomes
+### Realign main marker set for new genomes
 `gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 1,2 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
 We need to compare compare_markers to make sure all markers are properly aligned
-* `>gtdb power compare_markers`
+* `gtdb power compare_markers`
 
-**(Note by DHP on Dec. 1, 2020)** Pierre, can we also do marker sets 11, 12, 13 (these are the ribosomal sets) and marker set 19 (this is the new archaeal marker set with 53 genes)? These marker sets will be used each release.
 
 ### Setting GTDB domain for NCBI genomes
 
@@ -223,12 +222,14 @@ Add type material information (gtdb_type_designation, gtdb_type_designation_sour
 gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp -f gtdb_type_strain_summary.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_type_material.desc.tsv 
 ```
 
-### Realign all markers for new genomes
-`gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 1,2 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
+### Realign remaining marker sets for new genomes
+`gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 11,12,13,19 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
 We need to compare compare_markers to make sure all markers are properly aligned
-* `>gtdb power compare_markers`
+* `gtdb power compare_markers`
 
-**(Note by DHP on Dec. 1, 2020)** Pierre, can we also do marker sets 11, 12, 13 (these are the ribosomal sets) and marker set 19 (this is the new archaeal marker set with 53 genes)? These marker sets will be used each release.
+Marker sets 11, 12, 13 (these are the ribosomal sets) and marker set 19 (this is the new archaeal marker set with 53 genes). These marker sets will be used each release.
+
+
 
 ### Add surveillance genomes
 There is more and more surveillance genomes in NCBI. We do not analyse those genomes but need to store them to show on the website
