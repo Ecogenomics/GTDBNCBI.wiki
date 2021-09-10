@@ -24,6 +24,7 @@ Species clusters are updated by running all the commands beginning with a `u` in
 3. **u_gtdbtk**: perform initial classification of new and updated genomes using GTDB-Tk
     - `gtdb_species_clusters u_gtdbtk -c 64 ./1_u_new_genomes/genomes_new_updated.tsv ./2_u_qc_genomes/qc_passed.tsv 3_u_gtdbtk`
     - **ToDo:** this step is extremely resource intensive and takes a couple days to run even running batches in parallel across several servers. Perhaps a prefiltering step should be done that uses Mash and FastANI to identify genomes that belong to existing GTDB species clusters. In addition, or alternatively, perhaps genomes from common species (e.g. E. coli) can just be skipped in some way.
+    - **Recommendation:** until this step can be made less resource intensive I suggest running it across multiple servers so it takes only a day or two to complete
     - GTDB-Tk results are used as the initial GTDB assignment for new genomes. This helps with manual curation since the majority of new genomes now have correct GTDB classifications. GTDB-Tk must be using reference data from the last GTDB release (e.g. R202 for the R207 update).
 4. **u_lpsn_rna_types**: identify type genomes based on type 16S rRNA sequences indicated at LPSN
     - `gtdb_species_clusters u_lpsn_rna_types ../../lpsn/processed_lpsn_data.tsv gtdb_r207_metadata.tsv gtdb_r207_genome_paths.tsv ./2_u_qc_genomes/qc_passed.tsv assembly_summary_genbank.txt ../ledgers/gtdb_type_strains.tsv ../ledgers/gtdb_untrustworthy_type_genomes.tsv 4_lpsn_rna_types -c 40`
