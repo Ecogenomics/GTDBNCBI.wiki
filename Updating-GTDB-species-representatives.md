@@ -8,7 +8,7 @@ GTDB currently uses a ledger system (set of files) to indicate exceptions that w
 - ledgers are filled out as accurately as possible using _data available at the time_. This means that ledger entries may become invalid as external data changes. For example, a genome is added to the `ncbi_untrustworth_sp_assignment` ledger, but the species assignment of this genomes is later updated at NCBI. Ledgers should be inspected before each release to ensure they are still valid, but in practice this can be challenging given limited resources and the manual nature of verifying the correctness of ledger entries.
 - ledgers effectively change the interpretation of data as it standard in the GTDB and this isn't reflected on the GTDB website. For example, the `ncbi_env_bioprojects` ledger indicates NCBI BioProjects where all genomes should be considered MAGs. However, the data in this ledger is never propagated to the GTDB database and is not reflected on the GTDB website.
 
-### Update GTDB CLI to new Database
+### Updating GTDB CLI to new Database
 
 Metadata, genome path, and domain information files are pulled from the GTDB using the GTDB CLI. This must be updated to point to the latest GTDB database by updating the following fields in `Config.py`:
 - NCBI_PREFIX
