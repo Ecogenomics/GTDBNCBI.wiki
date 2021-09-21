@@ -5,7 +5,7 @@ The `u_cluster_de_novo` method of the [GTDB Species Cluster Toolkit](https://git
 Two bacterial reference trees are inferred with FastTree as follows:
   * Bacterial 120 (bac120) marker set:
     * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_bac.lst --guaranteed_batchfile gtdb_reps_bac.lst --marker_set_ids 1 --output ./msa --custom_msa_filters --no_tree --individual --prefix gtdb_r207_bac120```
-    * Tree inference: ```FastTreeMP -nosupport -wag -log gtdb_r207_bac120_fasttree.log gtdb_r207_bac120_concatenated.faa > gtdb_r207_bac120_fasttree.tree 2> gtdb_r207_bac120_fasttree.out```
+    * Tree inference: ```FastTreeMP -nosupport -wag -log gtdb_r207_bac120_fasttree.log ./msa/gtdb_r207_bac120_concatenated.faa > gtdb_r207_bac120_fasttree.log```
     * Non-parametric bootstraps are calculated with the GenomeTreeTk. GTDB R202 required ~? hours and ~30 GB per bac120 bootstrap tree so it is possible to do 25 trees at a time on a ~1 TB machine (e.g. Menzies). Bootstraps *must* be done with the WAG model and *without* the GAMMA model. For GenomeTreeTk v0.1.6 the command is as followed, but be warned older version of GenomeTreeTk are loaded on some machines: ```genometreetk bootstrap gtdb_r207_bac120_fasttree.tree gtdb_r207_bac120_concatenated.faa bootstraps -c 50```
 
   * Ribosomal protein set 2 (23 universal ribosomal proteins; modified from Rinke et al. 2013):
