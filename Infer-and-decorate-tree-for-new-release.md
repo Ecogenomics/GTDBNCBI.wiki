@@ -33,6 +33,8 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
 
 # Producing decorated and RED scaled trees
 
+**Note:** These instructions are for producing the final curation trees. Typically, we also provide curators with initial `snapshot` trees which lack non-parametric bootstraps so they can do an initial inspection. The following instructions can equally be applied for decorating and scaling `snapshot` trees.
+
 The `u_pmc_species_names` method of the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters) produces initial bacterial and archaeal taxonomy files which should be used to root and decorating the reference trees.
 
 Trees can be rooted using:
