@@ -37,7 +37,7 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
 
 Trees can be rooted using:
   * Bacteria: ```genometreetk outgroup ./bootstraps/gtdb_r202_bac120_fasttree.bootstrap.tree ./u_pmc_species_names_bac/final_taxonomy.tsv p__Chloroflexota gtdb_r202_bac120.rooted.tree```
-  * Archaea: ```genometreetk outgroup gtdb_r202_ar122.bootstrap.tree ./u_pmc_species_names_ar/final_taxonomy.tsv p__Undinarchaeota gtdb_r202_ar53.rooted.tree```
+  * Archaea: ```genometreetk outgroup gtdb_r202_ar122.bootstrap.tree ./u_pmc_species_names_ar/final_taxonomy.tsv p__Undinarchaeota gtdb_r202_ar122.rooted.tree```
 
     * It is important to verify the selected outgroup phylum is monophyletic in the tree. A warning will be produced if this is not the case. Other recommended outgroup phyla are p__Patescibacteria for the bacterial trees and p__QMZS01 for the archaeal trees.
 
