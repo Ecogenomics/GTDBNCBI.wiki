@@ -13,7 +13,7 @@ Other guides:
 * [[Update GTDB taxonomy]]
 * [[Generating data files for GTDB website]]
 * [[Create GTDB SSU tree]]
-* [[Explicitly defining synonym species (e.g. Shigella spp. being synonyms of E. coli)]]
+* [[Explicitly defining synonym species]] (e.g. Shigella spp. being synonyms of E. coli)
 * [[Useful PostgresQL Commands]]
 
 Running the GTDB tool:
