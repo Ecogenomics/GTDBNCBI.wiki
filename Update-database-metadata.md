@@ -45,6 +45,8 @@ generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene cou
 gtdb_migration_tk metadata -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genome_dirs.tsv -c 30 -l logs/gtdb_metadata.log
 ```
 
+### Generate Ribosomal Metadata:
+
 Identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in genomes against SILVA
   * check if a new version of SILVA has been released. If so, download this and update the rna_silva.py script to point to the new SILVA data and to store results in a new directory (i.e., currently rna_silva_132).
   * see [[Update Silva]]
@@ -70,16 +72,17 @@ _Current SSU version: 138.1_
 gtdb_migration_tk rna_ltp -g /srv/db/gtdb/genomes/ncbi/release<release#>/refseq/genome_dirs.tsv --ltp_version 132 --ssu_version 138.1 -c 30
 gtdb_migration_tk rna_ltp -g /srv/db/gtdb/genomes/ncbi/release<release#>/genbank/genome_dirs.tsv --ltp_version 132 --ssu_version 138.1 -c 30
 ````
+### Predict transfer RNA
 
-
-* trnascan: identify tRNAs in genomes    
+we use _trnascan_: identify tRNAs in genomes    
 ```
-module load trnascan-se
-gtdb_migration_tk trnascan -g /srv/db/gtdb/genomes/ncbi/release98/genome_dirs.tsv -c 30 
---gbk_bac_assembly_file /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt 
---gbk_arc_assembly_file /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_archaea_genbank.txt 
---rfq_arc_assembly_file /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_archaea_refseq.txt 
---rfq_bac_assembly_file /srv/db/gtdb/metadata/release98/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt
+module load trnascan-se (optional)
+gtdb_migration_tk trnascan -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome_dirs.tsv -c 30 
+--gbk_bac_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt 
+--gbk_arc_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_genbank.txt 
+--rfq_arc_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_refseq.txt 
+--rfq_bac_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt
+-l logs/trnascan.log
 ```
 
 ### Estimate genome quality
@@ -87,11 +90,10 @@ The quality of new genomes can be estimated with CheckM. Estimates should be put
 
 1. estimate genome quality for new genomes in RefSeq and GenBank:
 ```
-module load biolib checkm
-gtdb_migration_tk checkm -g /srv/db/gtdb/genomes/ncbi/<release#>/genbank/genome_dirs.tsv --report /srv/db/gtdb/genomes/ncbi/release<release#>/genbank/extra_gbk_report_gcf.log -o /srv/db/gtdb/metadata/release<release#>/checkm/genbank/ -c 40 -l /srv/db/gtdb/genomes/ncbi/release202/logs/check_genbank.log
+module load biolib checkm (optional)
+gtdb_migration_tk checkm -g /srv/db/gtdb/genomes/ncbi/release<release#>/genbank/genome_dirs.tsv --report /srv/db/gtdb/genomes/ncbi/release<release#>/genbank/extra_gbk_report_gcf.log -o /srv/db/gtdb/metadata/release<release#>/checkm/genbank/ -c 40 -l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/check_genbank.log
 
-gtdb_migration_tk checkm -g /srv/db/gtdb/genomes/ncbi/release<release#>/refseq/genome_dirs.tsv --report /srv/db/gtdb/genomes/ncbi/release<release#>/refseq/report_gcf.log -o /srv/db/gtdb/metadata/release<release#>/checkm/refseq/ -c 40 -l /srv/db/gtdb/genomes/ncbi/release202/logs/check_refseq.log
-
+gtdb_migration_tk checkm -g /srv/db/gtdb/genomes/ncbi/release<release#>/refseq/genome_dirs.tsv --report /srv/db/gtdb/genomes/ncbi/release<release#>/refseq/report_gcf.log -o /srv/db/gtdb/metadata/release<release#>/checkm/refseq/ -c 40 -l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/check_refseq.log
 ```
 
 **OPTIONAL**
@@ -99,6 +101,7 @@ In between official releases, checkM may have been calculated for other releases
 So it's important to join the CheckM output files ( checkm.profiles,checkm.qa_sh100)
 
 ```
+mkdir /srv/db/gtdb/metadata/release<release#>/checkm/join_releases
 gtdb_migration_tk join_checkm -f /srv/db/gtdb/metadata/release98/checkm/refseq/checkm.profiles.tsv /srv/db/gtdb/metadata/release200/checkm/refseq/checkm.profiles.tsv /srv/db/gtdb/metadata/release201/checkm/refseq/checkm.profiles.tsv /srv/db/gtdb/metadata/release202/checkm/refseq/checkm.profiles.tsv -o /srv/db/gtdb/metadata/release202/checkm/join_releases/checkm_profile_refseq.tsv -l /srv/db/gtdb/metadata/release202/checkm/join_releases/join_checkm_refseq.log
 ```
 
@@ -108,28 +111,35 @@ gtdb_migration_tk join_checkm -f /srv/db/gtdb/metadata/release98/checkm/refseq/c
 With the CheckM profile generated, new and updated genomes can be pushed to the database.
 
 1. Create a duplicate of the current database in PostgresQL:
+in watson 
 ```
 CREATE DATABASE <_database_name_> (ie database_name = gtdb_release76)
 ```
 2. Populate the new created database with the data from the previous version (ie gtdb_release75):
 ```
-pg_dump -h <_hostname_> -p <_port_> -U <_user_> gtdb_release75 -f ~/pg_dumps/gtdb_release75_duplicate.sql
-psql -h <_hostname_> -p <_port_> -U <_user_> -d gtdb_release76 -f ~/pg_dumps/gtdb_release75_duplicate.sql
+pg_dump -h <_hostname_> -p <_port_> -U <_user_> gtdb_release<old> -f ~/pg_dumps/gtdb_release<old>_duplicate.sql
+psql -h <_hostname_> -p <_port_> -U <_user_> -d gtdb_release<new> -f ~/pg_dumps/gtdb_release<new>_duplicate.sql
 ```
 3. Run the commands
 ```
 gtdb_migration_tk update_db 
---hostname <hostname> -u <user>-p <password> -d <database> 
---path_to_log /srv/db/gtdb/metadata/release98/update_log 
--c gtdb/metadata/release98/checkm/refseq/checkm.profiles.tsv
--g gtdb/genomes/ncbi/release98/refseq/genome_dirs.tsv -f 2020-01-29 -r refseq --cpus 20
+--hostname <hostname> -u <user>-p <password> -d <database>
+--checkm_profile /srv/db/gtdb/metadata/release<release#>/checkm/join_releases/checkm_profile_refseq.tsv
+-g gtdb/genomes/ncbi/release<release#>/refseq/genome_dirs.tsv
+--report_folder /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_log_20210826/
+-l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_refseq_20210826.log
+-f 2020-01-29 --repository refseq --cpus 20
 
 gtdb_migration_tk update_db 
 --hostname <hostname> -u <user>-p <password> -d <database> 
---path_to_log /srv/db/gtdb/metadata/release98/update_log 
--c gtdb/metadata/release98/checkm/genbank/checkm.profiles.tsv
--g gtdb/genomes/ncbi/release98/genbank/genome_dirs.tsv -f 2020-01-29 -r genbank --cpus 20
+--checkm_profile /srv/db/gtdb/metadata/release<release#>/checkm/join_releases/checkm_profile_genbank.tsv
+-g /srv/db/gtdb/genomes/ncbi/release<release#>/genbank/genome_dirs.tsv
+--report_folder /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_log_20210829
+-l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_genbank_20210829.log
+-f 2020-01-29 -r genbank --cpus 20
 ```
+
+TODO: The function _checkPathRecord needs to be reviewed. sometimes the path is not properly set during a path change
 
 ### Realign updated NCBI genomes
 When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.1 -> GCF_000000.2) needs to be realigned because all aligned markers have been removed.  
@@ -141,7 +151,9 @@ gtdb -r power realign_updated_genomes
 
 1. import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
 ```
-gtdb_migration_tk update_checkm_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp --checkm_profiles checkm/join_releases/checkm_profile_genbank.tsv -q checkm/join_releases/checkm_qa_sh100_genbank.tsv -m metadata_r202.tsv -l logs/update_checkm_db_genbank.log
+gtdb_migration_tk update_checkm_db --hostname <hostname> -u <user> -p <password> -d <database> --checkm_profile checkm/join_releases/checkm_profile_genbank.tsv -q checkm/join_releases/checkm_qa_sh100_genbank.tsv -m metadata_r202.tsv -l logs/update_checkm_db_genbank.log
+
+gtdb_migration_tk update_checkm_db --hostname <hostname> -u <user> -p <password> -d <database> --checkm_profile checkm/join_releases/checkm_profile_refseq.tsv -q checkm/join_releases/checkm_qa_sh100_refseq.tsv -m metadata_r202.tsv -l logs/update_checkm_db_refseq.log
 ```
 2. create tables with metadata for all genomes:
 ```
@@ -151,13 +163,13 @@ gtdb_migration_tk create_tables: creates the metadata_nt.tsv, metadata_gene.tsv,
 
 3. create NCBI specific metadata tables
 ```
+gtdb_migration_tk parse_assemblies --rb /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --ra /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --gb /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --ga /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_genbank.txt -l metadata_r#.tsv 
+-o ncbi_assembly_summary.tsv
 
-gtdb_migration_tk parse_assemblies --rb /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --ra /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --gb /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --ga /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_archaea_genbank.txt -l ~/tmp_dir/migration_tk_pycharm_tmp/metadata_r202.tsv -o ncbi_assembly_summary.tsv
+gtdb_migration_tk parse_ncbi_dir -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome_dirs.tsv -o ncbi_assembly_metadata.tsv
 
-gtdb_migration_tk parse_ncbi_dir -g /srv/db/gtdb/genomes/ncbi/release202/genome_dirs.tsv -o ncbi_assembly_metadata.tsv
-
-
-gtdb_migration_tk ncbi_strains --assembly_summary_bacteria_genbank /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --assembly_summary_archaea_genbank /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_archaea_genbank.txt --assembly_summary_bacteria_refseq /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --assembly_summary_archaea_refseq /srv/db/gtdb/metadata/release202/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --out_dir . --genome_dir_file /srv/db/gtdb/genomes/ncbi/release202/genome_dirs.tsv -l /srv/db/gtdb/genomes/ncbi/release202/logs/ncbi_strains.log
+gtdb_migration_tk ncbi_strains --gb /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --ga /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_genbank.txt --rb /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --ra /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_refseq.txt -o . -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome_dirs.tsv 
+-l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/ncbi_strains.log
 ```
 
 4. import all metadata tables into the database:
