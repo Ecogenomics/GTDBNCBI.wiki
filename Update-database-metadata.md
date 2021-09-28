@@ -224,9 +224,9 @@ We need to compare compare_markers to make sure all markers are properly aligned
 
 New genomes from NCBI may not yet have a designated domain under the GTDB taxonomy. Setting the GTDB domain is critical since this field is often used for filtering (e.g., to create archaeal and bacterial specific trees). The following script propagates the domain designated within the NCBI taxonomy to the GTDB domain field:
 
-* `>gtdb_migration_tk set_gtdb_domain --hostname <hostname> -u <user> -p <password> -d <db>`
+* `gtdb_migration_tk set_gtdb_domain --hostname <hostname> -u <user> -p <password> -d <db>`
 Check the log to see the conflict of domain 
-* `>gtdb power taxonomy_check`
+* `gtdb power taxonomy_check`
 
 
 ### Set genome categoryfield
@@ -236,7 +236,7 @@ Update the "ncbi_genome_category" field to indicate if a genome is marked as a M
  * gtdb_migration_tk python -m gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d <db> --metadata_table category_field/ncbi_genome_category.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv -l /srv/db/gtdb/genomes/ncbi/release207/logs/update_ncbi_genome_category.log
 ```
 
-### Parse LPSN, DSMZ, and NCBI 
+### Parse LPSN, and NCBI 
 [[Select Strains]]
 
 Add type material information (gtdb_type_designation, gtdb_type_designation_sources, lpsn_priority_year, gtdb_type_species_of_genus) to database:
