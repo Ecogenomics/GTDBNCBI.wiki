@@ -1,61 +1,71 @@
-Metadata for NCBI genomes needs to be generated after syncing with RefSeq and GenBank. Most of this data is calculate external to the GTDB to improve efficiency. In general, scripts need to be run once for RefSeq and then again for GenBank.
+Metadata for NCBI genomes needs to be generated after syncing with RefSeq and GenBank. Most of this data is calculated externally to the GTDB to improve efficiency.\
+In general, scripts need to be run once for RefSeq and then again for GenBank.
 
-Ideally, metadata would only be generated when required, but it some cases it is calculated _de novo_ for all genomes for simplicity. Some data should be calculate _de novo_ for all genomes on a regular bases. For example, 16S classification when there is a new Greengenes or SILVA database.
+Ideally, metadata would only be generated when required, but it some cases it is calculated _de novo_ for all genomes for simplicity. Some data should be calculated _de novo_ for all genomes on a regular bases. For example, 16S classification when there is a new SILVA/LTP database.
 
-All scripts are in the _scripts_dev_ directory.
+All scripts have been moved in [gtdb_migration_tk](https://github.com/Ecogenomics/gtdb-migration-tk).\
+**TODO**: develop a clean conda image for gtdb_migration_tk dev
 
 ### Call genes on RefSeq and GenBank genomes
-NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and result in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal:
+NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and results in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal:
 
+*Prodigal version: v2.6.3*
 ```
-module load biolib prodigal
+module load biolib prodigal (optional)
 gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genome_dirs.tsv -c 30 -l logs/prodigal.log
 ```
 
 ### Search and Align HMMs:
+*pfam_search version: v0.1*\
+*hmmer version: v3.1b2*\
+**It is important to get this version of hmmer to get the same annotations of previous versions.
+
 ```
+(optional)
 module load pfam_search/0.1 hmmer/3.1b2 
 ```
-It is important to get this version of hmmer to get the same annotations of previous versions.**
-
 ```
 gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/report_gcf.log --db tigrfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv -c 30
 gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/report_gcf.log --db pfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv -c 30
 ```
-
 ```
 gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv -c 30 -d pfam -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/extra_gbk_report_gcf.log
 gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv -c 30 -d tigrfam -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/extra_gbk_report_gcf.log
 ```
 
-
 OPTIONAL:
-You can run 
+It is possible to regenerate tophit files without recalling the genes.
 ```
 gtdb_migration_tk top_hit
 ``` 
-to regenerate top_files without running hmmsearch first
 
 ### Generate Metadata:
 generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files:
 ```
-gtdb_migration_tk metadata -g /srv/db/gtdb/genomes/ncbi/release204/genome_dirs.tsv -c 30 -l logs/gtdb_metadata.log
+gtdb_migration_tk metadata -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genome_dirs.tsv -c 30 -l logs/gtdb_metadata.log
 ```
 
 Identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in genomes against SILVA
   * check if a new version of SILVA has been released. If so, download this and update the rna_silva.py script to point to the new SILVA data and to store results in a new directory (i.e., currently rna_silva_132).
   * see [[Update Silva]]
   * need to run for 16S, 23S, and 5S rRNA genes
+
+_Current silva version: 138.1_
+
 ```
-module load blast
-gtdb_migration_tk rna_silva -v 138.1 -r ssu -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome_dirs.tsv -c 30 -l logs/rna_silva_138_ssu.log
+module load blast (optional)
+gtdb_migration_tk rna_silva -v <current_silva#> -r ssu -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome_dirs.tsv -c 30 -l logs/rna_silva_<current_silva#>_ssu.log
 ```
 
 **DHP: Should move to new version of LTP at https://imedea.uib-csic.es/mmg/ltp/.**
 
 Identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes against the Living Tree Project (LTP)
   * check if a new version of LTP has been released. If so, download this and update the rna_ltp.py script to point to the new LTP data and to store results in a new directory (i.e., currently rna_ltp_132).
-  * need to run for 16S    
+  * need to run for 16S
+
+_Current LTP version: 132_\
+_Current SSU version: 138.1_
+
 ````
 gtdb_migration_tk rna_ltp -g /srv/db/gtdb/genomes/ncbi/release<release#>/refseq/genome_dirs.tsv --ltp_version 132 --ssu_version 138.1 -c 30
 gtdb_migration_tk rna_ltp -g /srv/db/gtdb/genomes/ncbi/release<release#>/genbank/genome_dirs.tsv --ltp_version 132 --ssu_version 138.1 -c 30
