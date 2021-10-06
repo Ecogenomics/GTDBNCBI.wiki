@@ -93,6 +93,7 @@ Species clusters are updated by running all the commands beginning with a `u` in
     - all warnings should be understood and deemed acceptable
     - all errors should be resolved. In particular, **all GTDB species clusters must have a unique name**. Violations of this requirement are indicated by errors of the form `Species name <name> assigned to at least 2 GTDB representatives`. This can be resolved by adding genomes to the `manual_sp_file.tsv`. It is often helpful to look at the previous GTDB classification of these genomes in order to resolve these violations.
     - species names do not need to be 100% correct at this point since this done through the post-manual curation (PMC) workflow that is conducted once GTDB curators have finalized genus names. However, GTDB curators use these species names to aid in the manual curation so a reasonable effort should be made at this point.
+    - the file `gtdb_sp_clusters.ncbi_sp.tsv` should be passed along to the curation team
 
 The new GTDB representative genomes and updated species clustering information should be added to the GTDB after completing the above workflow:
 ```
