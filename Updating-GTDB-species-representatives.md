@@ -99,6 +99,12 @@ The new GTDB representative genomes and updated species clustering information s
 ```
 metadata_add_representatives_to_database.py ./u_cluster_de_novo/gtdb_clusters_de_novo.tsv <db_name>
 ```
+
+A new metadata file with the updated GTDB species clustering should then be dumped from the database and this metadata file used for any subsequent processing:
+```
+gtdb metadata export --format tab --output gtdb_r207_metadata.updated_reps.20211030.tsv
+```
+
 **(Note by DHP on Dec. 1, 2020)** Pierre, can you please add the `metadata_add_representatives_to_database.py` as a command in the GTDB Migration Tk?
 
 ### Manual curation
