@@ -1,5 +1,10 @@
 # Tree inference
 
+Trees should be placed in:
+```
+/srv/projects/gtdb/{release}/{domain}/pre_curation/bac120/{date}
+```
+
 The `u_cluster_de_novo` method of the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters) creates the files `gtdb_reps_bac.lst` and `gtdb_reps_ar.lst` which list the NCBI accession numbers for all GTDB bacterial and archaeal reference genomes. 
 
 Two bacterial reference trees are inferred with FastTree as follows:
