@@ -14,7 +14,7 @@ Two bacterial reference trees are inferred with FastTree as follows:
     * Non-parametric bootstraps are calculated with the GenomeTreeTk. GTDB R207 required ~60 GB per bac120 bootstrap tree so it is possible to do 7 trees at a time on a ~500 GB machine (e.g. Page). It is possible and recommended to calculate bootstrap trees across several machines. The code is smart enough to skip to the next replicate if intermediate files for a given replicate already exist (required genometreetk >=0.1.8). Bootstraps *must* be done with the WAG model and *without* the GAMMA model. For GenomeTreeTk v0.1.8 the command is as followed, but be warned older version of GenomeTreeTk are loaded on some machines: ```genometreetk bootstrap gtdb_r207_bac120_fasttree.tree ./msa/gtdb_r207_bac120_concatenated.faa bootstraps -c 7```
 
   * Ribosomal protein set 2 (23 universal ribosomal proteins; modified from Rinke et al. 2013):
-    * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_bac.lst --marker_set_ids 11 --output ./reference_trees/bac/rp2_ms/msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r202_bac_rp2``` 
+    * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_bac.lst --marker_set_ids 11 --output ./msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r207_bac_rp2``` 
     * Tree inference and non-parametric bootstraps are calculated in an analogous manner to the bac120 marker set.
   
 
