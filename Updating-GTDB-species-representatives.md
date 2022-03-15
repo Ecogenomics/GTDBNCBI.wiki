@@ -139,7 +139,7 @@ After manual curation, GTDB species names must be finalized and validated by run
    * TBD: the `species_classification.<date>.tsv` ledger should be considered to remove known cases of incongruence between GTDB and NCBI
    * TBD: the `pmc_custom_species.tsv` should be considered to remove cases that were manually set and thus presumably correct
 5. `gtdb_species_clusters pmc_check_type_strains ./3_pmc_species_names/final_taxonomy.tsv gtdb_r207_metadata.updated_reps.20211030.tsv qc_passed.tsv assembly_summary_genbank.txt untrustworthy_type_material.tsv ./ledgers/gtdb_type_strains.tsv ./ledgers/ncbi_env_bioprojects.tsv 5_pmc_check_type_strains`
-   * send `type_species_incongruencies.tsv` from previous step and `type_strains_incongruencies.tsv` to curation team (Masha) for manual inspection as ideally these files should be empty
+   * send `type_species_incongruencies.tsv` from previous step and `type_strains_incongruencies.tsv` to curation team (Masha) for manual inspection as ideally these files should be empty; the `genus_priority.tsv` and `species_priority.tsv` ledgers can be used to address any issues
    * TBD: the `species_classification.<date>.tsv` ledger should be considered to remove known cases of incongruence between GTDB and NCBI
    * TBD: the `pmc_custom_species.tsv` should be considered to remove cases that were manually set and thus presumably correct
 6. Taxonomy should be verified by running:
