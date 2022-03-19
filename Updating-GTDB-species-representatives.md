@@ -152,15 +152,15 @@ After manual curation, GTDB species names must be finalized and validated by run
       * this runs a lot of different validation tests; ideally, all tests should past, but in practice there are challenging cases that are exceptions so it is more a matter of manually inspecting cases that fail to establish if they are acceptable and improving the code to better handle identified exceptions for the next releas
       * `modified_specific_names.tsv` should be consulted and `ALPHANUMERIC -> ALPHANUMERIC`, `ALPHANUMERIC -> SUFFIXED_LATIN`, `SUFFIXED_LATIN -> ALPHANUMERIC` transitions added to the `pmc_custom_species.tsv` file as a placeholder name should not replace a placeholder. The `SUFFIXED_LATIN -> SUFFIXED_LATIN` are harder to verify as a species may be split up or a genome legitimately reassigned to a different species. Steps 3 to 6 should then be repeated to take these new species names into account.
 7. The final taxonomy and curation tree for GTDB representatives is `./3_pmc_species_names/final_taxonomy.tsv` and `./3_pmc_species_names/curation_tree.final_species.tree`. The final GTDB synonyms file is `./3_pmc_species_names/gtdb_synonyms_final.tsv`. These files should be renamed with an appropriate prefix, sent to the curation team, and put in the directory `final_data`.  These files are uses as the bases for creating the final data files for the GTDB website (Pierre: where have we documented the next steps?). Files should be renamed as follows:
-     * ./3_pmc_species_names/final_taxonomy.tsv to ./final_data/gtdb_r207_ar_curation_taxonomy.tsv
-     * ./3_pmc_species_names/curation_tree.final_species.tree to ./final_data/gtdb_r207_ar_curation_scaled.tree
-     * ../3_pmc_species_names/gtdb_synonyms_final.tsv to ./final_data/gtdb_r207_ar_synonyms.tsv
+     * ./3_pmc_species_names/final_taxonomy.tsv to ./final_data/gtdb_r207_ar53_curation_taxonomy.tsv
+     * ./3_pmc_species_names/curation_tree.final_species.tree to ./final_data/gtdb_r207_ar53_curation_scaled.tree
+     * ../3_pmc_species_names/gtdb_synonyms_final.tsv to ./final_data/gtdb_r207_ar53_synonyms.tsv
 8. We also need an unscaled tree with the finalized taxonomy which can be obtained by stripping and decorating a tree:
-      * `gtdb_validation_tk add_dummy NONE --taxonomy_file gtdb_r207_ar_taxonomy.tsv`
-      * `genometreetk strip ../gtdb_r207_ar53_unscaled20220318.tree gtdb_r207_ar_curation_unscaled.stripped.tree`
-      * `phylorank decorate gtdb_r207_ar_curation_unscaled.stripped.tree gtdb_r207_ar_curation_taxonomy.dummy_nodes.tsv gtdb_r207_ar_curation_unscaled.tree --skip_rd_refine`
+      * `gtdb_validation_tk add_dummy NONE --taxonomy_file gtdb_r207_ar53_taxonomy.tsv`
+      * `genometreetk strip ../gtdb_r207_ar53_unscaled20220318.tree gtdb_r207_ar53_curation_unscaled.stripped.tree`
+      * `phylorank decorate gtdb_r207_ar53_curation_unscaled.stripped.tree gtdb_r207_ar53_curation_taxonomy.dummy_nodes.tsv gtdb_r207_ar_curation_unscaled.tree --skip_rd_refine`
       * Unfortunately, ARB has a tendency to modify branch lengths by a factor of 100 if trees aren't imported and exported correctly. The mean root to leaf branch lengths should be unchanged from the pre-curation, rooted tree. A quick sanity check is to ensure the mean root to leaf branch lengths are in the [~0.5, ~2.0] range using:
-         * `gtdb_validation_tk branch_len gtdb_r207_ar_curation_unscaled.tree`
+         * `gtdb_validation_tk branch_len gtdb_r207_ar53_curation_unscaled.tree`
 
 ### Updating of ledgers to reflect final taxonomy
 Any manually modified species names which are reported by the `pmc_manual_species` likely need to be added to an official ledger so these changes can be retained moving forward. The ledger are currently our only mechanism for ensuring a name persists between releases. Otherwise, names are always determined `de novo` based on NCBI assignments as, in general, we want the GTDB to reflect changing taxonomic opinion as reflected by changes at NCBI.
