@@ -158,7 +158,7 @@ After manual curation, GTDB species names must be finalized and validated by run
 8. We also need an unscaled tree with the finalized taxonomy which can be obtained by stripping and decorating a tree:
       * `gtdb_validation_tk add_dummy NONE --taxonomy_file gtdb_r207_ar53_curation_taxonomy.tsv`
       * `genometreetk strip ../gtdb_r207_ar53_unscaled20220318.tree gtdb_r207_ar53_curation_unscaled.stripped.tree`
-      * `phylorank decorate gtdb_r207_ar53_curation_unscaled.stripped.tree gtdb_r207_ar53_curation_taxonomy.dummy_nodes.tsv gtdb_r207_ar_curation_unscaled.tree --skip_rd_refine`
+      * `phylorank decorate gtdb_r207_ar53_curation_unscaled.stripped.tree gtdb_r207_ar53_curation_taxonomy.dummy_nodes.tsv gtdb_r207_ar53_curation_unscaled.tree --skip_rd_refine`
       * Unfortunately, ARB has a tendency to modify branch lengths by a factor of 100 if trees aren't imported and exported correctly. The mean root to leaf branch lengths should be unchanged from the pre-curation, rooted tree. A quick sanity check is to ensure the mean root to leaf branch lengths are in the [~0.5, ~2.0] range using:
          * `gtdb_validation_tk branch_len gtdb_r207_ar53_curation_unscaled.tree`
 
