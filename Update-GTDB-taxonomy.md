@@ -8,9 +8,11 @@ The GenomeTreeTk/gtdb_validation_tk provide functionality for allowing new taxon
 and expanded:
 
 1. run the `genometreetk fill_ranks` command so all taxonomy strings cover all 7 canonical ranks
-3. run the `genometreetk  propagate` command to propagate taxonomy strings from representatives to all genomes clustered with the a representative
+2. combine the final bacterial and archaeal taxonomies
+   `cat gtdb_r207_bac120_curation_taxonomy.tsv gtdb_r207_ar53_curation_taxonomy.tsv >> final_taxonomy_combined.tsv`
+2. run the `gtdb_migration_tk propagate_curated_taxonomy` to propagate the taxonomy from the final taxonomy file (using canonical ids) to all genomes in the species cluster.
+   `gtdb_migration_tk propagate_curated_taxonomy -t final_taxonomy_combined.tsv -m metadata_r207.tsv -o propagated_taxonomy.tsv`
 4. re-run the `gtdb_validation_tk check_file` command to ensure the taxonomy file is properly formatted and to identify potential issues
-
 The final taxonomy file can then be inserted into the GTDB using the `metadata_add_taxonomy_to_database.py` script in 
 `/gtdb/scripts_dev`.
 
