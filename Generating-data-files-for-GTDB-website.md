@@ -36,14 +36,14 @@ to reflect the current release.
 ## Species Cluster file
 * We get the `gtdb_clusters_de_novo.tsv` from /srv/db/gtdb/metadata/release202/representatives/sp_cluster_update/u_cluster_de_novo/   
 * We generate canonicals_to_ncbi.tsv   
-`awk '{ print  "\t" }' gtdb_r202_metadata_20210414.tsv > canonicals_to_ncbi.tsv `
+`awk -v OFS='\t' '{ print $2,$1 }' gtdb_r207_metadata_20220322.tsv  > canonicals_to_ncbi.tsv`
 * file creation:    
-`gtdb_release_tk sp_cluster_file data_from_db/gtdb_r202_metadata_20210414.tsv data_from_db/gtdb_clusters_de_novo.tsv data_from_db/canonicals_to_ncbi.tsv 202 sp_cluster_file`
+`gtdb-release-tk sp_cluster_file data_from_db/gtdb_r202_metadata_20210414.tsv data_from_db/gtdb_clusters_de_novo.tsv data_from_db/canonicals_to_ncbi.tsv 202 sp_cluster_file`
 
 ## Taxonomy files
 Bacterial and archaeal taxonomy files spanning the species representative genomes can be obtained with:
 ```
-gtdb_release_tk taxonomy_files gtdb_r202_metadata_20210414.tsv sp_clusters_r202.tsv 202 taxonomy_files
+gtdb-release-tk taxonomy_files gtdb_r202_metadata_20210414.tsv sp_clusters_r202.tsv 202 taxonomy_files
 ```
 
 This creates the `bac120_taxonomy_r89.tsv` and `ar122_taxonomy_r89.tsv` taxonomy files. GTDB user genome IDs are
@@ -73,12 +73,12 @@ gtdb_release_tk sp_cluster_file gtdb_r89_metadata_20190612.tsv gtdb_clusters_fin
 ## SSU files
 Three files spanning different sets of 16S rRNA sequences are placed on the GTDB website:
 * bac120_ssu_reps_r<release#>.fna: a single 16S rRNA sequence for each bacterial representative genomes. The longest identified 16S rRNA sequence is selected for each representative genome.
-* ar122_ssu_reps_r<release#>.fna: a single 16S rRNA sequence for each bacterial representative genomes. The longest identified 16S rRNA sequence is selected for each representative genome.
+* ar53_ssu_reps_r<release#>.fna: a single 16S rRNA sequence for each archaeal representative genomes. The longest identified 16S rRNA sequence is selected for each representative genome.
 * ssu_all_r<release#>.fna: contains all 16S rRNA sequences identified across the set of GTDB genomes passing QC.
 
 There files can be created with:
 ```
-gtdb_release_tk ssu_files gtdb_r202_metadata_20210414.tsv sp_clusters_r202.tsv gtdb_r202_genome_paths_20210414.tsv 202 ssu_files
+gtdb-release-tk ssu_files gtdb_r202_metadata_20210414.tsv sp_clusters_r202.tsv gtdb_r202_genome_paths_20210414.tsv 202 ssu_files
 ```
 
 ## Gene files for representative/all genomes
