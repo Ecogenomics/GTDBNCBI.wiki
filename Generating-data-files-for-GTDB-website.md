@@ -122,8 +122,17 @@ gtdb-release-tk hq_genome_file data_from_db/gtdb_r207_metadata.tsv 207 hq_genome
 ## Metadata files
 Run the command
 ```
-gtdb_release_tk metadata_files data_from_db/gtdb_r202_metadata_20210414.tsv data_from_db/metadata_field_desc.tsv sp_cluster_file/sp_clusters_r202.tsv 202 metadata_files
+gtdb-release-tk metadata_files data_from_db/gtdb_r207_metadata_20220322.tsv data_from_db/metadata_field_desc.tsv sp_cluster_file/sp_clusters_r207.tsv 207 metadata_files
 ```
+
+## QC failed
+Get the qc_failed.tsv file from /srv/db/gtdb/metadata/release207/representatives/sp_cluster_update/2_u_qc_genomes
+Run
+`gtdb-release-tk qc_file data_from_db/qc_failed.tsv data_from_db/canonicals_to_ncbi.tsv 207 qc_failed`
+
+## Dict file
+Run the command
+`gtdb-release-tk dict_file taxonomy_files/taxonomy_r207.tsv 207 dict_file`
 
 ## Marker genes file
 * For reps
@@ -184,5 +193,5 @@ gtdb_release_tk nomenclatural_check --ncbi_node_file 20210420/nodes.dmp --ncbi_n
 This tool tracks changes between 2 different taxonomy files. The genomes ids in those files are automatically changed to Genbank of UBA ids to run the comparison.
 This functionality will return 10 files ( 5 Bacterial and 5 Archaeal from phylum to genus ) that can be copied to an excel spreadsheet.
 ```
-gtdb_release_tk tax_comp_files --reference_taxonomy_file input/r86_taxonomy.tsv --new_taxonomy_file input/r89_taxonomy.tsv --output_dir results --user_gid_table user_gid_table.tsv
+gtdb_release_tk tax_comp_files --reference_taxonomy_file data_from_db/gtdb_taxonomy_ncbi_20210419.tsv --new_taxonomy_file taxonomy_files/taxonomy_r202.tsv --output_dir compare_taxonomy/gtdb_vs_ncbi --changes_only
 ```
