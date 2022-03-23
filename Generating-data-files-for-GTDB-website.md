@@ -125,6 +125,10 @@ Run the command
 gtdb-release-tk metadata_files data_from_db/gtdb_r207_metadata_20220322.tsv data_from_db/metadata_field_desc.tsv sp_cluster_file/sp_clusters_r207.tsv 207 metadata_files
 ```
 
+## LPSN urls mapping
+Run the command
+`gtdb-release-tk lpsn_urls /srv/db/gtdb/metadata/release207/lpsn/20210823/species_list.lst 207 lpsn_urls`
+
 ## QC failed
 Get the qc_failed.tsv file from /srv/db/gtdb/metadata/release207/representatives/sp_cluster_update/2_u_qc_genomes
 Run
