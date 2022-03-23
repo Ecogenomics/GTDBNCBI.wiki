@@ -88,7 +88,7 @@ gtdb -t 20 tree create --no_tree --no_trim --individual --prefix bac120 --taxa_f
 
 gtdb tree create --no_tree --no_trim --individual --prefix ar122_r202_all --taxa_filter d__Archaea --genome_batchfile taxonomy_files/ar122_taxonomy_r202.tsv --marker_set_ids 2 --guaranteed_batchfile taxonomy_files/ar122_taxonomy_r202.tsv --output ar122_individual_gene_files
 
-gtdb_release_tk marker_files bac120_individual_gene_files ar122_individual_gene_files 202 
+gtdb-release-tk marker_files bac120_individual_gene_files ar53_individual_gene_files 207 individual_gene_files 
 ```
 Similar operation for reps
 
@@ -100,8 +100,8 @@ This produces the files:
 Protein and Nucleotide files
 you need to use the combined taxonomy file
 ```
-gtdb_release_tk nucleotide_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --metadata_file data_from_db/gtdb_r202_metadata_20210414.tsv --release_number 202 --genome_dirs data_from_db/gtdb_r202_genome_paths_20210414.tsv --output_dir protein_fna_reps
-gtdb_release_tk protein_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --metadata_file data_from_db/gtdb_r202_metadata_20210414.tsv --release_number 202 --genome_dirs data_from_db/gtdb_r202_genome_paths_20210414.tsv --output_dir protein_faa_reps
+gtdb-release-tk nucleotide_files --taxonomy_file taxonomy_files/taxonomy_r207.tsv --metadata_file data_from_db/gtdb_r207_metadata_20220322.tsv --release_number 207 --genome_dirs data_from_db/gtdb_r207_genome_paths_20220322.tsv --output_dir protein_fna_reps
+gtdb-release-tk protein_files --taxonomy_file taxonomy_files/taxonomy_r207.tsv --metadata_file data_from_db/gtdb_r207_metadata_20220322.tsv --release_number 207 --genome_dirs data_from_db/gtdb_r207_genome_paths_20220322.tsv --output_dir protein_faa_reps
 ```
 archive the results:    
 ```
@@ -117,7 +117,7 @@ gtdb_release_tk metadata_files data_from_db/gtdb_r202_metadata_20210414.tsv data
 
 ## Marker genes file
 * For reps
-`gtdb_release_tk gene_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --genome_dirs gtdb_r202_genome_paths_20210414.tsv --release_number 202 --output_dir gene_files_reps --cpus 30 --metadata_file gtdb_r202_metadata_20210414.tsv --only_reps`
+`gtdb-release-tk gene_files --taxonomy_file taxonomy_files/taxonomy_r207.tsv --genome_dirs data_from_db/gtdb_r207_genome_paths_20220322.tsv --release_number 207 --output_dir gene_files_reps --cpus 30 --metadata_file data_from_db/gtdb_r207_metadata_20220322.tsv --only_reps`
 rename and archive output:    
 ```
 mv ar122_202_individual_genes ar122_marker_genes_reps_r202
