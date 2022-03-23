@@ -140,10 +140,9 @@ tar cvzf bac120_marker_genes_all_r202.tar.gz bac120_marker_genes_all_r202
 
 ## MSA files
 MSA files used to produce the GTDB reference trees are created by the `gtdb tree create` command. These files need
-to be processed to contain suitable genome IDs for GTDB user genomes:
+to be processed, you get those trimmed MSA from the /srv/project/gtdb/release/archaea(bacteria)/pre_curation/bac120(ar53)/msa:
 ```
-gtdb_release_tk msa_files gtdb_r89_bac_filtered_msa.faa gtdb_r89_ar_filtered_msa.faa gtdb_r89_metadata_20190612.tsv user_gid_table.tsv 89
-```
+gtdb-release-tk msa_files gtdb_r207_bac120_concatenated.faa gtdb_r207_ar53_concatenated.faa canonicals_to_ncbi.tsv gtdb_r207_metadata_20220322.tsv 207 ../trimmed_msa_files```
 
 ## Json Reference Tree
 The JSON tree is used as a reference file to load the tree browser on the website
