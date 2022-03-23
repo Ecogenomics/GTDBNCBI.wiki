@@ -84,11 +84,17 @@ gtdb-release-tk ssu_files gtdb_r202_metadata_20210414.tsv sp_clusters_r202.tsv g
 ## Gene files for representative/all genomes
 Information about individual marker genes along with individual MSAs are provided on the GTDB website. Initial version of these files can be obtained from the GTDB:
 ```
-gtdb -t 20 tree create --no_tree --no_trim --individual --prefix bac120 --taxa_filter d__Bacteria --genome_batchfile taxonomy_files/bac120_taxonomy_r202.tsv --marker_set_ids 1 --guaranteed_batchfile taxonomy_files/bac120_taxonomy_r202.tsv --output bac120_individual_gene_files
+gtdb -t 30 tree create --no_tree --no_trim --individual --prefix bac120_r207_all --taxa_filter d__Bacteria --genome_batchfile ../data_from_db/bac120_all.lst --marker_set_ids 1 --guaranteed_batchfile ../data_from_db/bac120_all.lst --output bac120_msa_marker_genes_all_r207 --classic_header
 
-gtdb tree create --no_tree --no_trim --individual --prefix ar122_r202_all --taxa_filter d__Archaea --genome_batchfile taxonomy_files/ar122_taxonomy_r202.tsv --marker_set_ids 2 --guaranteed_batchfile taxonomy_files/ar122_taxonomy_r202.tsv --output ar122_individual_gene_files
+gtdb -t 30 tree create --no_tree --no_trim --individual --prefix ar53_r207_all --taxa_filter d__Archaea --genome_batchfile ../data_from_db/ar53_all.lst --marker_set_ids 19 --guaranteed_batchfile ../data_from_db/ar53_all.lst --output ar53_msa_marker_genes_all_r207 --classic_header
 
-gtdb-release-tk marker_files bac120_individual_gene_files ar53_individual_gene_files 207 individual_gene_files 
+once the alignement is finish, 
+`cd bac120_msa_marker_genes_all_r207`
+`mkdir individual ; mv bac120_r207_all_PF* individual ;mv bac120_r207_all_TI* individual; cd individual ; tar czvf bac120_msa_marker_genes_all_r207.tar.gz`
+
+alternatively:
+`gtdb-release-tk marker_files bac120_msa_marker_genes_all_r207 ar53_msa_marker_genes_all_r207 207 individual_gene_files `
+
 ```
 Similar operation for reps
 
@@ -108,6 +114,10 @@ archive the results:
 tar -cv protein_fna_reps | pigz -9 > gtdb_proteins_nt_reps_r202.tar.gz
 tar -cv protein_faa_reps | pigz -9 > gtdb_proteins_aa_reps_r202.tar.gz
 ```
+
+## HQ genome file
+Run the command
+gtdb-release-tk hq_genome_file data_from_db/gtdb_r207_metadata.tsv 207 hq_genome_file
 
 ## Metadata files
 Run the command
