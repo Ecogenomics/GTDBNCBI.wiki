@@ -13,6 +13,9 @@ mkdir -p /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
 ```
 cd /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
 rsync ftp.ncbi.nih.gov::pub/taxonomy/taxdump.tar.gz .
+mv taxdump.tar.gz taxdump_<date>.tar.gz (i.e. taxdump_20220718.tar.gz)
+mkdir taxdump_<date>
+tar xvzf taxdump_<date>.tar.gz -C taxdump_<date>
 ```
 
 ### Download the latest RefSeq and GenBank assembly data 
@@ -68,7 +71,7 @@ gtdb_migration_tk parse_ncbi_taxonomy -t ../20190725/ --rb ../assembly_summary_b
 1. Remove deprecated genomes from FTP directory:
 **Because we run the rsync step individually for each genome present in the assembly summary file, we dont know which one have been remove. We need to write a script comparing the genome_dirs.tsv file form the previous release to the assembly summary file / *_r$VERSION.lst  To know which one to remove before starting rsync. **
 ```
-gtdb_migration_tk clean_ftp -n assembly_summary_archaea_genbank_nolargeproject.txt,assembly_summary_archaea_refseq_nolargeproject.txt,assembly_summary_bacteria_genbank_nolargeproject.txt,assembly_summary_bacteria_refseq_nolargeproject.txt -f /srv/db/gtdb/metadata/release201/ncbi/genome_dirs_ftp.tsv -d /srv/db/ncbi/new_ftp_structure/ -r report_clean_ftp/ -t standardized_taxonomy/ncbi_202_standardized.tsv
+gtdb_migration_tk clean_ftp --new_list_genomes assembly_summary_archaea_genbank_nolargeproject.txt,assembly_summary_archaea_refseq_nolargeproject.txt,assembly_summary_bacteria_genbank_nolargeproject.txt,assembly_summary_bacteria_refseq_nolargeproject.txt --ftp_genome_dir_file /srv/db/gtdb/metadata/release207/ncbi/genome_dirs_ftp.tsv --report_dir report_clean_ftp/ --taxonomy_file standardised_taxonomy/ncbi_r213_standardized.tsv
 ```
 
 2. Run the rsync command for each of them
