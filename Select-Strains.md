@@ -1,5 +1,10 @@
 ### Scrape LPSN
 ```
+cd /srv/db/gtdb/metadata/release213
+mkdir lpsn
+cd lpsn
+mkdir lpsn_<date> (i.e. lpsn_20220718)
+
 gtdb_migration_tk lpsn pull_html /srv/db/gtdb/metadata/release<version>/lpsn/
 gtdb_migration_tk lpsn parse_html
 ```
