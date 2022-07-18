@@ -44,9 +44,9 @@ remove the 2 first line of each nolargeproject.txt ( sed -i '1,2d' *_nolargeproj
 ```
 export VERSION=95
 cut -f20 assembly_summary_bacteria_refseq_nolargeproject.txt | grep 'ftp' > bac120_refseq_r$VERSION.lst
-cut -f20 assembly_summary_archaea_refseq_nolargeproject.txt | grep 'ftp' > ar122_refseq_r$VERSION.lst
+cut -f20 assembly_summary_archaea_refseq_nolargeproject.txt | grep 'ftp' > ar53_refseq_r$VERSION.lst
 cut -f20 assembly_summary_bacteria_genbank_nolargeproject.txt | grep 'ftp' > bac120_genbank_r$VERSION.lst
-cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt | grep 'ftp' > ar122_genbank_r$VERSION.lst
+cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt | grep 'ftp' > ar53_genbank_r$VERSION.lst
 ```
 
 ### Download LPSN data.   
@@ -77,6 +77,7 @@ gtdb_migration_tk clean_ftp --new_list_genomes assembly_summary_archaea_genbank_
 2. Run the rsync command for each of them
 ```
 cd /srv/db/ncbi/new_ftp_structure/
+mkdir r213_logs
 cat /srv/db/gtdb/metadata/release<release_number>/ncbi/taxonomy/bac120_genbank_r<release_number>.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
 ```
 
