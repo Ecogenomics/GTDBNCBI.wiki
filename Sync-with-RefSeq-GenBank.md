@@ -38,7 +38,10 @@ grep -v 'large multi-isolate project' assembly_summary_bacteria_refseq.txt > ass
 grep -v 'large multi-isolate project' assembly_summary_archaea_refseq.txt > assembly_summary_archaea_refseq_nolargeproject.txt
 ```
 
-remove the 2 first line of each nolargeproject.txt ( sed -i '1,2d' *_nolargeproject.txt)
+remove the 2 first line of each nolargeproject.txt.   
+```
+sed -i '1,2d' *_nolargeproject.txt
+```
 
 3. For EACH of the assembly summary file downloaded get the 20th column of the file ( this is the ftp URL for each assemblies):
 ```
