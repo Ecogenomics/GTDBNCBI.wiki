@@ -20,11 +20,10 @@ gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/release<current_release#
 *hmmer version: v3.1b2*\
 **It is important to get this version of hmmer to get the same annotations of previous versions.
 
+_for full database_
 ```
-(optional)
-module load pfam_search/0.1 hmmer/3.1b2 
-```
-```
+hmmsearch -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/report_gcf.log --db pfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv -c 30 --folder_suffix 33.1 --hmm_db_path /srv/db/pfam/33.1/ -l logs/refseq_pfam.log
+
 gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/report_gcf.log --db tigrfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv -c 30
 gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/report_gcf.log --db pfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv -c 30
 ```
