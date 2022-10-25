@@ -65,7 +65,7 @@ gtdb_migration_tk rna_silva -v <current_silva#> -r ssu -g /srv/db/gtdb/genomes/n
 ```
 
 Identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes against the Living Tree Project (LTP)
-  * check if a new version of LTP has been released. If so, download this and update the rna_ltp.py script to point to the new LTP data and to store results in a new directory (i.e., currently rna_ltp_132).
+  * check if a new version of [LTP](https://imedea.uib-csic.es/mmg/ltp/#LTP) has been released. If so, download this and update the rna_ltp.py script to point to the new LTP data and to store results in a new directory (i.e., currently rna_ltp_132).
   * need to run for 16S
 
 _Current LTP version: 01_2022_\
