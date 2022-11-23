@@ -1,5 +1,3 @@
-## GTDB R214
-
 Use of LTP 2022_01
 Use of Pfam_lite and Tigrfam_lite
 
