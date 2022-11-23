@@ -1,4 +1,3 @@
-## GTDB R202
 - Assembly summary files downloaded on the 23th of Sept 2020
 - Assembly summary files downloaded on the 23th of Sept 2020
 - LPSN data downloaded on the 24th of Sept 2020
