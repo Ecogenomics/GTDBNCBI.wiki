@@ -1,4 +1,3 @@
-## GTDB R207
 - Assembly summary files downloaded on the 19th of July 2021
 - Assembly summary files downloaded on the 19th of July 2021
 - Remove 631157 from 'large multi-isolate project'
