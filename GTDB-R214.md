@@ -64,6 +64,6 @@ I had to reprocess pfam for genomes:
 [2022-11-23 14:34:31] WARNING: GCA_021835745.1: NCBI (d__Archaea) and GTDB (d__Bacteria) domains disagree in domain report (Bac = 45.83%; Ar = 8.2%).
 [2022-11-23 14:34:36] WARNING: GCA_020626885.1: NCBI (d__Bacteria) and GTDB (d__Archaea) domains disagree in domain report (Bac = 23.33%; Ar = 90.98%).
 [2022-11-23 14:34:36] WARNING: GCA_023143585.1: NCBI (d__Archaea) and GTDB (d__Bacteria) domains disagree in domain report (Bac = 60.0%; Ar = 36.89%).
-```
 [2022-11-23 14:34:44] WARNING: GCA_934859225.1: NCBI (d__Archaea) and GTDB (d__Bacteria) domains disagree in domain report (Bac = 85.83%; Ar = 14.75%).
 [2022-11-23 14:34:47] WARNING: GCA_021836545.1: NCBI (d__Archaea) and GTDB (d__Bacteria) domains disagree in domain report (Bac = 66.67%; Ar = 11.48%).
+```
