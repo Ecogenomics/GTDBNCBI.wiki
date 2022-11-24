@@ -14,6 +14,21 @@ I had to reprocess pfam for genomes:
  - GCA_024224895.1
  - GCA_000765055.1
 
+GTDB Taxonomy propagation log:
+[2022-11-18 14:08:38] INFO: Reading GTDB taxonomy of genome in previous release:
+[2022-11-18 14:08:49] INFO:   353569 of 353569 (100.0%) genomes in previous NCBI release had a GTDB taxonomy string
+[2022-11-18 14:08:49] INFO:   65703 genomes were identified as representatives
+[2022-11-18 14:08:49] INFO: Identifying unchanged genomes in current NCBI release:
+[2022-11-18 14:09:02] INFO:   343135 (97.0%) genomes unchanged in current NCBI release
+[2022-11-18 14:09:02] INFO:   10434 (3.0%) genomes absent or modified in current NCBI release
+[2022-11-18 14:09:02] INFO:   64031 representatives unchanged in current GTDB release
+[2022-11-18 14:09:02] INFO: Identifying genomes that have changed databases or version:
+[2022-11-18 14:09:05] INFO:   3678 (1.0%) genomes moved from GenBank to RefSeq
+[2022-11-18 14:09:05] INFO:   3364 (1.0%) genomes moved from RefSeq to GenBank
+[2022-11-18 14:09:05] INFO:   1049 (0.3%) genomes have a new version number
+[2022-11-18 14:09:05] INFO: There are 2343 genomes not present in the current release.
+[2022-11-18 14:09:05] INFO: 929 of these were representatives.
+
 ```
 [2022-11-23 14:33:05] WARNING: GCA_021829835.1: NCBI (d__Bacteria) and GTDB (d__Archaea) domains disagree in domain report (Bac = 15.0%; Ar = 69.67%).
 [2022-11-23 14:33:05] WARNING: GCA_021832495.1: NCBI (d__Bacteria) and GTDB (d__Archaea) domains disagree in domain report (Bac = 17.5%; Ar = 59.84%).
