@@ -12,19 +12,35 @@ GTDB currently uses a ledger system (set of files) to indicate exceptions that w
 
 The tree from the prior release should be manually inspected and any genomes on excessively long branches that represent clear issues should be added to the `qc_expections` ledger with the `Include` field set to `FALSE`.
 
-### Updating GTDB CLI to new Database
+### Naming convention
+
+This document uses the following two placeholders to indicate the name of paths and files:
+- `<cur>`: indicates the current release number, e.g. 214
+- `<prev>`: indicates the previous release number, e.g. 207
+
+### Updating GTDB CLI to new DB and pulling DB data
 
 Metadata, genome path, and domain information files are pulled from the GTDB using the GTDB CLI. This must be updated to point to the latest GTDB database by updating the following fields in `Config.py`:
 - NCBI_PREFIX
 - DB_SERVERS
 - LATEST_DB
 
+Once updated, the following TSV files can be generated using the GTDB CLI:
+- `gtdb metadata export --format tab --output gtdb_r<cur>_metadata.tsv`
+- `gtdb power genome_paths --output gtdb_r<cur>_genome_paths.tsv`
+- `gtdb power domain_report --output gtdb_r<cur>_domain_report.tsv`
+
+### Data files required for species clustering
+
+The species clustering relies on a number of data files providing nomenclatural information or metadata about genome assemblies:
+- `assembly_summary_genbank.txt`: located in `./metadata/release<cur>/ncbi/taxonomy`
+
 ### Establishing GTDB species clusters
 
-Species clusters are updated by running all the commands beginning with a `u` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). This workflow should be performed in the directory `/srv/db/gtdb/metadata/<gtdb_release>/representatives/sp_cluster_update` as follows:
+Species clusters are updated by running all the commands beginning with a `u` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). This workflow should be performed in the directory `/srv/db/gtdb/metadata/release<cur>/representatives/sp_cluster_update` as follows:
 
 1. **u_new_genomes**: identify new and updated genomes in current GTDB release
-    - `gtdb_species_clusters u_new_genomes gtdb_r202_metadata.tsv gtdb_r207_metadata.tsv gtdb_r207_genome_paths.tsv assembly_summary_genbank.txt 1_u_new_genomes`
+    - `gtdb_species_clusters u_new_genomes gtdb_r<prev>_metadata.tsv gtdb_r<cur>_metadata.tsv gtdb_r<cur>_genome_paths.tsv assembly_summary_genbank.txt 1_u_new_genomes`
     - good sanity checks are to ensure the number of lost GTDB representatives and genomes without GTDB metadata as indicated in the log file are both low (say, <50) and that the number of new genomes corresponds to expectations
 2. **u_qc_genomes**: quality check new and updated genomes
     - `gtdb_species_clusters u_qc_genomes gtdb_r202_metadata.tsv gtdb_r207_metadata.tsv assembly_summary_genbank.txt gtdb_r207_domain_report.tsv ../ledgers/gtdb_type_strains.tsv ../ledgers/qc_exceptions.tsv ../ledgers/ncbi_env_bioprojects.tsv 2_u_qc_genomes`
