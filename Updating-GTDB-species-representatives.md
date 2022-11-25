@@ -34,6 +34,7 @@ Once updated, the following TSV files can be generated using the GTDB CLI:
 
 The species clustering relies on a number of data files providing nomenclatural information or metadata about genome assemblies:
 - `assembly_summary_genbank.txt`: located in `./metadata/release<cur>/ncbi/taxonomy`
+= `gtdb_r<prev>_metadata.tsv`: created by uncompressing and concatenating the `ar53_metadata_r<prev>.tar.gz` and `bac120_metadata_r<prev>.tar.gz` files and removing the redundant header line
 
 ### Establishing GTDB species clusters
 
