@@ -1,2 +1,15 @@
-The following BioProjects have been manually inspected and verified to contain only isolate genomes:
-- 
+### BioProjects verified to contain only isolate genomes
+- PRJNA737800
+- PRJNA658263
+- PRJNA613181 (unclear from description, but assumed to be isolates as they are not marked as MAGs and the study contains only 16 genomes)
+- PRJEB50452
+- PRJDB11902
+- PRJNA857682
+- PRJNA770179
+- PRJNA377666
+- PRJNA792599
+- PRJNA819544
+- PRJNA772595
+- PRJNA736758
+- PRJNA800605
+- PRJNA727717
