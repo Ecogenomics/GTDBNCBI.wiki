@@ -239,6 +239,9 @@ Update the "ncbi_genome_category" field to indicate if a genome is marked as a M
  * gtdb_migration_tk python -m gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d <db> --metadata_table category_field/ncbi_genome_category.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv -l /srv/db/gtdb/genomes/ncbi/release207/logs/update_ncbi_genome_category.log
 ```
 
+### Get Seqcode information
+[[Seqcode parsing]]
+
 ### Parse LPSN, and NCBI 
 [[Select Strains]]
 
