@@ -137,9 +137,9 @@ gtdb metadata export --format tab --output gtdb_r207_metadata.updated_reps.20211
 
 ### Manual curation
 Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators by creating a directory in `/srv/projects/gtdb/{release}/{domain}/pre_curation/bac120/{date}` which contains the following files:
-* trees produced by `u_curation_trees` in the directory `ncbi_new_taxa_trees`
-* Bacterial and archaeal [curation trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release) and associated files: `gtdb_<release>_bac120.decorated.tree`, `gtdb_<release>_bac120.decorated.tree-table`, , `gtdb_<release>_bac120.decorated.tree-summary`, , `gtdb_<release>_bac120.decorated.tree-taxonomy`
-* Results of `phylorank outliers` in the directory `phylorank_outliers`
+* trees produced by `14_u_curation_trees` in the directory `ncbi_new_taxa_trees`
+* bacterial and archaeal [snapshot trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release) and associated files: `gtdb_<release>_bac120.decorated.tree`, `gtdb_<release>_bac120.decorated.tree-table`, , `gtdb_<release>_bac120.decorated.tree-summary`, , `gtdb_<release>_bac120.decorated.tree-taxonomy`
+* results of `phylorank outliers` in the directory `phylorank_outliers`
 * ARB database and filter file: `gtdb_r202_bac120_arb_metadata.txt`, `gtdb_r202_bac120_arb_filter.ift`
 
 Analogous data needs to be put together for Archaea. Inferring the archaea tree typically takes much longer since we use `iqtree` instead of `fasttree`. Trees with alternative marker sets (e.g., rp2) also need to be put together, but these are far less critical than the bac120 and ar122 trees since these are the primary trees used for curation.
