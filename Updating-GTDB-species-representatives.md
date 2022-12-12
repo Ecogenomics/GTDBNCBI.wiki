@@ -136,7 +136,7 @@ gtdb metadata export --format tab --output gtdb_r207_metadata.updated_reps.20211
 **(Note by DHP on Dec. 1, 2020)** Pierre, can you please add the `metadata_add_representatives_to_database.py` as a command in the GTDB Migration Tk?
 
 ### Manual curation
-Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators by creating a directory in `/srv/projects/gtdb/{release}/{domain}/pre_curation/bac120/{date} which contains the following files:
+Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators by creating a directory in `/srv/projects/gtdb/{release}/{domain}/pre_curation/bac120/{date}` which contains the following files:
 * trees produced by `u_curation_trees` in the directory `ncbi_new_taxa_trees`
 * Bacterial and archaeal [curation trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release) and associated files: `gtdb_<release>_bac120.decorated.tree`, `gtdb_<release>_bac120.decorated.tree-table`, , `gtdb_<release>_bac120.decorated.tree-summary`, , `gtdb_<release>_bac120.decorated.tree-taxonomy`
 * Results of `phylorank outliers` in the directory `phylorank_outliers`
