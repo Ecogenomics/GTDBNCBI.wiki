@@ -125,15 +125,15 @@ Species clusters are updated by running all the commands beginning with a `u` in
 
 The new GTDB representative genomes and updated species clustering information should be added to the GTDB after completing the above workflow:
 ```
-metadata_add_representatives_to_database.py ./u_cluster_de_novo/gtdb_clusters_de_novo.tsv <db_name>
+metadata_add_representatives_to_database.py ./10_u_cluster_de_novo/gtdb_clusters_de_novo.tsv <db_name>
 ```
 
 A new metadata file with the updated GTDB species clustering should then be dumped from the database and this metadata file used for any subsequent processing:
 ```
-gtdb metadata export --format tab --output gtdb_r207_metadata.updated_reps.20211030.tsv
+gtdb metadata export --format tab --output gtdb_r<cur>_metadata.updated_reps.<date>.tsv
 ```
 
-**(Note by DHP on Dec. 1, 2020)** Pierre, can you please add the `metadata_add_representatives_to_database.py` as a command in the GTDB Migration Tk?
+**(Note by DHP on Dec. 13, 2022)** Asked Pierre to add the `metadata_add_representatives_to_database.py` script as command the command `update_reps_db` in the GTDB Migration Tk?
 
 ### Manual curation
 Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators by creating a directory in `/srv/projects/gtdb/{release}/{domain}/pre_curation/bac120/{date}` which contains the following files:
