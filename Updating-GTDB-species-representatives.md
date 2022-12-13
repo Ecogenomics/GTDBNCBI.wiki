@@ -138,7 +138,7 @@ gtdb metadata export --format tab --output gtdb_r<cur>_metadata.updated_reps.<da
 ### Manual curation
 Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators by creating a directory in `/srv/projects/gtdb/{release}/{domain}/pre_curation/bac120/{date}` which contains the following files:
 * trees produced by `14_u_curation_trees` in the directory `ncbi_new_taxa_trees`
-* bacterial and archaeal [snapshot trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release) and associated files: `gtdb_<release>_bac120.decorated.tree`, `gtdb_<release>_bac120.decorated.tree-table`, , `gtdb_<release>_bac120.decorated.tree-summary`, , `gtdb_<release>_bac120.decorated.tree-taxonomy`
+* bacterial and archaeal [snapshot trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release) and associated files: `gtdb_<release>_bac120.decorated.tree`, `gtdb_<release>_bac120.decorated.tree-table`, `gtdb_<release>_bac120.decorated.tree-summary`, `gtdb_<release>_bac120.decorated.tree-taxonomy`
 * results of `phylorank outliers` in the directory `phylorank_outliers`
 * ARB database and filter file: `gtdb_r202_bac120_arb_metadata.txt`, `gtdb_r202_bac120_arb_filter.ift`
 
