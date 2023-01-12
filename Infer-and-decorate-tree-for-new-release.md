@@ -52,7 +52,7 @@ Dummy leaf nodes used to provide an internal node for species labels useful duri
  * This produces the output files `gtdb_r<cur>_bac120.rooted.dummy_nodes.tree` and `final_taxonomy.dummy_nodes.tsv`.
  * Note: perhaps this functionality should be moved to genometreetk or gtdb_migration_tk
 
-Trees can be decorated with [PhyloRank](https://github.com/dparks1134/PhyloRank; >= v0.1.11) as follows:
+Trees can be decorated with [PhyloRank](https://github.com/dparks1134/PhyloRank) >= v0.1.11 as follows:
  * ```phylorank decorate gtdb_r<cur>_bac120.rooted.dummy_nodes.tree final_taxonomy.dummy_nodes.tsv gtdb_r<cur>_bac120.decorated.tree --skip_rd_refine --gtdb_metadata gtdb_r<cur>_metadata.updated_reps.<date>.tsv```
 
 PhyloRank is used to calculated RED values, the RED plot, and RED scaled tree:
