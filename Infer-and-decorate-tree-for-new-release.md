@@ -23,10 +23,8 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
     * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 2 --output ./msa --custom_msa_filters --no_tree --individual --prefix gtdb_r<cur>_ar122```
     * Guide Tree inference: ```FastTreeMP -nosupport -wag -gamma -log gtdb_r<cur>_ar122_fasttree.log ./msa/gtdb_r<cur>_ar122_concatenated.faa > gtdb_r<cur>_ar122_fasttree.tree 2> gtdb_r<cur>_ar122_fasttree.out```
     * Infer IQ-Tree (required 24 hours with 96 CPUs for R207): ```iqtree -nt 64 -s ./msa/gtdb_r<cur>_ar122_concatenated.faa -m LG+C10+F+G -ft gtdb_r<cur>_ar122_fasttree.tree -pre gtdb_r<cur>_ar122_iqtree```
-    * Non-parametric bootstraps: ar53 IQ-Tree requires ~310 GB of memory for GTDB R214 which allows 1 tree to be inferred at once on a machine with 500 GB of memory. A simple script, `run_iqtree_bootstraps.py`, was used to infer the bootstrap trees. This script can currently be obtained from the previous GTDB release and needs to be customized for each release and reference tree. Bootstrap trees can be inferred across multiple servers and a simple `canary` file scheme is used to protect against processes on different servers working on the same bootstrap tree (not a guarantee, but highly unlikely). Ultimately, this script should be built into one of the toolkits. Once all bootstrap trees have been inferred, support values can be determined on the original tree with: 
-      * ```genometreetk strip gtdb_r<cur>_ar122_ufboot_shalrt.treefile gtdb_r<cur>_ar122_no_support.tree```
-      * ```genometreetk bootstrap gtdb_r<cur>_ar122_no_support.tree NONE . --boot_dir ./bootstrap_trees```
-      * ```mv gtdb_r<cur>_ar122_no_support.bootstrap.tree gtdb_r<cur>_ar122.bootstrap.tree```
+    * Non-parametric bootstraps: ar53 IQ-Tree requires ~310 GB of memory for GTDB R214 which allows 1 tree to be inferred on a machine with 500 GB of memory. A simple script, `run_iqtree_bootstraps.py`, was used to infer the bootstrap trees. This script can currently be obtained from the previous GTDB release and needs to be customized for each release and reference tree. Bootstrap trees can be inferred across multiple servers and a simple `canary` file scheme is used to protect against processes on different servers working on the same bootstrap tree (not a guarantee, but highly unlikely). Ultimately, this script should be built into one of the toolkits. Once all bootstrap trees have been inferred, support values can be determined on the original tree with: 
+      * ```genometreetk bootstrap gtdb_r<cur>_ar53_iqtree.treefile NONE . --boot_dir ./bootstrap_trees```
 
   * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
     * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 19 --output ./msa_ar53 --custom_msa_filters --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r<cur>_ar53```
@@ -43,7 +41,7 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
 
 Trees can be rooted using:
   * Bacteria: ```genometreetk outgroup ./bootstraps/gtdb_r<cur>_bac120_fasttree.bootstrap.tree ./u_pmc_species_names_bac/final_taxonomy.tsv p__Spirochaetota gtdb_r<cur>_bac120.rooted.tree```
-  * Archaea: ```genometreetk outgroup gtdb_r<cur>_ar53.bootstrap.tree ./u_pmc_species_names_ar/final_taxonomy.tsv p__Undinarchaeota gtdb_r<cur>_ar53.rooted.tree```
+  * Archaea: ```genometreetk outgroup gtdb_r<cur>_ar53_iqtree.bootstrap.tree ./u_pmc_species_names_ar/final_taxonomy.tsv p__Undinarchaeota gtdb_r<cur>_ar53.rooted.tree```
 
     * It is important to verify the selected outgroup phylum is monophyletic in the tree. A warning will be produced if this is not the case. Other recommended outgroup phyla are p__Thermotogota, p__Patescibacteria, or p__Chloroflexota for the bacterial trees and p__QMZS01 for the archaeal trees.
 
