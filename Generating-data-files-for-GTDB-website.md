@@ -117,7 +117,9 @@ tar -cv protein_faa_reps | pigz -9 > gtdb_proteins_aa_reps_r202.tar.gz
 
 ## HQ genome file
 Run the command
+```
 gtdb-release-tk hq_genome_file data_from_db/gtdb_r207_metadata.tsv 207 hq_genome_file
+```
 
 ## Metadata files
 Run the command
