@@ -142,7 +142,9 @@ Run the command
 
 ## Marker genes file
 * For reps
-`gtdb-release-tk gene_files --taxonomy_file taxonomy_files/taxonomy_r207.tsv --genome_dirs data_from_db/gtdb_r207_genome_paths_20220322.tsv --release_number 207 --output_dir gene_files_reps --cpus 30 --metadata_file data_from_db/gtdb_r207_metadata_20220322.tsv --only_reps`
+```
+gtdb-release-tk gene_files --taxonomy_file taxonomy_files/taxonomy_r207.tsv --genome_dirs data_from_db/gtdb_r207_genome_paths_20220322.tsv --release_number 207 --output_dir gene_files_reps --cpus 30 --metadata_file data_from_db/gtdb_r207_metadata_20220322.tsv --only_reps
+```
 rename and archive output:    
 ```
 mv ar122_202_individual_genes ar122_marker_genes_reps_r202
@@ -151,7 +153,9 @@ tar cvzf ar122_marker_genes_reps_r202.tar.gz ar122_marker_genes_reps_r202
 tar cvzf bac120_marker_genes_reps_r202.tar.gz bac120_marker_genes_reps_r202
 ```
 * For all genomes
-`gtdb_release_tk gene_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --genome_dirs data_from_db/gtdb_r202_genome_paths_20210414.tsv --release_number 202 --output_dir gene_files_all --cpus 30 --metadata_file data_from_db/gtdb_r202_metadata_20210414.tsv`
+```
+gtdb_release_tk gene_files --taxonomy_file taxonomy_files/taxonomy_r202.tsv --genome_dirs data_from_db/gtdb_r202_genome_paths_20210414.tsv --release_number 202 --output_dir gene_files_all --cpus 30 --metadata_file data_from_db/gtdb_r202_metadata_20210414.tsv
+```
 rename and archive output:    
 ```
 mv ar122_202_individual_genes ar122_marker_genes_all_r202
@@ -167,7 +171,8 @@ tar cvzf bac120_marker_genes_all_r202.tar.gz bac120_marker_genes_all_r202
 MSA files used to produce the GTDB reference trees are created by the `gtdb tree create` command. These files need
 to be processed, you get those trimmed MSA from the /srv/project/gtdb/release/archaea(bacteria)/pre_curation/bac120(ar53)/msa:
 ```
-gtdb-release-tk msa_files gtdb_r207_bac120_concatenated.faa gtdb_r207_ar53_concatenated.faa canonicals_to_ncbi.tsv gtdb_r207_metadata_20220322.tsv 207 ../trimmed_msa_files```
+gtdb-release-tk msa_files gtdb_r207_bac120_concatenated.faa gtdb_r207_ar53_concatenated.faa canonicals_to_ncbi.tsv gtdb_r207_metadata_20220322.tsv 207 ../trimmed_msa_files
+```
 
 ## Json Reference Tree
 The JSON tree is used as a reference file to load the tree browser on the website
