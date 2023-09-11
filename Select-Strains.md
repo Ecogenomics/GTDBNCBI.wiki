@@ -5,7 +5,7 @@ mkdir lpsn
 cd lpsn
 mkdir lpsn_<date> (i.e. lpsn_20220718)
 
-gtdb_migration_tk lpsn pull_html /srv/db/gtdb/metadata/release<version>/lpsn/
+gtdb_migration_tk lpsn pull_html -o /srv/db/gtdb/metadata/release<version>/lpsn/
 gtdb_migration_tk lpsn parse_html --in_dir . -o parse_html/ --lpsn_gss_file lpsn_gss_2022-09-19.csv
 ```
 
