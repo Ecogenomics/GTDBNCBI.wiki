@@ -218,7 +218,7 @@ python -m gtdb_migration_tk update_propagated_tax --hostname watson.ace.uq.edu.a
 The last command marks GTDB representatives with modified NCBI Accession numbers in the database. This should be done before assigning new NCBI genomes to representatives.
 
 ### Realign main marker set for new genomes
-`gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 1,2 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
+`gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 1,19 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
 We need to compare compare_markers to make sure all markers are properly aligned
 * `gtdb power compare_markers`
 
