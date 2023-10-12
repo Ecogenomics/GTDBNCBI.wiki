@@ -10,3 +10,4 @@ cd metadata/seqcode
 `gtdb_migration_tk generate_seqcode_table -o . -g /srv/db/gtdb/genomes/ncbi/release214/genome_dirs.tsv`
 
 ### Push the metadata_table to GTDB database
+`gtdb_migration_tk update_metadata_db --hostname watson.ace.uq.edu.au -u gtdb -p ecogenomicsgtdb -d gtdb_pierre_r220 --metadata_table seqcode_table.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_seqcode.desc.tsv -l /srv/db/gtdb/genomes/ncbi/release220/logs/update_metadata_db_seqcode.tsv`
