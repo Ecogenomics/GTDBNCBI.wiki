@@ -123,17 +123,15 @@ Species clusters are updated by running all the commands beginning with a `u` in
     - species names do not need to be 100% correct at this point since this is done through the post-manual curation (PMC) workflow that is conducted once GTDB curators have finalized genus names. However, GTDB curators use these initial species names to aid in the manual curation so a reasonable effort should be made at this point.
     - the file `gtdb_sp_clusters.ncbi_sp.tsv` should be passed along to the curation team
 
-The new GTDB representative genomes and updated species clustering information should be added to the GTDB after completing the above workflow:
+The new GTDB representative genomes and updated species clustering information should be added to the GTDB after completing the above workflow. This can be done using the `GTDB Migration Toolkit`:
 ```
-metadata_add_representatives_to_database.py ./10_u_cluster_de_novo/gtdb_clusters_de_novo.tsv <db_name>
+gtdb_migration_tk update_reps_db --hostname <hostname> -u <user> -p <password> -d <database> --final_cluster_file ./10_u_cluster_de_novo/gtdb_clusters_de_novo.tsv
 ```
 
 A new metadata file with the updated GTDB species clustering should then be dumped from the database and this metadata file used for any subsequent processing:
 ```
 gtdb metadata export --format tab --output gtdb_r<cur>_metadata.updated_reps.<date>.tsv
 ```
-
-**(Note by DHP on Dec. 13, 2022)** Asked Pierre to add the `metadata_add_representatives_to_database.py` script as command the command `update_reps_db` in the GTDB Migration Tk?
 
 ### Manual curation
 Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators by creating a directory in `/srv/projects/gtdb/{release}/{domain}/pre_curation/bac120/{date}` which contains the following files:
