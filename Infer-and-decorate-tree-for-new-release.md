@@ -27,7 +27,7 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
       * ```genometreetk bootstrap gtdb_r<cur>_ar53_iqtree.treefile NONE . --boot_dir ./bootstrap_trees```
 
   * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
-    * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 19 --output ./msa --custom_msa_filters --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r<cur>_ar53```
+    * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 19 --output ./msa --custom_msa_filters --cols_per_gene 10000 --no_tree --individual --prefix gtdb_r<cur>_ar53```
     * Tree inference with support values are computed in an analogous manner to the ar122 marker set.
     * IQ-Tree inference took 32 hours and 315 GB of RAM for R214
 
