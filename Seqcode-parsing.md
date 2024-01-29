@@ -14,4 +14,9 @@ cd metadata/seqcode
 
 ### Update the type_designation columns
 Once Seqcode and NCBI and LPSN data are in the database, we need to update the columns `gtdb_type_designation_ncbi_taxa_sources` and `gtdb_type_designation_ncbi_taxa` to reflect all the information we have from these 3 sources.
+```
+gtdb_migration_tk update_type_designation --hostname watson.ace.uq.edu.au -u gtdb -p <password> -d gtdb_pierre_r220
+```
+
+
 
