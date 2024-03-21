@@ -143,6 +143,9 @@ Manual curation is performed after updating the GTDB species clusters. The follo
 Analogous data needs to be put together for Archaea. Inferring the archaea tree typically takes much longer since we use `iqtree` instead of `fasttree`. Trees with alternative marker sets (e.g., rp2) also need to be put together, but these are far less critical than the bac120 and ar122 trees since these are the primary trees used for curation.
 
 ### Post-manual curation validation of species clusters
+Any ledgers updated as part of manual curation should be updated a given the name `<ledger>.post_curation.tsv` (e.g. `gtdb_type_strains.post_curation.tsv`) and used during this final validation. Ultimately, the final GTDB taxonomy for a release
+should reflect any updates to ledgers.
+
 After manual curation, GTDB species names must be finalized and validated by running all the commands beginning with a `pmc` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). Validation results should be performed in the directory `/srv/projects/gtdb/<gtdb_release>/<domain>/post_curation/<date>` as follows:
 1. `gtdb_species_clusters pmc_manual_species taxonomy.pre_curation.tsv gtdb_r207_ar53_scaled20220214.tree 1_pmc_manual_species`
     * `taxonomy.pre_curation.tsv` is the final pre-curation taxonomy file in `16_u_pmc_species_names_ar/final_taxonomy.tsv` or `16_u_pmc_species_names_bac/final_taxonomy.tsv`
