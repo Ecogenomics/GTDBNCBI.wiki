@@ -36,26 +36,45 @@ DELETE FROM taxon_hist WHERE release_ver = 'NCBI';
 Run the following command in the new GTDB release database (not the web database):
 
 ```sql
-select
-    'R220' AS release_ver,
-    g.formatted_source_id AS genome_id,
-    mt.gtdb_domain AS rank_domain,
-    mt.gtdb_phylum AS rank_phylum,
-    mt.gtdb_class AS rank_class,
-    mt.gtdb_order AS rank_order,
-    mt.gtdb_family AS rank_family,
-    mt.gtdb_genus AS rank_genus,
-    mt.gtdb_species AS rank_species
+select 'NCBI'                            AS release_ver,
+       g.formatted_source_id             AS genome_id,
+       split_part(ncbi_taxonomy, ';', 1) AS rank_domain,
+       split_part(ncbi_taxonomy, ';', 2) AS rank_phylum,
+       split_part(ncbi_taxonomy, ';', 3) AS rank_class,
+       split_part(ncbi_taxonomy, ';', 4) AS rank_order,
+       split_part(ncbi_taxonomy, ';', 5) AS rank_family,
+       split_part(ncbi_taxonomy, ';', 6) AS rank_genus,
+       split_part(ncbi_taxonomy, ';', 7) AS rank_species
 from genomes g
          inner join metadata_taxonomy mt ON mt.id = g.id
-where
-    mt.gtdb_domain != 'd__' AND
-    mt.gtdb_phylum != 'p__' AND
-    mt.gtdb_class != 'c__' AND
-    mt.gtdb_order != 'o__' AND
-    mt.gtdb_family != 'f__' AND
-    mt.gtdb_genus != 'g__' AND
-    mt.gtdb_species != 's__'
+where mt.gtdb_domain != 'd__'
+  AND mt.gtdb_phylum != 'p__'
+  AND mt.gtdb_class != 'c__'
+  AND mt.gtdb_order != 'o__'
+  AND mt.gtdb_family != 'f__'
+  AND mt.gtdb_genus != 'g__'
+  AND mt.gtdb_species != 's__'
+
+UNION
+
+select 'R220'                AS release_ver,
+       g.formatted_source_id AS genome_id,
+       mt.gtdb_domain        AS rank_domain,
+       mt.gtdb_phylum        AS rank_phylum,
+       mt.gtdb_class         AS rank_class,
+       mt.gtdb_order         AS rank_order,
+       mt.gtdb_family        AS rank_family,
+       mt.gtdb_genus         AS rank_genus,
+       mt.gtdb_species       AS rank_species
+from genomes g
+         inner join metadata_taxonomy mt ON mt.id = g.id
+where mt.gtdb_domain != 'd__'
+  AND mt.gtdb_phylum != 'p__'
+  AND mt.gtdb_class != 'c__'
+  AND mt.gtdb_order != 'o__'
+  AND mt.gtdb_family != 'f__'
+  AND mt.gtdb_genus != 'g__'
+  AND mt.gtdb_species != 's__'
 ```
 
 Export the results and import them to the `gtdb_r220_web.taxon_hist` table.
