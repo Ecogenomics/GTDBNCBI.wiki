@@ -14,6 +14,8 @@ On the database server, restore the release into a new database:
 docker exec -it gtdb-postgres psql -U postgres gtdb_r220 -f /backup/gtdb_r220.sql
 ```
 
+**Bring forward all materialized views from the previous release!**
+
 ## Step 2: Creating the website database
 
 To do this, dump the previous release website database, then restore it as follows:
