@@ -80,3 +80,8 @@ where mt.gtdb_domain != 'd__'
 ```
 
 Export the results and import them to the `gtdb_r220_web.taxon_hist` table.
+
+
+# Updating the GTDB website
+
+TODO: Put the commit with the release changes in.
