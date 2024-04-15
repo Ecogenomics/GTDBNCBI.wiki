@@ -66,14 +66,6 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public
 ## 1.5 - Maintenance
 
 
-Reclaim any unused space by running the following:
-
-
-Finally, reclaim any unused space:
-
-```sql
-VACUUM FULL ANALYZE;
-```
 
 Make sure that all tables are clustered on their primary keys, this can be done by querying for all primary keys, then copying the SQL from the output and running it:
 
@@ -90,6 +82,13 @@ ORDER BY conrelid::regclass::text, contype DESC;
 
 You will also need to manually re-cluster the materialized views, they should have a "*clst*" index that dictates what index to use.
 
+
+Reclaim any unused space by running the following:
+
+
+```sql
+VACUUM FULL ANALYZE;
+```
 
 Now, reindex the database and update the statistics:
 
@@ -150,11 +149,18 @@ This is done manually, discuss with the ledger holder to ensure that it is up-to
 
 ## 2.4 - Updating the `gtdb_tree` and `gtdb_tree_children` tables
 
+Run the script from the GTDB API repository: `scripts/release/update_tree.py`
 
-## 2.5 - Updating the `lpsn_url` table
+Run the following command to purge the data from the database:
+
+```sql
+TRUNCATE TABLE gtdb_tree, gtdb_tree_children;
+```
+
+Import the new tsv files that were generated.
 
 
-## 2.6 - Updating the `taxon_hist` table
+## 2.5 - Updating the `taxon_hist` table
 
 1. Connect to the `gtdb_r220_web.taxon_hist` table and run the following command:
 
@@ -209,8 +215,12 @@ where mt.gtdb_domain != 'd__'
 Export the results and import them to the `gtdb_r220_web.taxon_hist` table.
 
 
+## 2.6 - Updating the `lpsn_url`, and `uba_alias` tables
 
-## 2.xxxx - Indexing
+This should be done periodically and is not required for the release.
+
+
+## 2.7 - Indexing
 
 
 Make sure that all tables are clustered on their primary keys, this can be done by querying for all primary keys, then copying the SQL from the output and running it:
@@ -226,19 +236,85 @@ WHERE contype = 'p'
 ORDER BY conrelid::regclass::text, contype DESC;
 ```
 
-Finally, re-index the database:
+Reclaim any unused space by running the following (~3 minutes):
+
+
+```sql
+VACUUM FULL ANALYZE;
+```
+
+Now, reindex the database and update the statistics:
+
 
 ```sql
 REINDEX DATABASE gtdb_r220_web;
+ANALYZE;
+CHECKPOINT;
 ```
 
 
-
-
-
-
-
 # 3 - Updating the GTDB website
+
+## 3.1 - Updating the main page
+
+Run the following query to get the numbers for the index page:
+
+```sql
+SELECT count(*), gtdb_domain
+FROM metadata_taxonomy mt
+WHERE gtdb_phylum != 'p__'
+GROUP BY gtdb_domain;
+```
+
+```sql
+SELECT COUNT(*), 'Phylum' AS taxon
+FROM (SELECT DISTINCT regexp_replace(gtdb_phylum, '_[A-Z]$', '') AS rank
+      FROM metadata_taxonomy mt
+      WHERE gtdb_phylum != 'p__'
+        AND gtdb_domain = 'd__Bacteria') AS sub
+
+UNION
+
+SELECT COUNT(*), 'Class' AS taxon
+FROM (SELECT DISTINCT regexp_replace(gtdb_class, '_[A-Z]$', '') AS rank
+      FROM metadata_taxonomy mt
+      WHERE gtdb_class != 'c__'
+        AND gtdb_domain = 'd__Bacteria') AS sub
+
+UNION
+
+SELECT COUNT(*), 'Order' AS taxon
+FROM (SELECT DISTINCT regexp_replace(gtdb_order, '_[A-Z]$', '') AS rank
+      FROM metadata_taxonomy mt
+      WHERE gtdb_order != 'o__'
+        AND gtdb_domain = 'd__Bacteria') AS sub
+
+UNION
+
+SELECT COUNT(*), 'Family' AS taxon
+FROM (SELECT DISTINCT regexp_replace(gtdb_family, '_[A-Z]$', '') AS rank
+      FROM metadata_taxonomy mt
+      WHERE gtdb_family != 'f__'
+        AND gtdb_domain = 'd__Bacteria') AS sub
+
+UNION
+
+SELECT COUNT(*), 'Genus' AS taxon
+FROM (SELECT DISTINCT gtdb_genus AS rank
+      FROM metadata_taxonomy mt
+      WHERE gtdb_genus != 'g__'
+        AND gtdb_domain = 'd__Bacteria') AS sub
+
+UNION
+
+SELECT COUNT(*), 'Species' AS taxon
+FROM (SELECT DISTINCT gtdb_species AS rank
+      FROM metadata_taxonomy mt
+      WHERE gtdb_species != 's__'
+        AND gtdb_domain = 'd__Bacteria') AS sub
+
+ORDER BY 1;
+```
 
 
 TODO: Put the commit with the release changes in.
