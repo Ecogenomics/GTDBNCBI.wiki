@@ -199,10 +199,16 @@ download the latest information from NCBI to have the latest name
 gtdb_release_tk nomenclatural_check --ncbi_node_file 20210420/nodes.dmp --ncbi_name_file 20210420/names.dmp --lpsn_species_file /srv/db/gtdb/metadata/release202/lpsn/20201124/species_list.lst --output_directory test --gtdb_taxonomy ../taxonomy_files/taxonomy_r202.tsv --rank_release_file ../data_from_db/allranks_allreleases.csv
 ```
 
-
 ## Taxonomy Comparison file
 This tool tracks changes between 2 different taxonomy files. The genomes ids in those files are automatically changed to Genbank of UBA ids to run the comparison.
 This functionality will return 10 files ( 5 Bacterial and 5 Archaeal from phylum to genus ) that can be copied to an excel spreadsheet.
 ```
 gtdb_release_tk tax_comp_files --reference_taxonomy_file data_from_db/gtdb_taxonomy_ncbi_20210419.tsv --new_taxonomy_file taxonomy_files/taxonomy_r202.tsv --output_dir compare_taxonomy/ncbi_vs_gtdb --changes_only
+```
+
+## Plots for GTDB stats page
+
+Plots for the GTDB stats page using both the a default and color blind safe palette can be generated with:
+```
+gtdb_release_tk all_release_plots bac120_metadata_r<#>.tsv ar53_metadata_r<#>.tsv <release_number> <output_dir>
 ```
