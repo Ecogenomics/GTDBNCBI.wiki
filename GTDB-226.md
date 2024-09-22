@@ -1,0 +1,24 @@
+Download started on the 14th of September 2024
+LPSN Downloaded on the 18th of September
+Assembly summary for Fungi downloaded on the 21st of September
+
+When running hmmsearch:
+GCA_002870245.1
+GCA_000722275.1
+GCA_000722025.1
+GCA_000722095.1
+GCA_000722035.1
+GCA_000722415.1
+GCA_000722115.1
+GCA_000715975.1
+GCA_000721965.1
+GCA_000716225.1
+GCA_000716135.1
+GCA_000716285.1
+GCA_001578415.1
+GCA_001341675.1
+are skipped because the protein file _protein.faa is empty
+
+
+
+
