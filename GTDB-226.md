@@ -17,6 +17,7 @@ When running hmmsearch:
 * GCA_000716285.1
 * GCA_001578415.1
 * GCA_001341675.1
+
 are skipped because the protein file _protein.faa is empty
 
 we remove genomes from the genome_dirs file because they dont have a genomic_fna file.
