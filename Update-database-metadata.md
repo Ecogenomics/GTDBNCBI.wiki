@@ -68,8 +68,8 @@ Identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes aga
   * check if a new version of [LTP](https://imedea.uib-csic.es/mmg/ltp/#LTP) has been released. If so, download this and update the rna_ltp.py script to point to the new LTP data and to store results in a new directory (i.e., currently rna_ltp_132).
   * need to run for 16S
 
-_Current LTP version: 01_2022_\
-_Current SSU version: 138.1_
+_Current LTP version: 08_2023_\
+_Current SSU version: 138.2_
 
 ````
 gtdb_migration_tk rna_ltp -g /srv/db/gtdb/genomes/ncbi/release<release#>/refseq/genome_dirs.tsv --ltp_version 132 --ssu_version 138.1 -c 30 --all
@@ -141,7 +141,7 @@ gtdb_migration_tk update_db
 --hostname <hostname> -u <user>-p <password> -d <database>
 --checkm_profile /srv/db/gtdb/metadata/release<release#>/checkm/join_releases/checkm_profile_refseq.tsv
 -g gtdb/genomes/ncbi/release<release#>/refseq/genome_dirs.tsv
---report_folder /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_log_20210826/
+--report_dir /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_log_20210826/
 -l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_refseq_20210826.log
 -f 2020-01-29 --repository refseq --cpus 20
 
@@ -149,7 +149,7 @@ gtdb_migration_tk update_db
 --hostname <hostname> -u <user>-p <password> -d <database> 
 --checkm_profile /srv/db/gtdb/metadata/release<release#>/checkm/join_releases/checkm_profile_genbank.tsv
 -g /srv/db/gtdb/genomes/ncbi/release<release#>/genbank/genome_dirs.tsv
---report_folder /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_log_20210829
+--report_dir /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_log_20210829
 -l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_genbank_20210829.log
 -f 2020-01-29 -r genbank --cpus 20
 ```
