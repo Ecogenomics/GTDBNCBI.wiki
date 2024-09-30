@@ -129,6 +129,8 @@ in watson
 CREATE DATABASE <_database_name_> (ie database_name = gtdb_release76)
 ```
 2. Populate the new created database with the data from the previous version (ie gtdb_release75):
+
+port : 5432
 ```
 pg_dump -h <_hostname_> -p <_port_> -U <_user_> gtdb_release<old> -f ~/pg_dumps/gtdb_release<old>_duplicate.sql
 psql -h <_hostname_> -p <_port_> -U <_user_> -d gtdb_release<new> -f ~/pg_dumps/gtdb_release<new>_duplicate.sql
