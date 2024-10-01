@@ -172,7 +172,9 @@ gtdb_migration_tk update_checkm_db --hostname <hostname> -u <user> -p <password>
 ```
 2. create tables with metadata for all genomes:
 ```
-gtdb_migration_tk create_tables -g /srv/db/gtdb/genomes/ncbi/release214/genome_dirs.tsv -v 138.1 -o .
+mkdir /srv/db/gtdb/metadata/release<release_number>/metadata_tables
+cd /srv/db/gtdb/metadata/release<release_number>/metadata_tables/
+gtdb_migration_tk create_tables -g /srv/db/gtdb/genomes/ncbi/release214/genome_dirs.tsv -v 138.2 -o .
 ```
 gtdb_migration_tk create_tables: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
 
