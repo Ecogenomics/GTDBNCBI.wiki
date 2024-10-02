@@ -196,6 +196,10 @@ gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <passwor
 
 ```
 
+### Add Checkm2 Information
+[[Checkm2 metadata]]
+
+
 ### Generate 7-rank NCBI taxonomy
 NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
 
