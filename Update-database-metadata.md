@@ -51,7 +51,7 @@ gtdb_migration_tk metadata -g /srv/db/gtdb/genomes/ncbi/release<current_release#
 ```
 
 ### Generate Ribosomal Metadata:
-[[Ribosomal Metadata]]
+[[Generate-Ribosomal-Metadata]]
 
 Identifies, extracts, and taxonomically classifies 16S and 23S rRNA genes in genomes against SILVA
   * check if a new version of SILVA has been released. If so, download this and update the rna_silva.py script to point to the new SILVA data and to store results in a new directory (i.e., currently rna_silva_132).
