@@ -4,15 +4,19 @@ To update Checkm2 information for genomes in GTDB, We only run genomes that have
 We then use the ncbi_assembly_metadata.tsv file generated previously to select the tranlation table of interest.
 
 
-`gtdb_migration_tk prepare_checkm2 --checkm_summary_genbank /srv/db/gtdb/metadata/release<#>/checkm/genbank/checkm.profiles.tsv --checkm_summary_refseq /srv/db/gtdb/metadata/release<#>/checkm/refseq/checkm.profiles.tsv -g /srv/db/gtdb/genomes/ncbi/release<#>/genome_dirs.tsv -o /srv/db/gtdb/metadata/release<#>/checkm2/ -l logs/prepare_checkm2.log -m /srv/db/gtdb/metadata/release<#>/metadata_tables/ncbi_assembly_metadata.tsv`
+```
+gtdb_migration_tk prepare_checkm2 --checkm_summary_genbank /srv/db/gtdb/metadata/release<#>/checkm/genbank/checkm.profiles.tsv --checkm_summary_refseq /srv/db/gtdb/metadata/release<#>/checkm/refseq/checkm.profiles.tsv -g /srv/db/gtdb/genomes/ncbi/release<#>/genome_dirs.tsv -o /srv/db/gtdb/metadata/release<#>/checkm2/ -l logs/prepare_checkm2.log -m /srv/db/gtdb/metadata/release<#>/metadata_tables/ncbi_assembly_metadata.tsv
+```
 
 This creates a checkm_cmds.lst file in /srv/db/gtdb/metadata/release<#>/checkm2/
 
 Because checkm1 is already installed in the gtdb-migration-tk env, I havent installed Checkm2 yet.<br>
 so for now the pipeline is:
 
-`conda activate checkm2_1.0.2`
-`sh checkm_cmds.lst`
+```
+conda activate checkm2_1.0.2
+sh checkm_cmds.lst
+```
 
 
  We want to add them in the db
