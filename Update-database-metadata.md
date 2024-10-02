@@ -108,17 +108,6 @@ mkdir /srv/db/gtdb/metadata/release<release#>/checkm/join_releases
 gtdb_migration_tk join_checkm -f /srv/db/gtdb/metadata/release98/checkm/refseq/checkm.profiles.tsv /srv/db/gtdb/metadata/release200/checkm/refseq/checkm.profiles.tsv /srv/db/gtdb/metadata/release201/checkm/refseq/checkm.profiles.tsv /srv/db/gtdb/metadata/release202/checkm/refseq/checkm.profiles.tsv -o /srv/db/gtdb/metadata/release202/checkm/join_releases/checkm_profile_refseq.tsv -l /srv/db/gtdb/metadata/release202/checkm/join_releases/join_checkm_refseq.log
 ```
 
-### Add CheckM v2 information
-This is a work in progress, CheckM 2 Completeness and Contamination have been processed for genomes in R214. We want to add them in the db
-Information can be found. under /srv/whitlam/projects1/gtdb/studies/checkm2/r214
-For now , I have just copied the checkm2-gtdb_r214.tsv:
-cut -f1,2,3,4 checkm2-gtdb_r214.tsv > checkm2-metadata.tsv
-replace the 4 columns name in checkm2-metadata.tsv with:
-genome_id,checkm2_completeness,checkm2_contamination,checkm2_model
-I have remove the extension .fna from genome_id and change the model_used information to only Specific or General
- 
-
-
 ### Add new genomes to the DB
 
 With the CheckM profile generated, new and updated genomes can be pushed to the database.
