@@ -29,5 +29,12 @@ we remove genomes from the genome_dirs file because they dont have a genomic_fna
 * Silva : 138.2
 * LTP : 08_2023
 
+When update the NCBI taxonomy for all the genomes in the database, 5 of them did not have a taxonomy, I did add them manually:
+* GCF_025895605.1
+* GCF_037414725.1
+* GCF_037414705.1
+* GCF_014656475.1
+* GCF_037478275.1
+
 
 
