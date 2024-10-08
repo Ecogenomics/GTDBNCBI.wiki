@@ -18,11 +18,11 @@ conda activate checkm2_1.0.2
 sh checkm_cmds.lst
 ```
 
+Once all the commands are run, we join the results to 2 tables ( one with all checkm2 information, one with only fields required for the database):
 
- We want to add them in the db
-Information can be found. under /srv/whitlam/projects1/gtdb/studies/checkm2/r214
-For now , I have just copied the checkm2-gtdb_r214.tsv:
-cut -f1,2,3,4 checkm2-gtdb_r214.tsv > checkm2-metadata.tsv
-replace the 4 columns name in checkm2-metadata.tsv with:
-genome_id,checkm2_completeness,checkm2_contamination,checkm2_model
-I have remove the extension .fna from genome_id and change the model_used information to only Specific or General
+```
+gtdb_migration_tk join_checkm2 --checkm2_output_dir checkm2 -o . -l join_checkm2.log
+gtdb_migration_tk update_metadata_db --hostname watson.ace.uq.edu.au -u gtdb -p ecogenomicsgtdb -d gtdb_pierre_r226 --metadata_table checkm2.quality_report_for_database.tsv --metadata_table_desc /srv/db//gtdb/metadata/release220/checkm2/metadata_checkm2_desc.tsv --genome_list /srv/db/gtdb/metadata//release226/export_metadata/metadata_r226_before_checkm.tsv -l update_checkm2_r226.log
+```
+
+
