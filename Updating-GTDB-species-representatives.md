@@ -94,12 +94,20 @@ Species clusters are updated by running all the commands beginning with a `u` in
     - a large number of genomes are identified as misclassified at NCBI as the GTDB and NCBI have different species delineating criteria:
       - R207: 19,880 genomes from 1,738 species
       - R214: 25,736 genomes from 2,096 species
+      - R220: 35,820 genomes from 2,534 species
+      - R226: 43,417 genomes from 3,016 species
 13. **u_synonyms**: determine synonyms for validly or effectively published species
-    - `gtdb_species_clusters u_synonyms ./10_u_cluster_de_novo/gtdb_clusters_de_novo.tsv gtdb_r<cur>_metadata.tsv ./2_u_qc_genomes/qc_passed.tsv ./12_u_ncbi_erroneous/ncbi_misclassified_sp.gtdb_clustering.tsv assembly_summary_genbank.txt ./5_u_resolve_types/untrustworthy_type_material.tsv ./9_u_cluster_named_reps/ani_af_rep_vs_nonrep.pkl ../ledgers/gtdb_type_strains.tsv ../ledgers/species_priority.tsv ../ledgers/genus_priority.tsv ../ledgers/ncbi_untrustworthy_sp_assignments.tsv ../ledgers/ncbi_env_bioprojects.tsv lpsn_gss_<date>.csv 13_u_synonyms`
+    - `gtdb_species_clusters u_synonyms ./10_u_cluster_de_novo/gtdb_clusters_de_novo.tsv gtdb_r<cur>_metadata.tsv ./2_u_qc_genomes/qc_passed.tsv ./12_u_ncbi_erroneous/ncbi_misclassified_sp.gtdb_clustering.tsv assembly_summary_genbank.txt ./5_u_resolve_types/untrustworthy_type_material.tsv ./9_u_cluster_named_reps/ani_af_nonrep_vs_rep.pkl ../ledgers/gtdb_type_strains.tsv ../ledgers/species_priority.tsv ../ledgers/genus_priority.tsv ../ledgers/ncbi_untrustworthy_sp_assignments.tsv ../ledgers/ncbi_env_bioprojects.tsv lpsn_gss_<date>.csv 13_u_synonyms`
     - no warnings are expected
     - R214: 
-      - identified 479 GTDB representatives resulting in 571 type strain synonyms
-      - identified 173 GTDB representatives resulting in 192 majority vote synonyms
+      - 479 GTDB representatives resulting in 571 type strain synonyms
+      - 173 GTDB representatives resulting in 192 majority vote synonyms
+    - R220:
+      - 570 GTDB representatives resulting in 663 type strain synonyms
+      - 146 GTDB representatives resulting in 165 majority vote synonyms
+    - R226:
+      - 652 GTDB representatives resulting in 775 type strain synonyms
+      - 144 GTDB representatives resulting in 164 majority vote synonyms
 14. **u_curation_trees**: produce curation trees highlighting new NCBI taxa; GTDB species cluster with >= 1 genomes assigned to a new NCBI taxa are highlighted
 - `gtdb_species_clusters u_curation_trees ./10_u_cluster_de_novo/gtdb_clusters_de_novo.tsv gtdb_r<prev>_metadata.tsv gtdb_r<cur>_metadata.tsv ./2_u_qc_genomes/qc_passed.tsv assembly_summary_genbank.txt ./5_u_resolve_types/untrustworthy_type_material.tsv  ../ledgers/gtdb_type_strains.tsv ../ledgers/ncbi_untrustworthy_sp_assignments.tsv ../ledgers/ncbi_env_bioprojects.tsv 14_u_curation_trees --output_prefix gtdb_r<cur>`
     - no warnings are expected
