@@ -167,6 +167,8 @@ Now run the following command to reset the next sequence identity:
 SELECT setval(pg_get_serial_sequence('gtdb_tree', 'id'), coalesce(max(id), 0)+1 , false) FROM gtdb_tree;
 ```
 
+Now run the `update_tree_fix_children.py` and `update_tree_fix_ordering.py` scripts.
+
 ## 2.5 - Updating the `taxon_hist` table
 
 1. Connect to the `gtdb_r220_web.taxon_hist` table and run the following command:
