@@ -151,14 +151,21 @@ This is done manually, discuss with the ledger holder to ensure that it is up-to
 
 Run the script from the GTDB API repository: `scripts/release/update_tree.py`
 
+After the files have been generated, then we can truncate the existing table and insert the new rows.
+
 Run the following command to purge the data from the database:
 
 ```sql
-TRUNCATE TABLE gtdb_tree, gtdb_tree_children;
+TRUNCATE TABLE gtdb_tree, gtdb_tree_children, gtdb_tree_url_bergeys, gtdb_tree_url_lpsn, gtdb_tree_url_ncbi, gtdb_tree_url_sandpiper, gtdb_tree_url_seqcode;
 ```
 
 Import the new tsv files that were generated.
 
+Now run the following command to reset the next sequence identity:
+
+```sql
+SELECT setval(pg_get_serial_sequence('gtdb_tree', 'id'), coalesce(max(id), 0)+1 , false) FROM gtdb_tree;
+```
 
 ## 2.5 - Updating the `taxon_hist` table
 
