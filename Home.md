@@ -1,6 +1,6 @@
 Welcome to the GTDB wiki! This wiki contains information for GTDB developers.
 
-Updating to a new release of RefSeq/GenBank:
+Updating to a new release of RefSeq/GenBank (Bacteria/Archaea):
 * [[Sync with RefSeq/GenBank]]
 * [[Update database metadata]]
 * [[Updating GTDB species representatives]]
@@ -19,6 +19,10 @@ Other guides:
 
 Running the GTDB tool:
 * [[Taxonomy]]
+
+Updating to a new release of RefSeq/GenBank (Fungal):
+* [[Fungi - Sync with RefSeq/GenBank]]
+
 
 Deprecated:
 * [[Generate new exception lists]]
