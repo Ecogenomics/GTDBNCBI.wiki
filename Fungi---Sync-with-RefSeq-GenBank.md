@@ -20,51 +20,40 @@ rsync ftp.ncbi.nlm.nih.gov::genomes/refseq/fungi/assembly_summary.txt assembly_s
 rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/fungi/assembly_summary.txt assembly_summary_fungi_genbank.txt    
 ```
 
+2. copy the 2 files and remove the headers
+```
+cp assembly_summary_fungi_refseq.txt assembly_summary_fungi_refseq_noheaders.txt
+cp assembly_summary_fungi_genbank.txt assembly_summary_fungi_genbank_noheaders.txt    
+```
+
+
 remove the 2 first line of each nolargeproject.txt.   
 ```
-sed -i '1,2d' *_nolargeproject.txt
+sed -i '1,2d' *_noheaders.txt
 ```
 
 3. For EACH of the assembly summary file downloaded get the 20th column of the file ( this is the ftp URL for each assemblies):
 ```
-export VERSION=95
-cut -f20 assembly_summary_bacteria_refseq_nolargeproject.txt | grep 'ftp' > bac120_refseq_r$VERSION.lst
-cut -f20 assembly_summary_archaea_refseq_nolargeproject.txt | grep 'ftp' > ar53_refseq_r$VERSION.lst
-cut -f20 assembly_summary_bacteria_genbank_nolargeproject.txt | grep 'ftp' > bac120_genbank_r$VERSION.lst
-cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt | grep 'ftp' > ar53_genbank_r$VERSION.lst
+export VERSION=232
+cut -f20 assembly_summary_fungi_refseq_noheaders.txt | grep 'ftp' > fungal_refseq_r$VERSION.lst
+cut -f20 assembly_summary_fungi_genbank_noheaders.txt | grep 'ftp' > fungal_genbank_r$VERSION.lst
 ```
-
-### Download LPSN data.   
-[[Select Strains]]
-
-
-### Generate 7-rank NCBI taxonomy
-NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
-
-Using the taxdump.tar.gz, assembly_summary_refseq.txt and assembly_summary_genbank.txt downloaded previously:
-
-1. Run the ncbi_taxonomy.py script to create summary files of the NCBI taxonomy file:
-```
-mkdir standardised_taxonomy
-cd standardised_taxonomy
-gtdb_migration_tk parse_ncbi_taxonomy -t ../20190725/ --rb ../assembly_summary_bacteria_refseq.txt --ra ../assembly_summary_archaea_refseq.txt --gb ../assembly_summary_bacteria_genbank.txt --ga ../assembly_summary_archaea_genbank.txt -p ncbi_r202
-```
-
 
 ### Update FTP directory
 
 1. Remove deprecated genomes from FTP directory:
-**Because we run the rsync step individually for each genome present in the assembly summary file, we dont know which one have been remove. We need to write a script comparing the genome_dirs.tsv file form the previous release to the assembly summary file / *_r$VERSION.lst  To know which one to remove before starting rsync. **
-```
-gtdb_migration_tk clean_ftp --new_list_genomes assembly_summary_archaea_genbank_nolargeproject.txt,assembly_summary_archaea_refseq_nolargeproject.txt,assembly_summary_bacteria_genbank_nolargeproject.txt,assembly_summary_bacteria_refseq_nolargeproject.txt --ftp_genome_dir_file /srv/db/gtdb/metadata/release207/ncbi/genome_dirs_ftp.tsv --report_dir report_clean_ftp/ --taxonomy_file standardised_taxonomy/ncbi_r213_standardized.tsv
-```
+This is the first download of fungal genomes, it has to ben done next cycle
 
 2. Run the rsync command for each of them
 ```
-cd /srv/db/ncbi/new_ftp_structure/
-mkdir r213_logs
-cat /srv/db/gtdb/metadata/release<release_number>/ncbi/taxonomy/bac120_genbank_r<release_number>.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
+cd /srv/db/ncbi/new_ftp_structure_fungal/
+mkdir r232_logs
+cat /srv/db/gtdb_fungal/metadata/release<release_number>/ncbi/taxonomy/fungal_genbank_r<release_number>.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure_fungal/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' r232_logs/fungal_gbk.log
 ```
+
+
+WE ARE HERE
+
 
 ### Copy from NCBI Folder to GTDB Folder
 
