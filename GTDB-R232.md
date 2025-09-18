@@ -1,0 +1,16 @@
+I had to manually create a md5sum.txt for GCA_0354320051 as it was missing in R226
+
+We had to manually delete GCA_964261755.1 as it wasnt a proper Genome Assembly
+
+Calling Tigrfam:
+[2025-09-18 06:16:45] WARNING: Skipping /tmp/tmprgd5x2xo/GCA_046042695.1_protein.faa because it is empty
+[2025-09-18 06:16:45] WARNING  Skipping /tmp/tmprgd5x2xo/GCA_046042695.1_protein.faa because it is empty                                                                                           marker_manager.py:508
+[2025-09-18 06:35:27] WARNING: Skipping /tmp/tmpp234pkaq/GCA_000722035.1_protein.faa because it is empty
+[2025-09-18 06:35:27] WARNING  Skipping /tmp/tmpp234pkaq/GCA_000722035.1_protein.faa because it is empty                                                                                           marker_manager.py:508
+[2025-09-18 06:52:29] WARNING: Skipping /tmp/tmpa1kniyqg/GCA_000722025.1_protein.faa because it is empty
+[2025-09-18 06:52:29] WARNING  Skipping /tmp/tmpa1kniyqg/GCA_000722025.1_protein.faa because it is empty                                                                                           marker_manager.py:508
+[2025-09-18 08:32:04] WARNING: Skipping /tmp/tmpujr9wbxr/GCA_000722095.1_protein.faa because it is empty
+[2025-09-18 08:32:04] WARNING  Skipping /tmp/tmpujr9wbxr/GCA_000722095.1_protein.faa because it is empty                                                                                           marker_manager.py:508
+[2025-09-18 09:38:51] WARNING: Skipping /tmp/tmpx01dcrrr/GCA_002870245.1_protein.faa because it is empty
+[2025-09-18 09:38:51] WARNING  Skipping /tmp/tmpx01dcrrr/GCA_002870245.1_protein.faa because it is empty                                                                                           marker_manager.py:508
+Finished processing 33528 of 33533 (99.99%) items.
