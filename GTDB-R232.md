@@ -1,6 +1,6 @@
 I had to manually create a md5sum.txt for GCA_0354320051 as it was missing in R226
 
-We had to manually delete GCA_964261755.1 as it wasnt a proper Genome Assembly
+We had to manually delete GCA_964261755.1,GCA_965643355.1 as they were not a proper Genome Assembly more like all the bins in the same file for multiple MAGS.
 
 `Calling Tigrfam:`
 `[2025-09-18 06:16:45] WARNING: Skipping /tmp/tmprgd5x2xo/GCA_046042695.1_protein.faa because it is empty`
