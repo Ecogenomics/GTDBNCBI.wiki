@@ -36,16 +36,20 @@ The species clustering relies on a number of data files providing nomenclatural 
 - `assembly_summary_genbank.txt`: located in `./metadata/release<cur>/ncbi/taxonomy`
 - `gtdb_r<prev>_metadata.tsv`: created by uncompressing and concatenating the `ar53_metadata_r<prev>.tar.gz` and `bac120_metadata_r<prev>.tar.gz` files and removing the redundant header line
 
+### Updating species clustering configuration files
+
+The `gtdb_inputs.toml` file should be copied from the previous release and updated to indicate the current `release` and `root_dir`. In addition, all `data_files` must be updated to properly indicate current and previous release versions and the date of the `lpsn_gss_file` and `ltp_taxonomy_file` files updated as required.
+
 ### Establishing GTDB species clusters
 
 Species clusters are updated by running all the commands beginning with a `u` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). This workflow should be performed in the directory `/srv/db/gtdb/metadata/release<cur>/representatives/sp_cluster_update` as follows:
 
 1. **u_new_genomes**: identify new and updated genomes in current GTDB release
-    - `gtdb_species_clusters u_new_genomes gtdb_r<prev>_metadata.tsv gtdb_r<cur>_metadata.tsv gtdb_r<cur>_genome_paths.tsv assembly_summary_genbank.txt 1_u_new_genomes`
+    - `gtdb_species_clusters u_new_genomes gtdb_inputs.toml`
     - good sanity checks are to ensure the number of lost GTDB representatives and genomes without GTDB metadata as indicated in the log file are both low (say, <50) and that the number of new genomes corresponds to expectations
 2. **u_qc_genomes**: quality check new and updated genomes
-    - `gtdb_species_clusters u_qc_genomes gtdb_r<prev>_metadata.tsv gtdb_r<cur>_metadata.tsv assembly_summary_genbank.txt gtdb_r<cur>_domain_report.tsv ../ledgers/gtdb_type_strains.tsv ../ledgers/qc_exceptions.tsv ../ledgers/ncbi_env_bioprojects.tsv 2_u_qc_genomes`
-    - the ledgers are stored on OneDrive in the `ledgers` directory; files should be copied from the previous release (e.g. r207) to a new directory (e.g. r214); ledger entries must be copied into a TSV files for processing by the GTDB Species Cluster Toolkit (note that some ledgers have 2 sheets!)
+    - `gtdb_species_clusters u_qc_genomes gtdb_inputs.toml`
+    - the ledgers are stored on OneDrive in the `ledgers` directory; files should be copied from the previous release (e.g. r226) to a new directory (e.g. r232); ledger entries must be copied into a TSV files for processing by the GTDB Species Cluster Toolkit (note that some ledgers have 2 sheets!)
     - the log file will report any cases where the GTDB domain report, GTDB taxonomy, and NCBI taxonomy disagree. It is critical that the GTDB taxonomy indicate the correct domain as this will be used to determine which domain level tree the genome belongs in. If there is uncertainty the genome should be added to the qc_exceptions ledger and the `Include` field for the genome set to FALSE.
 3. **u_gtdbtk**: perform initial classification of new and updated genomes using GTDB-Tk
     - `gtdb_species_clusters u_gtdbtk -c 64 ./1_u_new_genomes/genomes_new_updated.tsv ./2_u_qc_genomes/qc_passed.tsv 3_u_gtdbtk`
