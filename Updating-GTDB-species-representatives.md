@@ -15,8 +15,8 @@ The tree from the prior release should be manually inspected and any genomes on 
 ### Naming convention
 
 This document uses the following two placeholders to indicate the name of paths and files:
-- `<cur>`: indicates the current release number, e.g. 214
-- `<prev>`: indicates the previous release number, e.g. 207
+- `<cur>`: indicates the current release number, e.g. 232
+- `<prev>`: indicates the previous release number, e.g. 226
 
 ### Updating GTDB CLI to new DB and pulling DB data
 
@@ -30,11 +30,9 @@ Once updated, the following TSV files can be generated using the GTDB CLI:
 - `gtdb power genome_paths --output gtdb_r<cur>_genome_paths.tsv`
 - `gtdb power domain_report --output gtdb_r<cur>_domain_report.tsv`
 
-### Data files required for species clustering
+### Metadata file required for species clustering
 
-The species clustering relies on a number of data files providing nomenclatural information or metadata about genome assemblies:
-- `assembly_summary_genbank.txt`: located in `./metadata/release<cur>/ncbi/taxonomy`
-- `gtdb_r<prev>_metadata.tsv`: created by uncompressing and concatenating the `ar53_metadata_r<prev>.tar.gz` and `bac120_metadata_r<prev>.tar.gz` files and removing the redundant header line
+The species clustering relies on nomenclatural information and metadata for genome in the previous release. This should be in a file named `gtdb_r<prev>_metadata.tsv` which is created by uncompressing and concatenating the `ar53_metadata_r<prev>.tar.gz` and `bac120_metadata_r<prev>.tar.gz` files provided with each GTDB release and removing the redundant header line.
 
 ### Updating species clustering configuration files
 
