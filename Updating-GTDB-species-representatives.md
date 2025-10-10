@@ -8,6 +8,11 @@ GTDB currently uses a ledger system (set of files) to indicate exceptions that w
 - ledgers are filled out as accurately as possible using _data available at the time_. This means that ledger entries may become invalid as external data changes. For example, a genome is added to the `ncbi_untrustworth_sp_assignment` ledger, but the species assignment of this genomes is later updated at NCBI. Ledgers should be inspected before each release to ensure they are still valid, but in practice this can be challenging given limited resources and the manual nature of verifying the correctness of ledger entries.
 - ledgers effectively change the interpretation of data as it standard in the GTDB and this isn't reflected on the GTDB website. For example, the `ncbi_env_bioprojects` ledger indicates NCBI BioProjects where all genomes should be considered MAGs. However, the data in this ledger is never propagated to the GTDB database and is not reflected on the GTDB website.
 
+
+### Updating the GTDB Ledgers
+
+The ledgers are stored on OneDrive in the `ledgers` directory. Ledger files should be copied from the previous release (e.g. `ledgers/r226`) to a new directory (e.g. `ledgers/r232`) and updated as required. These ledger files must also be copied into TSV files for processing by the GTDB Species Cluster Toolkit (note that some ledgers have 2 sheets!). These should be placed in the `metadata/<release>/representatives/ledgers` directory.
+
 ### Identifying "long-branch" genomes
 
 The tree from the prior release should be manually inspected and any genomes on excessively long branches that represent clear issues should be added to the `qc_expections` ledger with the `Include` field set to `FALSE`.
@@ -34,7 +39,7 @@ Once updated, the following TSV files can be generated using the GTDB CLI:
 
 The species clustering relies on nomenclatural information and metadata for genome in the previous release. This should be in a file named `gtdb_r<prev>_metadata.tsv` which is created by uncompressing and concatenating the `ar53_metadata_r<prev>.tar.gz` and `bac120_metadata_r<prev>.tar.gz` files provided with each GTDB release and removing the redundant header line.
 
-### Updating species clustering configuration files
+### Updating species clustering configuration file
 
 The `gtdb_inputs.toml` file should be copied from the previous release and updated to indicate the current `release` and `root_dir`. In addition, all `data_files` must be updated to properly indicate current and previous release versions and the date of the `lpsn_gss_file` and `ltp_taxonomy_file` files updated as required.
 
@@ -47,13 +52,12 @@ Species clusters are updated by running all the commands beginning with a `u` in
     - good sanity checks are to ensure the number of lost GTDB representatives and genomes without GTDB metadata as indicated in the log file are both low (say, <50) and that the number of new genomes corresponds to expectations
 2. **u_qc_genomes**: quality check new and updated genomes
     - `gtdb_species_clusters u_qc_genomes gtdb_inputs.toml`
-    - the ledgers are stored on OneDrive in the `ledgers` directory; files should be copied from the previous release (e.g. r226) to a new directory (e.g. r232); ledger entries must be copied into a TSV files for processing by the GTDB Species Cluster Toolkit (note that some ledgers have 2 sheets!)
     - the log file will report any cases where the GTDB domain report, GTDB taxonomy, and NCBI taxonomy disagree. It is critical that the GTDB taxonomy indicate the correct domain as this will be used to determine which domain level tree the genome belongs in. If there is uncertainty the genome should be added to the qc_exceptions ledger and the `Include` field for the genome set to FALSE.
 3. **u_gtdbtk**: perform initial classification of new and updated genomes using GTDB-Tk
-    - `gtdb_species_clusters u_gtdbtk -c 64 ./1_u_new_genomes/genomes_new_updated.tsv ./2_u_qc_genomes/qc_passed.tsv 3_u_gtdbtk`
-    - **ToDo:** this step is extremely resource intensive and takes a couple days to run even running batches in parallel across several servers. Perhaps a prefiltering step should be done that uses Mash and FastANI to identify genomes that belong to existing GTDB species clusters (Note: Pierre is currently implementing this approach into GTDB-Tk). In addition, or alternatively, perhaps genomes from common species (e.g. E. coli) can just be skipped in some way though in R207 <20% of new genomes were to highly sampled species (defined as having >1000 genomes) and >60% had no NCBI species assignment.
-    - **Recommendation:** until this step can be made less resource intensive I suggest running it across multiple servers so it takes only a day or two to complete
-    - GTDB-Tk results are used as the initial GTDB assignment for new genomes. This helps with manual curation since the majority of new genomes now have correct GTDB classifications. GTDB-Tk must be using reference data from the last GTDB release (e.g. R202 for the R207 update).
+    - `gtdb_species_clusters u_gtdbtk gtdb_inputs.toml`
+    - **Note:** this step is resource intensive and takes a couple days to run even running batches in parallel across several servers.
+    - **Recommendation:** recommend running this step across multiple servers so it takes only a day or two to complete
+    - GTDB-Tk results are used as the initial GTDB assignment for new genomes. This helps with manual curation since the majority of new genomes now have correct GTDB classifications. GTDB-Tk must be using reference data from the last GTDB release (e.g. R226 for the R232 update).
 4. **u_lpsn_rna_types**: identify type genomes based on type 16S rRNA sequences indicated at LPSN
     - `gtdb_species_clusters u_lpsn_rna_types processed_lpsn_data.tsv gtdb_r<cur>_metadata.tsv gtdb_r<cur>_genome_paths.tsv ./2_u_qc_genomes/qc_passed.tsv assembly_summary_genbank.txt ../ledgers/gtdb_type_strains.tsv ../ledgers/gtdb_untrustworthy_type_genomes.tsv 4_u_lpsn_rna_types -c 40`
     - the `processed_lpsn_data.tsv` file should be a symlink to the `lpsn/lpsn_<date>/parse_html/all_ranks/full_parsing_parsed.tsv` file
