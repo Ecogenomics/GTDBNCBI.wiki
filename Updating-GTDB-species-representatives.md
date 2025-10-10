@@ -54,7 +54,7 @@ Species clusters are updated by running all the commands beginning with a `u` in
     - `gtdb_species_clusters u_qc_genomes gtdb_inputs.toml`
     - the log file will report any cases where the GTDB domain report, GTDB taxonomy, and NCBI taxonomy disagree. It is critical that the GTDB taxonomy indicate the correct domain as this will be used to determine which domain level tree the genome belongs in. If there is uncertainty the genome should be added to the qc_exceptions ledger and the `Include` field for the genome set to FALSE.
 3. **u_gtdbtk**: perform initial classification of new and updated genomes using GTDB-Tk
-    - `gtdb_species_clusters u_gtdbtk gtdb_inputs.toml`
+    - `gtdb_species_clusters u_gtdbtk gtdb_inputs.toml -c 64`
     - **Note:** this step is resource intensive and takes a couple days to run even running batches in parallel across several servers.
     - **Recommendation:** recommend running this step across multiple servers so it takes only a day or two to complete
     - GTDB-Tk results are used as the initial GTDB assignment for new genomes. This helps with manual curation since the majority of new genomes now have correct GTDB classifications. GTDB-Tk must be using reference data from the last GTDB release (e.g. R226 for the R232 update).
