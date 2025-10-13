@@ -59,8 +59,7 @@ Species clusters are updated by running all the commands beginning with a `u` in
     - **Recommendation:** recommend running this step across multiple servers so it takes only a day or two to complete
     - GTDB-Tk results are used as the initial GTDB assignment for new genomes. This helps with manual curation since the majority of new genomes now have correct GTDB classifications. GTDB-Tk must be using reference data from the last GTDB release (e.g. R226 for the R232 update).
 4. **u_lpsn_rna_types**: identify type genomes based on type 16S rRNA sequences indicated at LPSN
-    - `gtdb_species_clusters u_lpsn_rna_types processed_lpsn_data.tsv gtdb_r<cur>_metadata.tsv gtdb_r<cur>_genome_paths.tsv ./2_u_qc_genomes/qc_passed.tsv assembly_summary_genbank.txt ../ledgers/gtdb_type_strains.tsv ../ledgers/gtdb_untrustworthy_type_genomes.tsv 4_u_lpsn_rna_types -c 40`
-    - the `processed_lpsn_data.tsv` file should be a symlink to the `lpsn/lpsn_<date>/parse_html/all_ranks/full_parsing_parsed.tsv` file
+    - `gtdb_species_clusters u_lpsn_rna_types gtdb_inputs.toml -c 64`
    - genomes in the output table `lpsn_ssu_type_genomes.tsv` where the `Is GTDB type genomes` is FALSE should be added to the `gtdb_type_strains` ledger (both on OneDrive and in the ../ledgers directory) unless there is conflicting evidence suggesting the genome is not in fact the type strain of the species despite having a type 16S sequence. I recommend re-running this command to verify there are no missing type genomes (or that any exceptions are understood).
 5. **u_resolve_types**: resolve cases where a species has multiple genomes assembled from the type strain
     - `gtdb_species_clusters u_resolve_types gtdb_r<cur>_metadata.tsv gtdb_r<cur>_genome_paths.tsv ./2_u_qc_genomes/qc_passed.tsv assembly_summary_genbank.txt ltp_<date>_taxonomy.tsv ../ledgers/gtdb_type_strains.tsv ../ledgers/gtdb_untrustworthy_type_genomes.tsv ../ledgers/ncbi_env_bioprojects.tsv 5_u_resolve_types -c 40`
