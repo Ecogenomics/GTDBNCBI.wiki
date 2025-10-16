@@ -41,7 +41,7 @@ The species clustering relies on nomenclatural information and metadata for geno
 
 ### Updating species clustering configuration file
 
-The `gtdb_inputs.toml` file should be copied from the previous release and updated to indicate the current `release` and `root_dir`. In addition, all `data_files` must be updated to properly indicate current and previous release versions and the date of the `lpsn_gss_file` and `ltp_taxonomy_file` files updated as required. The Living Tree Project ([LTP](https://imedea.uib-csic.es/mmg/ltp/)) taxonomy file and output directory name also need to be updated is a new LTP version has been run across the GTDB genomes.
+The `gtdb_inputs.toml` file should be copied from the previous release and updated to indicate the current `release` and `root_dir`. In addition, all `data_files` must be updated to properly indicate current and previous release versions and the date of the `lpsn_gss_file` and `ltp_taxonomy_file` files updated as required. The Living Tree Project ([LTP](https://imedea.uib-csic.es/mmg/ltp/)) taxonomy file and output directory name also need to be updated is a new LTP version has been run across the GTDB genomes (see: [Generate Ribsomal Metadata](https://github.com/Ecogenomics/GTDBNCBI/wiki/Generate-Ribosomal-Metadata)).
 
 ### Establishing GTDB species clusters
 
