@@ -17,7 +17,7 @@ Identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes aga
   * check if a new version of [LTP](https://imedea.uib-csic.es/mmg/ltp/#LTP) has been released. If so, download this and update the rna_ltp.py script to point to the new LTP data and to store results in a new directory (i.e., currently rna_ltp_132).
   * need to run for 16S
 
-_Current LTP version: 08_2023_\
+_Current LTP version: 10_2024_\
 _Current SSU version: 138.2_
 
 ````
