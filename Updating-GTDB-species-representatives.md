@@ -76,7 +76,7 @@ Species clusters are updated by running all the commands beginning with a `u` in
     - multiple reassignment warnings (e.g. `Representative G000297375 was reassigned multiple times`) can generally be ignored. These are reported as warnings to allow for a quick inspection and to ensure that this remains an unusual case. The most common situation is for the second reassignment to be due to nomenclatural priority which should always trump any other reason for a reassignment.
     - other warnings should be investigated, but generally indicate challenging situations which are resolved adequately 
 8. **u_sel_reps**: select representatives for all named species at NCBI
-    - `gtdb_species_clusters u_sel_reps gtdb_inputs.toml -c 40`
+    - `gtdb_species_clusters u_sel_reps gtdb_inputs.toml -c 96`
     - warnings should be investigated, but generally indicate challenging situations which are resolved adequately. The most common warning is regarding multiple species clusters with the same name (e.g. `s__Pseudarthrobacter sulfonivorans is represented by both [('G001484605', False)] and [('G014712225', True)]`). These are reported so these species can be sanity checked at the end of the species clustering workflow, but should ultimately be resolved correctly. This situation occurs since at this stage in the pipeline species clusters do not have finalized names so any new introduction of type material can result in the duplicate use of names.
     - this method currently hard codes the fact that Shigella species are considered synonyms of E. coli in GTDB as of release R207 (this should be moved to a ledger)
 9. **u_cluster_named_reps**: cluster genomes to selected GTDB representatives
