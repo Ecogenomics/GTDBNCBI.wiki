@@ -87,16 +87,15 @@ Species clusters are updated by running all the commands beginning with a `u` in
     - `gtdb_species_clusters u_cluster_de_novo gtdb_inputs.toml -c 96`
     - no warnings are expected
 11. **u_cluster_stats**: summary statistics indicating changes to GTDB species cluster membership
-    - `gtdb_species_clusters u_cluster_stats ./10_u_cluster_de_novo/gtdb_clusters_de_novo.tsv gtdb_r<prev>_metadata.tsv gtdb_r<cur>_metadata.tsv ./2_u_qc_genomes/qc_passed.tsv assembly_summary_genbank.txt ./5_u_resolve_types/untrustworthy_type_material.tsv ../ledgers/gtdb_type_strains.tsv ../ledgers/ncbi_env_bioprojects.tsv 11_u_cluster_stats`
+    - `gtdb_species_clusters u_cluster_stats gtdb_inputs.toml`
     - the logging output should be consulted to verify that few genomes have migrated between species clusters (<1%) and that few species representatives have been changed (<5%), lost (<5%), or merged (<1%). It is critical that genomes do not "bounce" between different species clusters with each GTDB release and that the GTDB representatives genomes are largely stable (though, not 100% stable since we replace representatives when suitably higher quality genomes become available). If these values are high it may indicate an issue with the workflow or some major change to the set of genomes at NCBI which needs to be investigated.
 12. **u_ncbi_erroneous**: identify genomes with erroneous NCBI species assignments under the GTDB
-    - `gtdb_species_clusters u_ncbi_erroneous ./10_u_cluster_de_novo/gtdb_clusters_de_novo.tsv gtdb_r<cur>_metadata.tsv gtdb_r<cur>_genome_paths.tsv ./2_u_qc_genomes/qc_passed.tsv assembly_summary_genbank.txt ./5_u_resolve_types/untrustworthy_type_material.tsv ../ledgers/gtdb_type_strains.tsv ../ledgers/ncbi_untrustworthy_sp_assignments.tsv ../ledgers/ncbi_env_bioprojects.tsv 12_u_ncbi_erroneous`
+    - `gtdb_species_clusters u_ncbi_erroneous gtdb_inputs.toml`
     - an unrecoverable error will be produced whenever there are multiple effective type strain genomes from the same species in multiple species clusters. In these cases, it is unclear which cluster represents the actual species and thus how erroneous NCBI classifications should be established. These should all be species that couldn't be resolved by `u_resolve_types` and thus appear in the `unresolved_type_strain_genomes.tsv` file. These cases need to be resolved at this time by adding all offending genomes to the `ncbi_untrustworthy_sp_assignments` ledger as these genomes represent multiple species making the NCBI assignment to a single species untrustworthy.
     - a large number of genomes are identified as misclassified at NCBI as the GTDB and NCBI have different species delineating criteria:
-      - R207: 19,880 genomes from 1,738 species
-      - R214: 25,736 genomes from 2,096 species
       - R220: 35,820 genomes from 2,534 species
       - R226: 43,417 genomes from 3,016 species
+      - R232: 
 13. **u_synonyms**: determine synonyms for validly or effectively published species
     - `gtdb_species_clusters u_synonyms ./10_u_cluster_de_novo/gtdb_clusters_de_novo.tsv gtdb_r<cur>_metadata.tsv ./2_u_qc_genomes/qc_passed.tsv ./12_u_ncbi_erroneous/ncbi_misclassified_sp.gtdb_clustering.tsv assembly_summary_genbank.txt ./5_u_resolve_types/untrustworthy_type_material.tsv ./9_u_cluster_named_reps/ani_af_nonrep_vs_rep.pkl ../ledgers/gtdb_type_strains.tsv ../ledgers/species_priority.tsv ../ledgers/genus_priority.tsv ../ledgers/ncbi_untrustworthy_sp_assignments.tsv ../ledgers/ncbi_env_bioprojects.tsv lpsn_gss_<date>.csv 13_u_synonyms`
     - no warnings are expected
