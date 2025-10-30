@@ -10,6 +10,7 @@ The `u_cluster_de_novo` method of the [GTDB Species Cluster Toolkit](https://git
 Two bacterial reference trees are inferred with FastTree as follows:
   * Bacterial 120 (bac120) marker set:
     * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_bac.lst --guaranteed_batchfile gtdb_reps_bac.lst --marker_set_ids 1 --output ./msa --no_tree --individual --prefix gtdb_r<cur>_bac120```
+    * Witchi Chi2 filtering: ```witchi prune --file ../msa/gtdb_r232_ar53_concatenated.faa --num_workers_chisq 8 --num_workers_permute 8 --pruning_algorithm quartic --top_n 100 --touchdown --max_residue_pruned 100000```
     * Tree inference: ```FastTreeMP -nosupport -wag -log gtdb_r<cur>_bac120_fasttree.log ./msa/gtdb_r<cur>_bac120_concatenated.faa > gtdb_r<cur>_bac120_fasttree.tree 2> gtdb_r<cur>_bac120_fasttree.out```
     * Non-parametric bootstraps are calculated with the GenomeTreeTk. GTDB R214 required ~75 GB per bac120 bootstrap tree so it is possible to do 6 trees at a time on a 500 GB machine (e.g. Page). It is possible and recommended to calculate bootstrap trees across several machines. The code is smart enough to skip to the next replicate if intermediate files for a given replicate already exist (required genometreetk >=0.1.8). Bootstraps *must* be done with the WAG model and *without* the GAMMA model. For GenomeTreeTk v0.1.8 the command is as followed, but be warned older version of GenomeTreeTk are loaded on some machines: ```genometreetk bootstrap gtdb_r<cur>_bac120_fasttree.tree ./msa/gtdb_r<cur>_bac120_concatenated.faa bootstraps -c 6```
 
@@ -21,6 +22,7 @@ Two bacterial reference trees are inferred with FastTree as follows:
 Three archaeal reference trees are inferred with IQ-Tree using initial guide trees inferred with FastTree as follows:
   * Archaeal 122 (ar122) marker set:
     * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 2 --output ./msa --no_tree --individual --prefix gtdb_r<cur>_ar122```
+    * Witchi Chi2 filtering: ```witchi prune --file ../msa/gtdb_r232_ar53_concatenated.faa --num_workers_chisq 8 --num_workers_permute 8 --pruning_algorithm quartic --top_n 100 --touchdown --max_residue_pruned 100000```
     * Guide Tree inference: ```FastTreeMP -nosupport -wag -gamma -log gtdb_r<cur>_ar122_fasttree.log ./msa/gtdb_r<cur>_ar122_concatenated.faa > gtdb_r<cur>_ar122_fasttree.tree 2> gtdb_r<cur>_ar122_fasttree.out```
     * Infer IQ-Tree (required 24 hours with 96 CPUs for R207): ```iqtree -nt 64 -s ./msa/gtdb_r<cur>_ar122_concatenated.faa -m LG+C10+F+G -ft gtdb_r<cur>_ar122_fasttree.tree -pre gtdb_r<cur>_ar122_iqtree```
       * Chris recommended moving from C10 to at least C20
