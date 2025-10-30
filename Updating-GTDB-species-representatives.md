@@ -144,9 +144,9 @@ Manual curation is performed after updating the GTDB species clusters. The follo
 * trees produced by `14_u_curation_trees` in the directory `ncbi_new_taxa_trees`
 * bacterial and archaeal [snapshot trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release) and associated files: `gtdb_<release>_bac120.decorated.tree`, `gtdb_<release>_bac120.decorated.tree-table`, `gtdb_<release>_bac120.decorated.tree-summary`, `gtdb_<release>_bac120.decorated.tree-taxonomy`
 * results of `phylorank outliers` in the directory `phylorank_outliers`
-* ARB database and filter file: `gtdb_r202_bac120_arb_metadata.txt`, `gtdb_r202_bac120_arb_filter.ift`
+* ARB database and filter file, e.g.: `gtdb_r202_bac120_arb_metadata.txt`, `gtdb_r202_bac120_arb_filter.ift`
 
-Analogous data needs to be put together for Archaea. Inferring the archaea tree typically takes much longer since we use `iqtree` instead of `fasttree`. Trees with alternative marker sets (e.g., rp2) also need to be put together, but these are far less critical than the bac120 and ar122 trees since these are the primary trees used for curation.
+Analogous data needs to be put together for Archaea. Inferring the archaea tree typically takes much longer since we use `iqtree` instead of `fasttree`. Trees with alternative marker sets (e.g., rp2) also need to be put together, but these are far less critical than the bac120 and ar53 trees since these are the primary trees used for curation.
 
 ### Post-manual curation validation of species clusters
 Any ledgers updated as part of manual curation should be updated a given the name `<ledger>.post_curation.tsv` (e.g. `gtdb_type_strains.post_curation.tsv`) and used during this final validation. Ultimately, the final GTDB taxonomy for a release
