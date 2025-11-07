@@ -7,6 +7,8 @@ Trees should be placed in:
 
 The `u_cluster_de_novo` method of the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters) creates the files `gtdb_reps_bac.lst` and `gtdb_reps_ar.lst` which list the NCBI accession numbers for all GTDB bacterial and archaeal reference genomes. 
 
+Updates: starting with R232 WitChi is used to filter both the bac120 and ar53 MSA. Filtering is performed by first applying WitChi in `touchdown` mode, followed by removal of columns with large number of gaps or high/low AA conservation, and finally random subsampling to obtain a MSA of ~5,000 AA.
+
 Two bacterial reference trees are inferred with FastTree as follows:
   * Bacterial 120 (bac120) marker set:
     * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_bac.lst --guaranteed_batchfile gtdb_reps_bac.lst --marker_set_ids 1 --output ./msa --no_tree --individual --prefix gtdb_r<cur>_bac120```
@@ -20,19 +22,19 @@ Two bacterial reference trees are inferred with FastTree as follows:
   
 
 Three archaeal reference trees are inferred with IQ-Tree using initial guide trees inferred with FastTree as follows:
-  * Archaeal 122 (ar122) marker set:
-    * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 2 --output ./msa --no_tree --individual --prefix gtdb_r<cur>_ar122```
-    * Witchi Chi2 filtering: ```witchi prune --file ../msa/gtdb_r232_ar53_concatenated.faa --num_workers_chisq 8 --num_workers_permute 8 --pruning_algorithm quartic --top_n 100 --touchdown --max_residue_pruned 100000```
+  * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
+    * MSA: ```gtdb -t 40 tree create --genome_batchfile ../gtdb_reps_ar.lst --guaranteed_batchfile ../gtdb_reps_ar.lst --marker_set_ids 19 --output . --no_tree --prefix gtdb_r232_ar53_full --no_trim```
+    * Witchi Chi2 filtering: ```witchi prune --file ../msa/gtdb_r<cur>_ar53_concatenated.faa --num_workers_chisq 4 --num_workers_permute 4 --pruning_algorithm quartic --top_n 135 --touchdown --max_residue_pruned 100000```
+    * Filtering of gappy and high/low AA conserved columns: ```TBD``` 
     * Guide Tree inference: ```FastTreeMP -nosupport -wag -gamma -log gtdb_r<cur>_ar122_fasttree.log ./msa/gtdb_r<cur>_ar122_concatenated.faa > gtdb_r<cur>_ar122_fasttree.tree 2> gtdb_r<cur>_ar122_fasttree.out```
     * Infer IQ-Tree (required 24 hours with 96 CPUs for R207): ```iqtree -nt 64 -s ./msa/gtdb_r<cur>_ar122_concatenated.faa -m LG+C10+F+G -ft gtdb_r<cur>_ar122_fasttree.tree -pre gtdb_r<cur>_ar122_iqtree```
       * Chris recommended moving from C10 to at least C20
     * Non-parametric bootstraps: ar53 IQ-Tree requires ~310 GB of memory for GTDB R214 which allows 1 tree to be inferred on a machine with 500 GB of memory. A simple script, `run_iqtree_bootstraps.py`, was used to infer the bootstrap trees. This script can currently be obtained from the previous GTDB release and needs to be customized for each release and reference tree. Bootstrap trees can be inferred across multiple servers and a simple `canary` file scheme is used to protect against processes on different servers working on the same bootstrap tree (not a guarantee, but highly unlikely). Ultimately, this script should be built into one of the toolkits. Once all bootstrap trees have been inferred, support values can be determined on the original tree with: 
       * ```genometreetk bootstrap gtdb_r<cur>_ar53_iqtree.treefile NONE . --boot_dir ./bootstrap_trees```
 
-  * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
-    * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 19 --output ./msa --custom_msa_filters --cols_per_gene 10000 --no_tree --individual --prefix gtdb_r<cur>_ar53```
-    * Tree inference with support values are computed in an analogous manner to the ar122 marker set.
-    * IQ-Tree inference took 32 hours and 315 GB of RAM for R214
+  * Archaeal 122 (ar122) marker set:
+    * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 2 --output ./msa --no_tree --individual --prefix gtdb_r<cur>_ar122```
+    * Tree inference with support values are computed in an analogous manner to the ar53 marker set.
 
   * Ribosomal protein set 2 (23 universal ribosomal proteins; modified from Rinke et al. 2013):
     * MSA: ```gtdb -t 16 tree create --genome_batchfile  gtdb_reps_ar.lst --marker_set_ids 11 --output ./msa --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r<cur>_ar_rp2```
