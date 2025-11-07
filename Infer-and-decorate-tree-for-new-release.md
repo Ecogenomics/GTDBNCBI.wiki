@@ -23,9 +23,9 @@ Two bacterial reference trees are inferred with FastTree as follows:
 
 Three archaeal reference trees are inferred with IQ-Tree using initial guide trees inferred with FastTree as follows:
   * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
-    * MSA: ```gtdb -t 40 tree create --genome_batchfile ../gtdb_reps_ar.lst --guaranteed_batchfile ../gtdb_reps_ar.lst --marker_set_ids 19 --output . --no_tree --prefix gtdb_r232_ar53_full --no_trim```
-    * Witchi Chi2 filtering: ```witchi prune --file ../msa/gtdb_r<cur>_ar53_concatenated.faa --num_workers_chisq 4 --num_workers_permute 4 --pruning_algorithm quartic --top_n 135 --touchdown --max_residue_pruned 100000```
-    * Filtering of gappy and high/low AA conserved columns: ```TBD``` 
+    * MSA: ```gtdb -t 40 tree create --genome_batchfile gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 19 --output msa --no_tree --prefix gtdb_r232_ar53_full --no_trim```
+    * Witchi Chi2 filtering: ```witchi prune --file ./msa/gtdb_r<cur>_ar53_concatenated.faa --num_workers_chisq 4 --num_workers_permute 4 --pruning_algorithm quartic --top_n 135 --touchdown --max_residue_pruned 100000```
+    * Filtering of gappy and high/low AA conserved columns: ```genometreetk msa_filter ./msa/gtdb_r232_ar53_full_markers_info.tsv ./witchi/gtdb_r232_ar53_full_concatenated_quartic_s135_touchdown_pruned.tsv ./witchi/gtdb_r232_ar53_full_concatenated_quartic_s135_touchdown_pruned.fasta filtered``` 
     * Guide Tree inference: ```FastTreeMP -nosupport -wag -gamma -log gtdb_r<cur>_ar122_fasttree.log ./msa/gtdb_r<cur>_ar122_concatenated.faa > gtdb_r<cur>_ar122_fasttree.tree 2> gtdb_r<cur>_ar122_fasttree.out```
     * Infer IQ-Tree (required 24 hours with 96 CPUs for R207): ```iqtree -nt 64 -s ./msa/gtdb_r<cur>_ar122_concatenated.faa -m LG+C10+F+G -ft gtdb_r<cur>_ar122_fasttree.tree -pre gtdb_r<cur>_ar122_iqtree```
       * Chris recommended moving from C10 to at least C20
