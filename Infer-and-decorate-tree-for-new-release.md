@@ -21,7 +21,6 @@ Two bacterial reference trees are inferred with FastTree as follows:
     * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_bac.lst --marker_set_ids 11 --output ./msa_rp2 --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r<cur>_bac_rp2``` 
     * Tree inference and non-parametric bootstraps are calculated in an analogous manner to the bac120 marker set.
   
-
 Three archaeal reference trees are inferred with IQ-Tree using initial guide trees inferred with FastTree as follows:
   * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
     * MSA (./msa directory): ```gtdb -t 40 tree create --genome_batchfile gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 19 --output msa --no_tree --prefix gtdb_r232_ar53_full --no_trim```
@@ -32,7 +31,7 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
       * Chris recommended moving from C10 to at least C20
       * R232: required 303 GB and 127 hrs days (run on Howard)
     * Non-parametric bootstraps: ar53 IQ-Tree requires ~300 GB of memory for GTDB R232 which allows 1 tree to be inferred on a machine with 500 GB of memory. A simple script, `run_iqtree_bootstraps.py`, was used to infer the bootstrap trees. This script can currently be obtained from the previous GTDB release and needs to be customized for each release and reference tree. Bootstrap trees can be inferred across multiple servers and a simple `canary` file scheme is used to protect against processes on different servers working on the same bootstrap tree (not a guarantee, but highly unlikely). Ultimately, this script should be built into one of the toolkits. Once all bootstrap trees have been inferred, support values can be determined on the original tree with: 
-      * Bootstrap MSAs (./bootstraps/msa directory): ```genometreetk bootstrap --msa_only NONE ../filtered/filtered_msa.faa ./msa -c 50```
+      * ```genometreetk bootstrap ../snapshot/gtdb_r232_ar53_iqtree.treefile NONE bootstraps/trees -c 50```
 
   * Archaeal 122 (ar122) marker set:
     * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 2 --output ./msa --no_tree --individual --prefix gtdb_r<cur>_ar122```
