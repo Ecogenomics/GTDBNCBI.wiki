@@ -24,12 +24,13 @@ Two bacterial reference trees are inferred with FastTree as follows:
 
 Three archaeal reference trees are inferred with IQ-Tree using initial guide trees inferred with FastTree as follows:
   * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
-    * MSA: ```gtdb -t 40 tree create --genome_batchfile gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 19 --output msa --no_tree --prefix gtdb_r232_ar53_full --no_trim```
-    * Witchi Chi2 filtering: ```witchi prune --file ./msa/gtdb_r<cur>_ar53_concatenated.faa --num_workers_chisq 4 --num_workers_permute 4 --pruning_algorithm quartic --top_n 135 --touchdown --max_residue_pruned 100000```
-    * Filtering of gappy and high/low AA conserved columns: ```genometreetk msa_filter ./msa/gtdb_r232_ar53_full_markers_info.tsv ./witchi/gtdb_r232_ar53_full_concatenated_quartic_s135_touchdown_pruned.tsv ./witchi/gtdb_r232_ar53_full_concatenated_quartic_s135_touchdown_pruned.fasta filtered``` 
-    * Guide Tree inference: ```FastTreeMP -nosupport -wag -gamma -log gtdb_r<cur>_ar53_fasttree.log ./msa/gtdb_r<cur>_ar53_concatenated.faa > gtdb_r<cur>_ar53_fasttree.tree 2> gtdb_r<cur>_ar53_fasttree.out```
-    * Infer IQ-Tree (required 24 hours with 96 CPUs for R207): ```/usr/bin/time -v iqtree2 -nt 96 -s ../filtered/filtered_msa.faa -m LG+C10+F+G -ft gtdb_r<cur>_ar53_fasttree.tree -pre gtdb_r<cur>_ar53_iqtree```
+    * MSA (./msa directory): ```gtdb -t 40 tree create --genome_batchfile gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 19 --output msa --no_tree --prefix gtdb_r232_ar53_full --no_trim```
+    * Witchi Chi2 filtering (./witchi directory): ```witchi prune --file ./msa/gtdb_r<cur>_ar53_concatenated.faa --num_workers_chisq 4 --num_workers_permute 4 --pruning_algorithm quartic --top_n 135 --touchdown --max_residue_pruned 100000```
+    * Filtering of gappy and high/low AA conserved columns (./filtered directory): ```genometreetk msa_filter ./msa/gtdb_r232_ar53_full_markers_info.tsv ./witchi/gtdb_r232_ar53_full_concatenated_quartic_s135_touchdown_pruned.tsv ./witchi/gtdb_r232_ar53_full_concatenated_quartic_s135_touchdown_pruned.fasta filtered``` 
+    * Guide Tree inference (./snapshot directory): ```FastTreeMP -nosupport -wag -gamma -log gtdb_r<cur>_ar53_fasttree.log ../filtered/filtered_msa.faa > gtdb_r<cur>_ar53_fasttree.tree 2> gtdb_r<cur>_ar53_fasttree.out```
+    * Infer IQ-Tree (./snapshot directory): ```/usr/bin/time -v iqtree2 -nt 96 -s ../filtered/filtered_msa.faa -m LG+C10+F+G -ft gtdb_r<cur>_ar53_fasttree.tree -pre gtdb_r<cur>_ar53_iqtree```
       * Chris recommended moving from C10 to at least C20
+      * R232: required ~300 GB and ~5 days 
     * Non-parametric bootstraps: ar53 IQ-Tree requires ~300 GB of memory for GTDB R232 which allows 1 tree to be inferred on a machine with 500 GB of memory. A simple script, `run_iqtree_bootstraps.py`, was used to infer the bootstrap trees. This script can currently be obtained from the previous GTDB release and needs to be customized for each release and reference tree. Bootstrap trees can be inferred across multiple servers and a simple `canary` file scheme is used to protect against processes on different servers working on the same bootstrap tree (not a guarantee, but highly unlikely). Ultimately, this script should be built into one of the toolkits. Once all bootstrap trees have been inferred, support values can be determined on the original tree with: 
       * Bootstrap MSAs (./bootstraps/msa directory): ```genometreetk bootstrap --msa_only NONE ../filtered/filtered_msa.faa ./msa -c 50```
 
