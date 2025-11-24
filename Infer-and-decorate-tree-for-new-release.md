@@ -66,3 +66,6 @@ Trees can be decorated with [PhyloRank](https://github.com/dparks1134/PhyloRank)
 
 PhyloRank is used to calculated RED values, the RED plot, and RED scaled tree:
  * ```phylorank outliers gtdb_r<cur>_bac120.decorated.tree final_taxonomy.dummy_nodes.tsv phylorank_outliers --fmeasure_table gtdb_r<cur>_bac120.decorated.tree-table --highlight_polyphyly --dpi 300```
+
+Curomatic should be run to perform initial adjustments that reduce manual curation efforts:
+ * ```curomatic ...```
