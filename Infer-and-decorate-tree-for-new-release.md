@@ -19,7 +19,7 @@ Two bacterial reference trees are inferred with FastTree as follows:
     * Non-parametric bootstraps are calculated with the GenomeTreeTk. GTDB R214 required ~75 GB per bac120 bootstrap tree so it is possible to do 6 trees at a time on a 500 GB machine (e.g. Page). It is possible and recommended to calculate bootstrap trees across several machines. The code is smart enough to skip to the next replicate if intermediate files for a given replicate already exist (required genometreetk >=0.1.8). Bootstraps *must* be done with the WAG model and *without* the GAMMA model. For GenomeTreeTk v0.1.8 the command is as followed, but be warned older version of GenomeTreeTk are loaded on some machines: 
       * Bootstrap trees (./bootstrap directory):
         * ```export OMP_NUM_THREADS=8``` 
-        * ```genometreetk bootstrap gtdb_r<cur>_bac120_fasttree.tree ../filtered/filtered_msa.faa bootstraps --mp -c 5```
+        * ```genometreetk bootstrap gtdb_r<cur>_bac120_fasttree.tree ../filtered/filtered_msa.faa . --mp -c 5```
         * ```genometreetk bootstrap ../snapshot/gtdb_r232_bac120_fasttree.tree NONE . --boot_dir replicates```
 
   * Ribosomal protein set 2 (23 universal ribosomal proteins; modified from Rinke et al. 2013):
