@@ -69,4 +69,4 @@ PhyloRank is used to calculated RED values, the RED plot, and RED scaled tree:
 
 Curomatic should be run to perform initial adjustments that reduce manual curation efforts:
  * ```cut -f1,101,154 /srv/db/gtdb/metadata/<cur>/representatives/sp_cluster_update/gtdb_r<cur>_metadata.updated_reps.tsv > curatomatic_metadata.tsv```
- * ```python3 -m curatomatic --meta curatomatic_metadata.tsv ./phylorank_outliers/gtdb_r232_bac120.decorated.scaled.tree ./phylorank_outliers/gtdb_r232_bac120.decorated.dict curatomatic 2>&1 |tee curatomatic.out```
+ * ```python3 -m curatomatic --meta curatomatic_metadata.tsv ./phylorank_outliers/gtdb_r232_bac120.decorated.red_decorated.tree ./phylorank_outliers/gtdb_r232_bac120.decorated.dict curatomatic 2>&1 |tee curatomatic.out```
