@@ -154,7 +154,7 @@ should reflect any updates to ledgers.
 
 After manual curation, GTDB species names must be finalized and validated by running all the commands beginning with a `pmc` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). Validation results should be performed in the directory `/srv/projects/gtdb/<gtdb_release>/<domain>/post_curation/<date>` as follows:
 1. `gtdb_species_clusters pmc_manual_species taxonomy.pre_curation.tsv gtdb_r220_ar53_curation_scaled_20240326.tree 1_pmc_manual_species`
-    * `taxonomy.pre_curation.tsv` is the final pre-curation taxonomy file in `16_u_pmc_species_names_ar/final_taxonomy.tsv` or `16_u_pmc_species_names_bac/final_taxonomy.tsv`
+    * `taxonomy.pre_curation.tsv` is the final pre-curation taxonomy file in `16_u_pmc_species_names/ar/final_taxonomy.tsv` or `16_u_pmc_species_names/bac/final_taxonomy.tsv`
     * no errors or warnings are expected
 2. `gtdb_species_clusters pmc_replace_generic ./1_pmc_manual_species/manual_species_names.tsv gtdb_r220_ar53_curation_taxonomy_20240326.tsv 2_pmc_replace_generic`
     * no errors or warnings are expected
