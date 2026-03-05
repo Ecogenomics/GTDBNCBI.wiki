@@ -149,9 +149,6 @@ Manual curation is performed after updating the GTDB species clusters. The follo
 Analogous data needs to be put together for Archaea. Inferring the archaea tree typically takes much longer since we use `iqtree` instead of `fasttree`. Trees with alternative marker sets (e.g., rp2) also need to be put together, but these are far less critical than the bac120 and ar53 trees since these are the primary trees used for curation.
 
 ### Post-manual curation validation of species clusters
-Any ledgers updated as part of manual curation should be updated a given the name `<ledger>.post_curation.tsv` (e.g. `gtdb_type_strains.post_curation.tsv`) and used during this final validation. Ultimately, the final GTDB taxonomy for a release
-should reflect any updates to ledgers.
-
 After manual curation, GTDB species names must be finalized and validated by running all the commands beginning with a `pmc` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). Validation results should be performed in the directory `/srv/projects/gtdb/<gtdb_release>/<domain>/post_curation/<date>` as follows:
 1. `gtdb_species_clusters pmc_manual_species gtdb_inputs.toml Bacteria gtdb_r<release>_bac120-scaled-<date>.tree 1_pmc_manual_species`
     * no errors or warnings are expected
@@ -199,6 +196,8 @@ After manual curation, GTDB species names must be finalized and validated by run
 
 ### Updating of ledgers to reflect final taxonomy
 Any manually modified species names which are reported by the `pmc_manual_species` likely need to be added to an official ledger so these changes can be retained moving forward. The ledger are currently our only mechanism for ensuring a name persists between releases. Otherwise, names are always determined `de novo` based on NCBI assignments as, in general, we want the GTDB to reflect changing taxonomic opinion as reflected by changes at NCBI.
+
+Final ledgers should be copied to the GTDB OneDrive under GTDB/ledgers/<release>.
 
 ### Suggested improvements to GTDB species workflow
 - ideally all ledgers would be tables in the GTDB database and we would provide curators with a web interface to modify these ledgers
