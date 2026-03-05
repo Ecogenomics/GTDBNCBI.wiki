@@ -153,10 +153,9 @@ Any ledgers updated as part of manual curation should be updated a given the nam
 should reflect any updates to ledgers.
 
 After manual curation, GTDB species names must be finalized and validated by running all the commands beginning with a `pmc` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). Validation results should be performed in the directory `/srv/projects/gtdb/<gtdb_release>/<domain>/post_curation/<date>` as follows:
-1. `gtdb_species_clusters pmc_manual_species taxonomy.pre_curation.tsv gtdb_r220_ar53_curation_scaled_20240326.tree 1_pmc_manual_species`
-    * `taxonomy.pre_curation.tsv` is the final pre-curation taxonomy file in `16_u_pmc_species_names/ar/final_taxonomy.tsv` or `16_u_pmc_species_names/bac/final_taxonomy.tsv`
+1. `gtdb_species_clusters pmc_manual_species gtdb_inputs.toml Bacteria gtdb_r<release>_bac120-scaled-<date>.tree 1_pmc_manual_species`
     * no errors or warnings are expected
-2. `gtdb_species_clusters pmc_replace_generic ./1_pmc_manual_species/manual_species_names.tsv gtdb_r220_ar53_curation_taxonomy_20240326.tsv 2_pmc_replace_generic`
+2. `gtdb_species_clusters pmc_replace_generic ./1_pmc_manual_species/manual_species_names.tsv gtdb_r<release>_bac120_<date>.tsv 2_pmc_replace_generic`
     * no errors or warnings are expected
 3. `gtdb_species_clusters pmc_species_names gtdb_r220_ar53_curation_scaled_20240326.tree seqcode_table.tsv ./1_pmc_manual_species/manual_species_names.tsv ./2_pmc_replace_generic/taxonomy_updated_sp.tsv pmc_custom_species.tsv gtdb_clusters_de_novo.tsv gtdb_r214_metadata.tsv gtdb_r220_metadata.updated_reps.20231114.tsv qc_passed.tsv ncbi_misclassified_sp.gtdb_clustering.tsv assembly_summary_genbank.txt untrustworthy_type_material.tsv synonyms.tsv updated_species_reps.tsv ./ledgers/gtdb_type_strain.post_curation.tsv ./ledgers/species_classification.tsv ./ledgers/species_priority.tsv ./ledgers/genus_priority.tsv ./ledgers/specific_epithet_transfer_map_ar.tsv ./ledgers/ncbi_untrustworthy_sp_assignments.tsv ./ledgers/ncbi_env_bioprojects.tsv lpsn_gss_2023-09-12.csv 3_pmc_species_names`
     * going through the issues shown in ALLCAPS (e.g. INCONGRUENT_TYPE_STRAIN) has generally revealed issues
