@@ -157,8 +157,11 @@ After manual curation, GTDB species names must be finalized and validated by run
 3. `gtdb_species_clusters pmc_species_names gtdb_inputs.toml Bacteria gtdb_r<release>_bac120-scaled-<date>.tree ./1_pmc_manual_species/manual_species_names.tsv ./2_pmc_replace_generic/taxonomy_updated_sp.tsv pmc_custom_species.tsv 3_pmc_species_names`
     * going through warnings in ALLCAPS has generally revealed issues:
       * INCONGRUENT_TYPE_STRAIN: often identifies incorrectly modified specific names due to typos or use of inaccurate spellings at NCBI, or due to a species transfer between genera; these should be checked to ensure the species name in `final_taxonomy.tsv` is as desired and any names requiring a change added to `pmc_custom_species.tsv`
+      * INCONGRUENT_TYPE_SPECIES_GENERIC: these are generally acceptable and are legitimate transfer of type strains between genera
+      * ERRONEOUS_SUFFIX_TYPE_STRAIN: these may represent cases where the specific name of a type strain has erroneously been given an alphabetic suffix
     * any reported errors should be manually resolved by adding desired species name to `pmc_custom_species.tsv`
-    * I have also been manually resolving all `Finalized GTDB species name` warnings by adding cases to `pmc_custom_species.tsv` though this may not be necessary - more investigation is needed
+      * The `ERROR: Species name <name> assigned to at least 2 GTDB representatives` need to be resolved which should be done by consulting the `pmc_custom_species.tsv` file for the previous release and prior classifications for the problematic genomes. Generally, such cases require identifing a suitable alphabetic prefix for one of the genomes and adding this name to the `pmc_custom_species.tsv` file.
+    * I also manually inspect all `Finalized GTDB species name` warnings, but these are generally automatically resolved correctly
     * `specific_epithet_map.new_cases.tsv` should be sent to curation team (Masha) and results added to the `specific_epithet_transfer_map` ledger
     * the `Species classification ledger` warnings should also be brought to the attention of the curation team (Masha) to see if the species classification ledger for these cases is still valid
     * this step must be repeated with the updated `specific_epithet_transfer_map` ledger and after resolving of any issues identified in steps 4, 5, or 6
