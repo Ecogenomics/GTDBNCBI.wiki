@@ -155,6 +155,8 @@ After manual curation, GTDB species names must be finalized and validated by run
 2. `gtdb_species_clusters pmc_replace_generic ./1_pmc_manual_species/manual_species_names.tsv gtdb_r<release>_bac120_<date>.tsv 2_pmc_replace_generic`
     * no errors or warnings are expected
 3. `gtdb_species_clusters pmc_species_names gtdb_inputs.toml Bacteria gtdb_r<release>_bac120-scaled-<date>.tree ./1_pmc_manual_species/manual_species_names.tsv ./2_pmc_replace_generic/taxonomy_updated_sp.tsv pmc_custom_species.tsv 3_pmc_species_names`
+    * species names that needs to be manually adjusted should be specified in `pmc_custom_species.tsv`
+      * in general, it is a good idea to cross reference the `pmc_custom_species.tsv` file from the previous release when resolving issues and to see if there are any manual changes made in the previous release that need to be retained
     * going through warnings in ALLCAPS has generally revealed issues:
       * INCONGRUENT_TYPE_STRAIN: often identifies incorrectly modified specific names due to typos or use of inaccurate spellings at NCBI, or due to a species transfer between genera; these should be checked to ensure the species name in `final_taxonomy.tsv` is as desired and any names requiring a change added to `pmc_custom_species.tsv`
       * INCONGRUENT_TYPE_SPECIES_GENERIC: these are generally acceptable and are legitimate transfer of type strains between genera
