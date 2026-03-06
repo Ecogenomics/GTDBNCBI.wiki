@@ -161,7 +161,7 @@ After manual curation, GTDB species names must be finalized and validated by run
       * ERRONEOUS_SUFFIX_TYPE_STRAIN: these may represent cases where the specific name of a type strain has erroneously been given an alphabetic suffix
     * any reported errors should be manually resolved by adding desired species name to `pmc_custom_species.tsv`
       * The `ERROR: Species name <name> assigned to at least 2 GTDB representatives` need to be resolved which should be done by consulting the `pmc_custom_species.tsv` file for the previous release and prior classifications for the problematic genomes. Generally, such cases require identifing a suitable alphabetic prefix for one of the genomes and adding this name to the `pmc_custom_species.tsv` file.
-    * I also manually inspect all `Finalized GTDB species name` warnings, but these are generally automatically resolved correctly
+    * I also manually inspect all `Finalized GTDB species name` warnings as this generally results in identifying a few cases of genus transfers where the specific name should be given a suffix.
     * `specific_epithet_map.new_cases.tsv` should be sent to curation team (Masha) and results added to the `specific_epithet_transfer_map` ledger
     * the `Species classification ledger` warnings should also be brought to the attention of the curation team (Masha) to see if the species classification ledger for these cases is still valid
     * this step must be repeated with the updated `specific_epithet_transfer_map` ledger and after resolving of any issues identified in steps 4, 5, or 6
