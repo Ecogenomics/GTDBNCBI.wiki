@@ -168,7 +168,7 @@ After manual curation, GTDB species names must be finalized and validated by run
     * the `Species classification ledger` warnings should also be brought to the attention of the curation team (Masha) to see if the species classification ledger for these cases is still valid
     * this step must be repeated with the updated `specific_epithet_transfer_map` ledger and after resolving of any issues identified in steps 4, 5, or 6
     * the taxonomy is `finalized` once this step and steps 4, 5, or 6 pass without any reported errors or all such errors are considered acceptable
-4. `gtdb_species_clusters pmc_check_type_species gtdb_inputs.toml pmc_custom_species.tsv 4_pmc_check_type_species`
+4. `gtdb_species_clusters pmc_check_type_species gtdb_inputs.toml ./3_pmc_species_names/final_taxonomy.tsv ./1_pmc_manual_species/manual_species_names.tsv pmc_custom_species.tsv 4_pmc_check_type_species`
    * `amiguous_sp_priority.tsv` should be empty or any reported cases manually verified
    * `type_species_incongruencies.tsv` should be empty or any reported cases manually verified
    * TBD: the `species_classification.<date>.tsv` ledger should be considered to remove known cases of incongruence between GTDB and NCBI
