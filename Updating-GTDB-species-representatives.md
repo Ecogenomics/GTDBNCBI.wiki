@@ -177,7 +177,7 @@ After manual curation, GTDB species names must be finalized and validated by run
    * TBD: the `species_classification.<date>.tsv` ledger should be considered to remove known cases of incongruence between GTDB and NCBI
 6. Taxonomy should be verified by running:
     * `gtdb_validation_tk check_file ./3_pmc_species_names/final_taxonomy.tsv --include_species`
-    * `gtdb_validation_tk check_generic ./3_pmc_species_names/final_taxonomy.tsv gtdb_r220_metadata.updated_reps.20231114.tsv ./ledgers/species_classification.tsv NONE ./3_pmc_species_names/check_generic`
+    * `gtdb_validation_tk check_generic ./3_pmc_species_names/final_taxonomy.tsv gtdb_r<version>_metadata.updated_reps.tsv /srv/db/gtdb/metadata/release<version>/representatives/ledgers/species_classification.tsv NONE ./3_pmc_species_names/check_generic`
       * `unsupported_generic_names.tsv` indicates GTDB genera where it is unclear where the genus name originates from; ideally we would be able to account for all GTDB genera; however, perhaps there is too much historical issues (e.g. names changing at NCBI; changing GTDB rules) for this check to be useful
     * `gtdb_validation_tk check_specific ./3_pmc_species_names/final_taxonomy.tsv gtdb_r207_metadata.updated_reps.20211030.tsv ./ledgers/species_classification.tsv synonyms.tsv ./3_pmc_species_names/check_specific`
       * Ideally, `invalid_specific_names.tsv` should be empty or only have a few exceptions due to retired genomes at NCBI, but this is still a work in progress
