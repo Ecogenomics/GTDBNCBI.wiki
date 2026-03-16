@@ -139,6 +139,10 @@ A new metadata file with the updated GTDB species clustering should then be dump
 gtdb metadata export --format tab --output gtdb_r<cur>_metadata.updated_reps.<date>.tsv
 ```
 
+### Send initial files to external resources
+ - Use the GTDB Release Toolkit to create new protein (gtdb_proteins_aa_reps_r<#>.tar.gz) and nucleotide (gtdb_proteins_nt_reps_r226.tar.gz) files and send these to Ben Woodcroft so he can start updating the SingleM results for Sandpiper
+ - Send the species cluster file (gtdb_r<#>_species_clusters.tsv) file to Daan Speth so he can start updating GlobDB. WIP: Daan also needs the genomic FASTA file for all representative genomes (gtdb_genomes_reps_r<#>.tar.gz) which can be pulled together using the GTDB Release Toolkit (may need some work to ensure this can be done at this point in the process).
+
 ### Manual curation
 Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators by creating a directory in `/srv/projects/gtdb/{release}/{domain}/pre_curation/bac120/{date}` which contains the following files:
 * trees produced by `14_u_curation_trees` in the directory `ncbi_new_taxa_trees`
