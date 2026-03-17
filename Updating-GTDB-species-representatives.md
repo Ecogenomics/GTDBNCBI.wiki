@@ -140,6 +140,7 @@ gtdb metadata export --format tab --output gtdb_r<cur>_metadata.updated_reps.<da
 ```
 
 ### Send initial files to external resources
+ - ToDo: should modify these output files so they follow the new NCBI directory structure format (e.g. GCA/0123/456/789) as otherwise there can be a problematic number of files in a single directory
  - Use the GTDB Release Toolkit to create new protein (gtdb_proteins_aa_reps_r<#>.tar.gz) and nucleotide (gtdb_proteins_nt_reps_r226.tar.gz) files and send these to Ben Woodcroft so he can start updating the SingleM results for Sandpiper
  - Send the species cluster file (gtdb_r<#>_species_clusters.tsv) file to Daan Speth so he can start updating GlobDB. WIP: Daan also needs the genomic FASTA file for all representative genomes (gtdb_genomes_reps_r<#>.tar.gz) which can be pulled together using the GTDB Release Toolkit (may need some work to ensure this can be done at this point in the process).
 
