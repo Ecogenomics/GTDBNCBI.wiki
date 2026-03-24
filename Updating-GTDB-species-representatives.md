@@ -181,7 +181,9 @@ After manual curation, GTDB species names must be finalized and validated by run
    * send `type_species_incongruencies.tsv` from previous step and `type_strains_incongruencies.tsv` to curation team (Masha) for manual inspection as ideally these files should be empty
    * TBD: the `species_classification.<date>.tsv` ledger should be considered to remove known cases of incongruence between GTDB and NCBI
 6. Taxonomy should be verified by running:
-    * `gtdb_validation_tk check_file ./3_pmc_species_names/final_taxonomy.tsv --include_species`
+    * `gtdb_validation_tk check_file ./3_pmc_species_names/final_taxonomy.tsv --include_species`  
+    * The archaeal and bacterial taxonomy files need to be merged and validated to ensure there are no duplicate names:
+       * `gtdb_validation_tk check_file ./3_pmc_species_names/combined_final_taxonomy.tsv --include_species`
     * `gtdb_validation_tk check_generic ./3_pmc_species_names/final_taxonomy.tsv gtdb_r<version>_metadata.updated_reps.tsv /srv/db/gtdb/metadata/release<version>/representatives/ledgers/species_classification.tsv NONE ./3_pmc_species_names/check_generic`
       * `unsupported_generic_names.tsv` indicates GTDB genera where it is unclear where the genus name originates from; ideally we would be able to account for all GTDB genera; however, perhaps there is too much historical issues (e.g. names changing at NCBI; changing GTDB rules) for this check to be useful
     * `gtdb_validation_tk check_specific ./3_pmc_species_names/final_taxonomy.tsv gtdb_r<version>_metadata.updated_reps.tsv /srv/db/gtdb/metadata/release<version>/representatives/ledgers/species_classification.tsv /srv/db/gtdb/metadata/release<version>/representatives/sp_cluster_update/13_u_synonyms/synonyms.tsv ./3_pmc_species_names/check_specific`
@@ -198,7 +200,7 @@ After manual curation, GTDB species names must be finalized and validated by run
       * `genometreetk strip ../gtdb_r220_ar53_curation_unscaled_20240326.tree gtdb_r220_ar53_curation_unscaled.stripped.tree`
       * `phylorank decorate gtdb_r220_ar53_curation_unscaled.stripped.tree gtdb_r220_ar53_curation_taxonomy.dummy_nodes.tsv gtdb_r220_ar53_curation_unscaled.tree --skip_rd_refine`
       * Unfortunately, ARB has a tendency to modify branch lengths by a factor of 100 if trees aren't imported and exported correctly. The mean root to leaf branch lengths should be unchanged from the pre-curation, rooted tree. A quick sanity check is to ensure the mean root to leaf branch lengths are in the [~0.5, ~2.0] range using:
-         * `gtdb_validation_tk branch_len gtdb_r220_ar53_curation_unscaled.tree`
+      * `gtdb_validation_tk branch_len gtdb_r220_ar53_curation_unscaled.tree`
 9. ***pmc_cleanup***: removes temporary files and compress large files in order to reduce required disk space. This should only be run after GTDB has been released as this will make it difficult to re-run any steps.
     * `gtdb_species_cluster pmc_cleanup gtdb_directories.toml`
     * The `gtdb_directories.toml` is a TOML file indicating the output directory of each step of the GTDB species cluster pipeline. See a previous release for the format of this file.
