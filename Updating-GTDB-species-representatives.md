@@ -192,9 +192,11 @@ After manual curation, GTDB species names must be finalized and validated by run
       * this runs a lot of different validation tests; ideally, all tests should past, but in practice there are challenging cases that are exceptions so it is more a matter of manually inspecting cases that fail to establish if they are acceptable and improving the code to better handle identified exceptions for the next release
       * `modified_specific_names.tsv` should be consulted and `ALPHANUMERIC -> ALPHANUMERIC`, `ALPHANUMERIC -> SUFFIXED_LATIN`, `SUFFIXED_LATIN -> ALPHANUMERIC` transitions added to the `pmc_custom_species.tsv` file as a placeholder name should not replace a placeholder. The `SUFFIXED_LATIN -> SUFFIXED_LATIN` are harder to verify as a species may be split up or a genome legitimately reassigned to a different species. Steps 3 to 6 should then be repeated to take these new species names into account.
 7. The final taxonomy and curation tree for GTDB representatives is `./3_pmc_species_names/final_taxonomy.tsv` and `./3_pmc_species_names/curation_tree.final_species.tree`. The final GTDB synonyms file is `./3_pmc_species_names/gtdb_synonyms_final.tsv`. These files should be renamed with an appropriate prefix, sent to the curation team, and put in the directory `final_data`.  These files are uses as the bases for creating the final data files for the GTDB website (Pierre: where have we documented the next steps?). Files should be renamed as follows:
-     * ./3_pmc_species_names/final_taxonomy.tsv to ./final_data/gtdb_r220_ar53_curation_taxonomy.tsv
-     * ./3_pmc_species_names/curation_tree.final_species.tree to ./final_data/gtdb_r220_ar53_curation_scaled.tree
-     * ../3_pmc_species_names/gtdb_synonyms_final.tsv to ./final_data/gtdb_r220_ar53_synonyms.tsv
+     * ./3_pmc_species_names/final_taxonomy.tsv to ./final_data/gtdb_r<version>_ar53_curation_taxonomy.tsv
+     * ./3_pmc_species_names/curation_tree.final_species.tree to ./final_data/gtdb_r<version>_ar53_curation_scaled.tree
+     * ./3_pmc_species_names/gtdb_synonyms_final.tsv to ./final_data/gtdb_r220_ar53_synonyms.tsv
+     * ./archaea/pre_curation/ar53/<date>/filtered/subsampled_mask.txt ./final_data/ar53_msa_mask_r<version>.txt
+     * ./archaea/pre_curation/ar53/20251030/filtered/filtered_msa.faa ./final_data/ar53_msa_reps_r<version>.faa
 8. We also need an unscaled tree with the finalized taxonomy which can be obtained by stripping and decorating a tree:
       * `gtdb_validation_tk add_dummy NONE --taxonomy_file gtdb_r220_ar53_curation_taxonomy.tsv`
       * `genometreetk strip ../gtdb_r220_ar53_curation_unscaled_20240326.tree gtdb_r220_ar53_curation_unscaled.stripped.tree`
