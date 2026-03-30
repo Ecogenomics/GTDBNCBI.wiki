@@ -253,7 +253,7 @@ where mt.gtdb_domain != 'd__'
 
 Export the results and import them to the `gtdb_r220_web.taxon_hist` table.
 
-Note: The materialized view `taxon_history_mtview` must be updated to include the new release as a column. Take care to ensure that this appears in alphabetical order within `ct(...)`.
+Note: The materialized view `taxon_history_mtview` must be updated to include the new release as a column. Take care to ensure that this appears in alphabetical order within `ct(...)`. Additionally, the "public" schema must be specified within the `crosstab` query, otherwise it will warn you that it doesn't exist.
 
 
 ## 2.6 - Updating the `lpsn_url`, and `uba_alias` tables
