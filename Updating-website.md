@@ -263,6 +263,19 @@ WHERE contype = 'p'
 ORDER BY conrelid::regclass::text, contype DESC;
 ```
 
+Additionally, identify any indexes from the previous database that should be brought across to the new database:
+
+```sql
+SELECT
+    schemaname,
+    tablename,
+    indexname,
+    indexdef
+FROM pg_indexes
+WHERE schemaname = 'public'
+ORDER BY schemaname, tablename, indexname;
+```
+
 Reclaim any unused space by running the following (~3 minutes):
 
 
