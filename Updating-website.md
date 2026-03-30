@@ -83,11 +83,23 @@ ORDER BY conrelid::regclass::text, contype DESC;
 You will also need to manually re-cluster the materialized views, they should have a "*clst*" index that dictates what index to use.
 
 
-Reclaim any unused space by running the following:
-
+Reclaim any unused space by running the following: (Only if needed)
 
 ```sql
-VACUUM FULL ANALYZE;
+SELECT
+    schemaname,
+    relname,
+    n_live_tup,
+    n_dead_tup,
+    round(100.0 * n_dead_tup / NULLIF(n_live_tup + n_dead_tup, 0), 2) AS dead_pct,
+    last_vacuum,
+    last_autovacuum,
+    last_analyze,
+    last_autoanalyze
+FROM pg_stat_user_tables
+ORDER BY n_dead_tup DESC;
+
+VACUUM FULL;
 ```
 
 Now, reindex the database and update the statistics:
@@ -99,11 +111,11 @@ ANALYZE;
 CHECKPOINT;
 ```
 
+Disable autovacuum
 ```sql
--- Disable autovacuum
 ALTER DATABASE gtdb_r232 SET autovacuum = OFF;
 ALTER DATABASE gtdb_r232_web SET autovacuum = OFF;
-``
+```
 
 
 # 2 - Preparing the GTDB website database
