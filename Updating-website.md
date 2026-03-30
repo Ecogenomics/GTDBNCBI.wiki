@@ -88,6 +88,8 @@ Set the default statistics target to the maximum:
 ```sql
 ALTER DATABASE gtdb_r232 SET default_statistics_target = 10000;
 ALTER DATABASE gtdb_r232_web SET default_statistics_target = 10000;
+
+-- IMPORTANT: This must be run in a new connection for each database.
 ANALYZE VERBOSE;
 CHECKPOINT;
 ```
