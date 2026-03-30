@@ -83,6 +83,16 @@ ORDER BY conrelid::regclass::text, contype DESC;
 You will also need to manually re-cluster the materialized views, they should have a "*clst*" index that dictates what index to use.
 
 
+Set the default statistics target to the maximum:
+
+```sql
+ALTER DATABASE gtdb_r232 SET default_statistics_target = 10000;
+ALTER DATABASE gtdb_r232_web SET default_statistics_target = 10000;
+ANALYZE VERBOSE;
+CHECKPOINT;
+```
+
+
 Reclaim any unused space by running the following: (Only if needed)
 
 ```sql
