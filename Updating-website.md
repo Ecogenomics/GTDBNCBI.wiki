@@ -253,6 +253,8 @@ where mt.gtdb_domain != 'd__'
 
 Export the results and import them to the `gtdb_r220_web.taxon_hist` table.
 
+Note: The materialized view `taxon_history_mtview` must be updated to include the new release as a column. Take care to ensure that this appears in alphabetical order within `ct(...)`.
+
 
 ## 2.6 - Updating the `lpsn_url`, and `uba_alias` tables
 
