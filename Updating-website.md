@@ -99,6 +99,12 @@ ANALYZE;
 CHECKPOINT;
 ```
 
+```sql
+-- Disable autovacuum
+ALTER DATABASE gtdb_r232 SET autovacuum = OFF;
+ALTER DATABASE gtdb_r232_web SET autovacuum = OFF;
+``
+
 
 # 2 - Preparing the GTDB website database
 
