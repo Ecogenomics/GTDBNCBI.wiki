@@ -195,7 +195,7 @@ After manual curation, GTDB species names must be finalized and validated by run
      * ./3_pmc_species_names/final_taxonomy.tsv to ./final_data/gtdb_r<version>_ar53_curation_taxonomy.tsv
      * ./3_pmc_species_names/curation_tree.final_species.tree to ./final_data/gtdb_r<version>_ar53_curation_scaled.tree
      * ./3_pmc_species_names/gtdb_synonyms_final.tsv to ./final_data/gtdb_r220_ar53_synonyms.tsv
-     * ./archaea/pre_curation/ar53/<date>/filtered/subsampled_mask.txt ./final_data/ar53_msa_mask_r<version>.txt
+     * ./archaea/pre_curation/ar53/<date>/filtered/final_mask.txt ./final_data/ar53_msa_mask_r<version>.txt
      * ./archaea/pre_curation/ar53/20251030/filtered/filtered_msa.faa ./final_data/ar53_msa_reps_r<version>.faa
 8. We also need an unscaled tree with the finalized taxonomy which can be obtained by stripping and decorating a tree:
       * `gtdb_validation_tk add_dummy NONE --taxonomy_file gtdb_r220_ar53_curation_taxonomy.tsv`
