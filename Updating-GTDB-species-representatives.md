@@ -207,6 +207,10 @@ After manual curation, GTDB species names must be finalized and validated by run
     * `gtdb_species_cluster pmc_cleanup gtdb_directories.toml`
     * The `gtdb_directories.toml` is a TOML file indicating the output directory of each step of the GTDB species cluster pipeline. See a previous release for the format of this file.
 
+### Send files to external resources
+ - Send final taxonomy files to Ben Woodcroft so he can finalize updating the SingleM results for Sandpiper
+ - Send final taxonomy files to Daan Speth so he can finalize GlobDB 
+
 ### Updating of ledgers to reflect final taxonomy
 Any manually modified species names which are reported by the `pmc_manual_species` likely need to be added to an official ledger so these changes can be retained moving forward. The ledger are currently our only mechanism for ensuring a name persists between releases. Otherwise, names are always determined `de novo` based on NCBI assignments as, in general, we want the GTDB to reflect changing taxonomic opinion as reflected by changes at NCBI.
 
