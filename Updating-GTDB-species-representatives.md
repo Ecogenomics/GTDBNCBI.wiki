@@ -208,7 +208,7 @@ After manual curation, GTDB species names must be finalized and validated by run
     * The `gtdb_directories.toml` is a TOML file indicating the output directory of each step of the GTDB species cluster pipeline. See a previous release for the format of this file.
 
 ### Send files to external resources
- - Send final taxonomy files to Ben Woodcroft so he can finalize updating the SingleM results for Sandpiper
+ - Send final taxonomy and RED median files to Ben Woodcroft so he can finalize updating the SingleM results for Sandpiper
  - Send final taxonomy files to Daan Speth so he can finalize GlobDB 
 
 ### Updating of ledgers to reflect final taxonomy
