@@ -10,6 +10,7 @@ Updating to a new release of RefSeq/GenBank (Bacteria/Archaea):
 * [[Internal GTDB Release Notes]]
 
 Other guides:
+* [[Data dictionary]]
 * [[Update GTDB taxonomy]]
 * [[Generating data files for GTDB website]]
 * [[Create GTDB SSU tree]]
