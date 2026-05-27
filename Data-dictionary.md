@@ -41,21 +41,21 @@ The fields in the GTDB ARB file are as follows:
 | gtdb_species | Species classification according to GTDB taxonomy | s__Bacillus subtilis |
 | gtdb_species_type_strain | Flag indicating if the genome represents the type strain for the assigned GTDB species ??? - does a type strain designation depend on the assigned species name ??? | True |
 | gtdb_taxonomy | Full GTDB taxonomy string | d__Bacteria;p__Bacillota... |
-| gtdb_type_designation_ncbi_taxa | Indicates if genome is assembled from the type strain of a species or subspecies according to its NCBI classification. | type strain of species |
-| gtdb_type_designation_ncbi_taxa_sources | Authoritative sources supporting type designation in gtdb_type_designation_ncbi_taxa. | LPSN |
-| gtdb_type_species_of_genus | Indicates if genome is assembled from the type species of the genus. | True |
-| l50_contigs | L50 of contigs. | 1 |
-| l50_scaffolds | L50 of scaffolds. | 1 |
-| longest_contig | Longest contig. | 4215606 |
-| longest_scaffold | Longest scaffold. | 4215606 |
-| lpsn_priority_year | Nomenclatural priority year for the taxon recorded in LPSN. | 1835 |
-| lpsn_type_designation | The specific type strain designation defined by the LPSN (List of Prokaryotic names with Standing in Nomenclature). | type strain of species |
-| lsu_23s_contig_len | Length of contig containing selected 23S rRNA gene. | 4215606 |
-| lsu_23s_count | Number of 23S rRNA genes. | 10 |
-| lsu_23s_length | Length of single 23S rRNA gene selected from genome. | 2924 |
-| lsu_23s_query_id | Identifier of contig containing selected 23S rRNA gene. | NC_000964.3 |
-| lsu_5s_contig_len | Length of contig containing selected 5S rRNA gene. | 4215606 |
-| lsu_5s_count | Number of 5S rRNA genes. | 10 |
+| gtdb_type_designation_ncbi_taxa | Indicates if genome is assembled from the type strain of a species or subspecies according to its NCBI classification - ??? does this actually depend on species assignment or just the strain ID ??? | type strain of species |
+| gtdb_type_designation_ncbi_taxa_sources | Authoritative nomenclatural sources supporting type designation in gtdb_type_designation_ncbi_taxa | LPSN |
+| gtdb_type_species_of_genus | Indicates if genome is assembled from the type species of the genus - ??? is this for the NCBI species classification ??? | True |
+| l50_contigs | L50 of contigs in genome assembly | 1 |
+| l50_scaffolds | L50 of scaffolds in genome assembly | 1 |
+| longest_contig | Longest contig in genome assembly | 4215606 |
+| longest_scaffold | Longest scaffold in genome assembly | 4215606 |
+| lpsn_priority_year | Nomenclatural priority year for the taxon recorded in LPSN | 1835 |
+| lpsn_type_designation | Specific type strain designation defined in LPSN - ??? this description seems incomplete as this must require matching of type strains between NCBI and LPSN to draw such conclusions for a specific genome ??? | type strain of species |
+| lsu_23s_contig_len | Length of contig containing selected representative 23S rRNA gene | 4215606 |
+| lsu_23s_count | Number of 23S rRNA genes in genomes | 10 |
+| lsu_23s_length | Length of selected representative 23S rRNA gene | 2924 |
+| lsu_23s_query_id | Identifier of contig containing selected representative 23S rRNA gene | NC_000964.3 |
+| lsu_5s_contig_len | Length of contig containing selected representative 5S rRNA gene | 4215606 |
+| lsu_5s_count | Number of 5S rRNA genes in genomes | 10 |
 | lsu_5s_length | Length of single 5S rRNA gene selected from genome. | 111 |
 | lsu_5s_query_id | Identifier of contig containing selected 5S rRNA gene. | NC_000964.3 |
 | lsu_silva_23s_blast_align_len | Alignment length of top BLAST hit in SILVA LSU database. | 2924 |
