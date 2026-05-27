@@ -1,1 +1,181 @@
 The fields in the GTDB ARB file are as follows:
+
+| Name | Description | Example |
+| :--- | :--- | :--- |
+| accession | Unique genome identifier indicating the genome source (RS = RefSeq; GB = GenBank) and NCBI accession number | RS_GCF_000009045.1 |
+| aligned_seq | Alignment of the bac120 or ar53 amino acid marker genes | GRR...E |
+| ambiguous_bases | Number of ambiguous bases in genome assembly | 0 |
+| checkm2_completeness | Estimated completeness of genome using CheckM v2 | 100 |
+| checkm2_contamination | Estimated contamination of genome using CheckM v2 | 0.05 |
+| checkm2_model | Model used by CheckM v2 to estimate completeness and contamination | Specific |
+| checkm_completeness | Estimated completeness of genome using CheckM v1 | 99.81 |
+| checkm_contamination | Estimated contamination of genome using CheckM v1 | 0.25 |
+| checkm_genome_count | Number of reference genomes used by CheckM v1 for quality estimation | 36 |
+| checkm_marker_count | Number of marker genes used by CheckM v1 to estimate genome quality | 1200 |
+| checkm_marker_lineage | Lineage of marker genes used by CheckM v1 to estimate genome quality | g__Bacillus (UID865) |
+| checkm_marker_set_count | Number of marker sets used by CheckM v1 to estimate genome quality | 269 |
+| checkm_strain_heterogeneity | Estimated strain heterogeneity of genome using CheckM v1 | 0 |
+| checkm_strain_heterogeneity_100 | Estimated strain heterogeneity when only considering 100% identical marker genes | 0 |
+| coding_bases | Number of coding bases in genome | 3705237 |
+| coding_density | Coding density of genome | 87.89 |
+| contig_count | Number of contigs in genome assembly | 1 |
+| db_name | Canonical genome ID used by ARB; must match leaf node ID in Newick tree | G000009045 |
+| description | Always blank; required by ARB? | |
+| dsmz_type_designation | Type strain designation as recognized by the DSMZ culture collection | type strain of species |
+| formatted_accession | Canonical genome ID; SHOULD BE REMOVED | G000009045 |
+| gc_count | Number of GC bases in genome | 1834396 |
+| gc_percentage | Percent GC-content of genome | 43.51 |
+| genome_size | Size of genome in base pairs | 4215606 |
+| gtdb_class | The class classification according to GTDB taxonomy. | c__Bacilli |
+| gtdb_cluster_ncbi_species | Summary counts of standard NCBI species names observed within this GTDB cluster. | s__Bacillus subtilis: 1155... |
+| gtdb_cluster_size | The number of distinct genomes grouped together in this GTDB species cluster. | 1249 |
+| gtdb_clustered_genomes | List or delimited string of all genome identifiers contained in the assigned GTDB cluster. | G024259785;G017753785... |
+| gtdb_domain | The domain classification according to GTDB taxonomy. | d__Bacteria |
+| gtdb_family | The family classification according to GTDB taxonomy. | f__Bacillaceae |
+| gtdb_genome_representative | Indicates the representative genome of the GTDB species cluster to which this genome is assigned. | RS_GCF_000009045.1 |
+| gtdb_genus | The genus classification according to GTDB taxonomy. | g__Bacillus |
+| gtdb_genus_type_species | Flag indicating if the genome represents the type species for its GTDB genus. | True |
+| gtdb_order | The order classification according to GTDB taxonomy. | o__Bacillales |
+| gtdb_phylum | The phylum classification according to GTDB taxonomy. | p__Bacillota |
+| gtdb_representative | Indicates if a genome is the representative of a GTDB species cluster. | True |
+| gtdb_species | The species classification according to GTDB taxonomy. | s__Bacillus subtilis |
+| gtdb_species_type_strain | Flag indicating if the genome represents the type strain for its GTDB species. | True |
+| gtdb_taxonomy | GTDB taxonomy string. | d__Bacteria;p__Bacillota... |
+| gtdb_type_designation_ncbi_taxa | Indicates if genome is assembled from the type strain of a species or subspecies according to its NCBI classification. | type strain of species |
+| gtdb_type_designation_ncbi_taxa_sources | Authoritative sources supporting type designation in gtdb_type_designation_ncbi_taxa. | LPSN |
+| gtdb_type_species_of_genus | Indicates if genome is assembled from the type species of the genus. | True |
+| l50_contigs | L50 of contigs. | 1 |
+| l50_scaffolds | L50 of scaffolds. | 1 |
+| longest_contig | Longest contig. | 4215606 |
+| longest_scaffold | Longest scaffold. | 4215606 |
+| lpsn_priority_year | Nomenclatural priority year for the taxon recorded in LPSN. | 1835 |
+| lpsn_type_designation | The specific type strain designation defined by the LPSN (List of Prokaryotic names with Standing in Nomenclature). | type strain of species |
+| lsu_23s_contig_len | Length of contig containing selected 23S rRNA gene. | 4215606 |
+| lsu_23s_count | Number of 23S rRNA genes. | 10 |
+| lsu_23s_length | Length of single 23S rRNA gene selected from genome. | 2924 |
+| lsu_23s_query_id | Identifier of contig containing selected 23S rRNA gene. | NC_000964.3 |
+| lsu_5s_contig_len | Length of contig containing selected 5S rRNA gene. | 4215606 |
+| lsu_5s_count | Number of 5S rRNA genes. | 10 |
+| lsu_5s_length | Length of single 5S rRNA gene selected from genome. | 111 |
+| lsu_5s_query_id | Identifier of contig containing selected 5S rRNA gene. | NC_000964.3 |
+| lsu_silva_23s_blast_align_len | Alignment length of top BLAST hit in SILVA LSU database. | 2924 |
+| lsu_silva_23s_blast_bitscore | Bitscore of top BLAST hit in SILVA LSU database. | 5400 |
+| lsu_silva_23s_blast_evalue | E-value of top BLAST hit in SILVA LSU database. | 0 |
+| lsu_silva_23s_blast_perc_identity | Percent identity of top BLAST hit in SILVA LSU database. | 100 |
+| lsu_silva_23s_blast_subject_id | Identifier of top BLAST hit in SILVA LSU database. | D84213.7327.10254 |
+| lsu_silva_23s_taxonomy | SILVA taxonomy of top BLAST hit for selected 23S rRNA gene. | Bacteria;Bacillota... |
+| mean_contig_length | Average length of contigs. | 4215606 |
+| mean_scaffold_length | Average length of scaffolds. | 4215606 |
+| mimag_high_quality | Indicates if genome meets the high-quality MIMAG criteria. | True |
+| mimag_low_quality | Indicates if genome meets the low-quality MIMAG criteria. | False |
+| mimag_medium_quality | Indicates if genome meets the medium-quality MIMAG criteria. | False |
+| msa_aa_count | The total count of amino acids spanning the successfully aligned MSA regions. | 39736 |
+| msa_gene_count | Count of multiple sequence alignment (MSA) marker genes successfully identified for the genome. | 119 |
+| msa_length | Total span length (columns) of the multiple sequence alignment used. | 41084 |
+| msa_num_marker_genes | Total number of theoretical marker genes expected in the alignment model. | 120 |
+| multiple_homologs | Indicator of how many marker genes had multiple homologous sequences detected in the genome. | 1 |
+| n50_contigs | N50 of contigs. | 4215606 |
+| n50_scaffolds | N50 of scaffolds. | 4215606 |
+| ncbi_asm_name | Name of the assembly provided by the submitter to NCBI. | ASM904v1 |
+| ncbi_assembly_level | NCBI assembly level. | Complete Genome |
+| ncbi_assembly_name | Assembly name. | ASM904v1 |
+| ncbi_assembly_type | NCBI assembly type. | na |
+| ncbi_bioproject | NCBI BioProject for genome. | PRJNA76 |
+| ncbi_biosample | NCBI BioSample for genome. | SAMEA3138188 |
+| ncbi_cds_count | Total count of coding sequences (CDS) defined in the NCBI record. | 4240 |
+| ncbi_contig_count | Number of contigs. | None |
+| ncbi_contig_n50 | N50 of contigs. | None |
+| ncbi_country | Country. | None |
+| ncbi_date | Data submitted to NCBI. | 2009-08-12 |
+| ncbi_excluded_from_refseq | Notes or reasons if the genome was excluded from the RefSeq database. | None |
+| ncbi_gbrs_paired_asm | Accession number for the corresponding paired GenBank/RefSeq assembly. | GCA_000009045.1 |
+| ncbi_genbank_assembly_accession | GenBank assembly accession. | GCA_000009045.1 |
+| ncbi_genome_category | Genome is assembled from a single cell, metagenome, or environmental sample. | None |
+| ncbi_genome_representation | Indicates if genome is full or partial. | full |
+| ncbi_genus | The genus classification according to NCBI taxonomy. | g__Bacillus |
+| ncbi_isolate | Isolate name at NCBI. | na |
+| ncbi_isolation_source | Isolation source. | None |
+| ncbi_lat_lon | Latitude and longitude. | None |
+| ncbi_molecule_count | Molecule count. | 1 |
+| ncbi_ncrna_count | Non-coding RNA count. | 0 |
+| ncbi_not_used_as_type | Flag determining if the genome assembly was explicitly excluded from being used as a type material. | False |
+| ncbi_organism_name | Organism name at NCBI. | Bacillus subtilis subsp. subtilis str. 168 |
+| ncbi_paired_asm_comp | Comparison status detailing how this assembly relates to its paired counterpart. | identical |
+| ncbi_protein_count | Protein count. | 4177 |
+| ncbi_refseq_assembly_and_genbank_assemblies_identical | Indicates whether the RefSeq and GenBank assembly records are exactly identical. | yes |
+| ncbi_refseq_category | NCBI RefSeq genome category. | reference genome |
+| ncbi_region_count | Count of specific annotated sequence regions identified by NCBI. | None |
+| ncbi_release_type | Defines whether the NCBI sequence release is a major or minor update. | major |
+| ncbi_rrna_count | rRNA count. | 30 |
+| ncbi_scaffold_count | Number of scaffolds. | 1 |
+| ncbi_scaffold_l50 | L50 of scaffolds. | 1 |
+| ncbi_scaffold_n50 | N50 of scaffolds. | 4215606 |
+| ncbi_scaffold_n75 | N75 of scaffolds. | 4215606 |
+| ncbi_scaffold_n90 | N90 of scaffolds. | 4215606 |
+| ncbi_seq_rel_date | NCBI sequence release date. | 2009-08-12 |
+| ncbi_spanned_gaps | Number of spanned gaps. | 0 |
+| ncbi_species | The species classification according to NCBI taxonomy. | s__Bacillus subtilis |
+| ncbi_species_taxid | NCBI species taxonomy identifier. | 1423 |
+| ncbi_ssu_count | Number of 16S rRNA genes. | 0 |
+| ncbi_strain_identifiers | NCBI strain information from the assembly report. | 168 |
+| ncbi_submitter | Submitter at NCBI. | BSNR |
+| ncbi_taxid | NCBI taxonomy identifier. | 224308 |
+| ncbi_taxonomy | NCBI taxonomy string. | d__Bacteria;p__Bacillota... |
+| ncbi_taxonomy_unfiltered | Full NCBI taxonomy string, including non-standard or unspecified ranks. | d__Bacteria;x__Bacillati... |
+| ncbi_top_level_count | Count of top-level genomic sequences in the NCBI assembly. | 1 |
+| ncbi_total_gap_length | Length of all gaps. | 0 |
+| ncbi_total_length | Size of genome. | 4215606 |
+| ncbi_translation_table | Translation table. | 11 |
+| ncbi_trna_count | tRNA count. | 86 |
+| ncbi_type_material_designation | Indicates if genome is assembled from type material. | assembly from type material |
+| ncbi_ungapped_length | Number of ungapped bases. | 4215606 |
+| ncbi_unspanned_gaps | Number of unspanned gaps. | 0 |
+| ncbi_version_status | Status of the NCBI assembly version (e.g., latest, replaced). | latest |
+| ncbi_wgs_formatted | Formatted version of the NCBI WGS prefix/accession. | None |
+| ncbi_wgs_master | NCBI WGS accession. | na |
+| organism_name | The full scientific name of the organism, including subspecies and strain where applicable. | Bacillus subtilis subsp. subtilis str. 168 |
+| protein_count | Number of proteins. | 4226 |
+| scaffold_count | Number of scaffolds. | 1 |
+| seqcode_class_status | Status of the class-level name validation in SeqCode. | None |
+| seqcode_classification | The full taxonomic classification path recognized by SeqCode. | None |
+| seqcode_created_at | Date when the SeqCode record was created. | None |
+| seqcode_family_status | Status of the family-level name validation in SeqCode. | None |
+| seqcode_genus_status | Status of the genus-level name validation in SeqCode. | None |
+| seqcode_id | Unique identifier assigned to the organism within the SeqCode registry. | None |
+| seqcode_name | Proposed or accepted taxonomic name in the SeqCode registry. | None |
+| seqcode_order_status | Status of the order-level name validation in SeqCode. | None |
+| seqcode_phylum_status | Status of the phylum-level name validation in SeqCode. | None |
+| seqcode_priority_date | The nomenclatural priority date recognized by SeqCode. | None |
+| seqcode_proposed_by | Author or group who proposed the SeqCode taxonomic name. | None |
+| seqcode_rank | Taxonomic rank assigned by the SeqCode registry. | None |
+| seqcode_species_status | Status of the species-level name validation in SeqCode. | None |
+| seqcode_type_genus_of_class | Flag indicating if this is the type genus for the class under SeqCode rules. | None |
+| seqcode_type_genus_of_family | Flag indicating if this is the type genus for the family under SeqCode rules. | None |
+| seqcode_type_genus_of_order | Flag indicating if this is the type genus for the order under SeqCode rules. | None |
+| seqcode_type_genus_of_phylum | Flag indicating if this is the type genus for the phylum under SeqCode rules. | None |
+| seqcode_type_species_of_genus | Flag indicating if this is the type species for the genus under SeqCode rules. | None |
+| seqcode_updated_at | Date when the SeqCode record was last modified. | None |
+| seqcode_url | Direct link to the organism's nomenclature record in the SeqCode registry. | None |
+| ssu_contig_len | Length of contig containing selected 16S rRNA gene. | 4215606 |
+| ssu_count | Number of 16S rRNA genes. | 10 |
+| ssu_gg_blast_align_len | Alignment length of top BLAST hit in Greengenes. | None |
+| ssu_gg_blast_bitscore | Bitscore of top BLAST hit in Greengenes. | None |
+| ssu_gg_blast_evalue | E-value of top BLAST hit in Greengenes. | None |
+| ssu_gg_blast_perc_identity | Percent identity of top BLAST hit in Greengenes. | None |
+| ssu_gg_blast_subject_id | Identifier of top BLAST hit in Greengenes. | None |
+| ssu_gg_length | Total length of the sequence queried against the Greengenes database. | None |
+| ssu_gg_query_id | Identifier for the SSU sequence queried against the Greengenes database. | None |
+| ssu_gg_taxonomy | Greengenes taxonomy. | None |
+| ssu_length | Length of single 16S rRNA gene selected from genome. | 1548 |
+| ssu_query_id | Identifier of contig containing selected 16S rRNA gene. | NC_000964.3 |
+| ssu_silva_blast_align_len | Alignment length of top BLAST hit in SILVA SSU database. | 1548 |
+| ssu_silva_blast_bitscore | Bitscore of top BLAST hit in SILVA SSU database. | 2859 |
+| ssu_silva_blast_evalue | E-value of top BLAST hit in SILVA SSU database. | 0 |
+| ssu_silva_blast_perc_identity | Percent identity of top BLAST hit in SILVA SSU database. | 100 |
+| ssu_silva_blast_subject_id | Identifier of top BLAST hit in SILVA SSU database. | CP011115.166498.168052 |
+| ssu_silva_taxonomy | SILVA taxonomy of top BLAST hit for selected 16S rRNA gene. | Bacteria;Bacillota... |
+| total_gap_length | Length of all gaps. | 0 |
+| trna_aa_count | Number of standard amino acids with a tRNA. | 19 |
+| trna_count | Total number of identified tRNAs. | 86 |
+| trna_selenocysteine_count | Number of tRNAs for selenocysteine. | 0 |
+| username | Identifier for the user associated with the record (marked for removal). | None |
