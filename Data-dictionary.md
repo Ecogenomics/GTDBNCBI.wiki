@@ -56,22 +56,22 @@ The fields in the GTDB ARB file are as follows:
 | lsu_23s_query_id | Identifier of contig containing selected representative 23S rRNA gene | NC_000964.3 |
 | lsu_5s_contig_len | Length of contig containing selected representative 5S rRNA gene | 4215606 |
 | lsu_5s_count | Number of 5S rRNA genes in genomes | 10 |
-| lsu_5s_length | Length of single 5S rRNA gene selected from genome. | 111 |
-| lsu_5s_query_id | Identifier of contig containing selected 5S rRNA gene. | NC_000964.3 |
-| lsu_silva_23s_blast_align_len | Alignment length of top BLAST hit in SILVA LSU database. | 2924 |
-| lsu_silva_23s_blast_bitscore | Bitscore of top BLAST hit in SILVA LSU database. | 5400 |
-| lsu_silva_23s_blast_evalue | E-value of top BLAST hit in SILVA LSU database. | 0 |
-| lsu_silva_23s_blast_perc_identity | Percent identity of top BLAST hit in SILVA LSU database. | 100 |
-| lsu_silva_23s_blast_subject_id | Identifier of top BLAST hit in SILVA LSU database. | D84213.7327.10254 |
-| lsu_silva_23s_taxonomy | SILVA taxonomy of top BLAST hit for selected 23S rRNA gene. | Bacteria;Bacillota... |
-| mean_contig_length | Average length of contigs. | 4215606 |
-| mean_scaffold_length | Average length of scaffolds. | 4215606 |
-| mimag_high_quality | Indicates if genome meets the high-quality MIMAG criteria. | True |
-| mimag_low_quality | Indicates if genome meets the low-quality MIMAG criteria. | False |
-| mimag_medium_quality | Indicates if genome meets the medium-quality MIMAG criteria. | False |
-| msa_aa_count | The total count of amino acids spanning the successfully aligned MSA regions. | 39736 |
-| msa_gene_count | Count of multiple sequence alignment (MSA) marker genes successfully identified for the genome. | 119 |
-| msa_length | Total span length (columns) of the multiple sequence alignment used. | 41084 |
+| lsu_5s_length | Length of selected representative 5S rRNA gene | 111 |
+| lsu_5s_query_id | Identifier of contig containing selected representative 5S rRNA gene | NC_000964.3 |
+| lsu_silva_23s_blast_align_len | BLAST alignment length of top hit between representative 23S gene and SILVA LSU DB| 2924 |
+| lsu_silva_23s_blast_bitscore | BLAST bitscore of top hit between representative 23S gene and SILVA LSU DB | 5400 |
+| lsu_silva_23s_blast_evalue | BLAST e-value of top hit between representative 23S gene and SILVA LSU DB | 0 |
+| lsu_silva_23s_blast_perc_identity | BLAST percent identity of top hit between representative 23S gene and SILVA LSU DB | 100 |
+| lsu_silva_23s_blast_subject_id | SILVA identifier of top hit between representative 23S gene and SILVA LSU DB | D84213.7327.10254 |
+| lsu_silva_23s_taxonomy | SILVA taxonomy of top hit between 23S genes and SILVA LSU DB | Bacteria;Bacillota... |
+| mean_contig_length | Average length of contigs in genome assembly | 4215606 |
+| mean_scaffold_length | Average length of scaffolds in genome assembly | 4215606 |
+| mimag_high_quality | Indicates if genome meets the high-quality MIMAG criteria | True |
+| mimag_low_quality | Indicates if genome meets the low-quality MIMAG criteria | False |
+| mimag_medium_quality | Indicates if genome meets the medium-quality MIMAG criteria | False |
+| msa_aa_count | Total count of amino acids in the bac120 or ar53 multiple sequence alignment | 39736 |
+| msa_gene_count | Number of bac120 or ar53 marker genes identified in genome | 119 |
+| msa_length | Number of aligned columns in bac120 or ar53 multiple sequence alignment | 41084 |
 | msa_num_marker_genes | Total number of theoretical marker genes expected in the alignment model. | 120 |
 | multiple_homologs | Indicator of how many marker genes had multiple homologous sequences detected in the genome. | 1 |
 | n50_contigs | N50 of contigs. | 4215606 |
