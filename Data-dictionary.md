@@ -26,21 +26,21 @@ The fields in the GTDB ARB file are as follows:
 | gc_count | Number of GC bases in genome | 1834396 |
 | gc_percentage | Percent GC-content of genome | 43.51 |
 | genome_size | Size of genome in base pairs | 4215606 |
-| gtdb_class | The class classification according to GTDB taxonomy. | c__Bacilli |
-| gtdb_cluster_ncbi_species | Summary counts of standard NCBI species names observed within this GTDB cluster. | s__Bacillus subtilis: 1155... |
-| gtdb_cluster_size | The number of distinct genomes grouped together in this GTDB species cluster. | 1249 |
-| gtdb_clustered_genomes | List or delimited string of all genome identifiers contained in the assigned GTDB cluster. | G024259785;G017753785... |
-| gtdb_domain | The domain classification according to GTDB taxonomy. | d__Bacteria |
-| gtdb_family | The family classification according to GTDB taxonomy. | f__Bacillaceae |
-| gtdb_genome_representative | Indicates the representative genome of the GTDB species cluster to which this genome is assigned. | RS_GCF_000009045.1 |
-| gtdb_genus | The genus classification according to GTDB taxonomy. | g__Bacillus |
-| gtdb_genus_type_species | Flag indicating if the genome represents the type species for its GTDB genus. | True |
-| gtdb_order | The order classification according to GTDB taxonomy. | o__Bacillales |
-| gtdb_phylum | The phylum classification according to GTDB taxonomy. | p__Bacillota |
-| gtdb_representative | Indicates if a genome is the representative of a GTDB species cluster. | True |
-| gtdb_species | The species classification according to GTDB taxonomy. | s__Bacillus subtilis |
-| gtdb_species_type_strain | Flag indicating if the genome represents the type strain for its GTDB species. | True |
-| gtdb_taxonomy | GTDB taxonomy string. | d__Bacteria;p__Bacillota... |
+| gtdb_class | Class classification according to GTDB taxonomy | c__Bacilli |
+| gtdb_cluster_ncbi_species | Summary counts of NCBI species names observed within this GTDB cluster | s__Bacillus subtilis: 1155... |
+| gtdb_cluster_size | Mumber of genomes in this GTDB species cluster | 1249 |
+| gtdb_clustered_genomes | List of genome IDs contained in GTDB cluster | G024259785;G017753785... |
+| gtdb_domain | Domain classification according to GTDB taxonomy | d__Bacteria |
+| gtdb_family | Family classification according to GTDB taxonomy | f__Bacillaceae |
+| gtdb_genome_representative | ID of representative genome of the GTDB species cluster to which this genome is assigned | RS_GCF_000009045.1 |
+| gtdb_genus | Genus classification according to GTDB taxonomy | g__Bacillus |
+| gtdb_genus_type_species | Flag indicating if the genome represents the type species for the assigned GTDB genus | True |
+| gtdb_order | Order classification according to GTDB taxonomy | o__Bacillales |
+| gtdb_phylum | Phylum classification according to GTDB taxonomy | p__Bacillota |
+| gtdb_representative | Indicates if this genome is the representative of a GTDB species cluster | True |
+| gtdb_species | Species classification according to GTDB taxonomy | s__Bacillus subtilis |
+| gtdb_species_type_strain | Flag indicating if the genome represents the type strain for the assigned GTDB species ??? - does a type strain designation depend on the assigned species name ??? | True |
+| gtdb_taxonomy | Full GTDB taxonomy string | d__Bacteria;p__Bacillota... |
 | gtdb_type_designation_ncbi_taxa | Indicates if genome is assembled from the type strain of a species or subspecies according to its NCBI classification. | type strain of species |
 | gtdb_type_designation_ncbi_taxa_sources | Authoritative sources supporting type designation in gtdb_type_designation_ncbi_taxa. | LPSN |
 | gtdb_type_species_of_genus | Indicates if genome is assembled from the type species of the genus. | True |
