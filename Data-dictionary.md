@@ -43,7 +43,7 @@ The fields in the GTDB ARB file are as follows:
 | gtdb_taxonomy | Full GTDB taxonomy string | d__Bacteria;p__Bacillota... |
 | gtdb_type_designation_ncbi_taxa | Indicates if genome is assembled from the type strain of a species or subspecies according to its NCBI classification - ??? does this actually depend on species assignment or just the strain ID ??? | type strain of species |
 | gtdb_type_designation_ncbi_taxa_sources | Authoritative nomenclatural sources supporting type designation in gtdb_type_designation_ncbi_taxa | LPSN |
-| gtdb_type_species_of_genus | Indicates if genome is assembled from the type species of the genus - ??? is this for the NCBI species classification ??? | True |
+| gtdb_type_species_of_genus | Indicates if genome is assembled from the type species of the genus - ??? is this for the NCBI species classification; does this account for LPSN and SeqCode ??? | True |
 | l50_contigs | L50 of contigs in genome assembly | 1 |
 | l50_scaffolds | L50 of scaffolds in genome assembly | 1 |
 | longest_contig | Longest contig in genome assembly | 4215606 |
