@@ -1,21 +1,25 @@
-NCBI is currently updating RefSeq/GenBank on odd numbered months. We are aiming to update the GTDB every 3 releases. 
-Rsync is used to mirror the genome assemblies on NCBI's FTP site. 
+NCBI updates RefSeq/GenBank on odd-numbered months. We aim to update GTDB every 6 releases (September:data download/April: GTDB release. Genome assemblies are mirrored from NCBI's FTP site.
 
-### Download Latest NCBI taxonomy
-NCBI taxonomy information should be downloaded on the same day that we sync with NCBI.
+> **Note (2026):** NCBI [retired rsync on 1 June 2026](https://ncbiinsights.ncbi.nlm.nih.gov/2026/03/25/retire-rsync-support-ftp-downloads/). Use `wget`/`curl` over HTTPS instead.
 
-1. Create the new NCBI taxonomy metadata directory:
-```
-mkdir -p /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
+### Download latest NCBI taxonomy
+
+Download NCBI taxonomy on the **same day** you sync with NCBI.
+
+1. Create the NCBI taxonomy metadata directory:
+
+```bash
+   mkdir -p /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
 ```
 
 2. Download and extract the latest NCBI taxonomy database:
-```
-cd /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
-rsync ftp.ncbi.nih.gov::pub/taxonomy/taxdump.tar.gz .
-mv taxdump.tar.gz taxdump_<date>.tar.gz (i.e. taxdump_20220718.tar.gz)
-mkdir taxdump_<date>
-tar xvzf taxdump_<date>.tar.gz -C taxdump_<date>
+
+```bash
+   cd /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
+   wget https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz
+   mv taxdump.tar.gz taxdump_<date>.tar.gz   # e.g. taxdump_20220718.tar.gz
+   mkdir taxdump_<date>
+   tar xvzf taxdump_<date>.tar.gz -C taxdump_<date>
 ```
 
 ### Download the latest RefSeq and GenBank assembly data 
