@@ -93,17 +93,32 @@ Place NCBI taxonomy information in `/srv/db/gtdb/metadata/<release#>/ncbi/taxono
 
 ### Update FTP directory
 
-1. Remove deprecated genomes from FTP directory:
-**Because we run the rsync step individually for each genome present in the assembly summary file, we dont know which one have been remove. We need to write a script comparing the genome_dirs.tsv file form the previous release to the assembly summary file / *_r$VERSION.lst  To know which one to remove before starting rsync. **
-```
-gtdb_migration_tk clean_ftp --new_list_genomes assembly_summary_archaea_genbank_nolargeproject.txt,assembly_summary_archaea_refseq_nolargeproject.txt,assembly_summary_bacteria_genbank_nolargeproject.txt,assembly_summary_bacteria_refseq_nolargeproject.txt --ftp_genome_dir_file /srv/db/gtdb/metadata/release207/ncbi/genome_dirs_ftp.tsv --report_dir report_clean_ftp/ --taxonomy_file standardised_taxonomy/ncbi_r213_standardized.tsv
+1. **Remove deprecated genomes from the FTP directory.**
+
+   > Because we download each genome individually from the assembly summary file, we
+   > don't know which genomes have been removed upstream. We compare the previous
+   > release's `genome_dirs.tsv` against the current assembly summary / `*_r$VERSION.lst`
+   > files to identify which to remove **before** downloading.
+
+```bash
+   gtdb_migration_tk clean_ftp \
+       --new_list_genomes assembly_summary_archaea_genbank_nolargeproject.txt,assembly_summary_archaea_refseq_nolargeproject.txt,assembly_summary_bacteria_genbank_nolargeproject.txt,assembly_summary_bacteria_refseq_nolargeproject.txt \
+       --ftp_genome_dir_file /srv/db/gtdb/metadata/release<release#>/ncbi/genome_dirs_ftp.tsv \
+       --report_dir report_clean_ftp/ \
+       --taxonomy_file standardised_taxonomy/ncbi_r<release#>_standardized.tsv
 ```
 
-2. Run the rsync command for each of them
-```
-cd /srv/db/ncbi/new_ftp_structure/
-mkdir r213_logs
-cat /srv/db/gtdb/metadata/release<release_number>/ncbi/taxonomy/bac120_genbank_r<release_number>.lst |parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/rsync_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
+2. **Download each genome over HTTPS** using [[wget_data.sh]].
+
+   > NCBI [retired rsync on 1 June 2026](https://ncbiinsights.ncbi.nlm.nih.gov/2026/03/25/retire-rsync-support-ftp-downloads/);
+   > `wget_data.sh` skips unchanged files via `wget -N` (verified against NCBI's `Last-Modified` header).
+
+```bash
+   cd /srv/db/ncbi/new_ftp_structure/
+   mkdir r<release#>_logs
+
+   cat /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/bac120_genbank_r<release#>.lst \
+       | parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/wget_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
 ```
 
 ### Copy from NCBI Folder to GTDB Folder
