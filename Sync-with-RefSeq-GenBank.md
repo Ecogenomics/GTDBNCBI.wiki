@@ -22,41 +22,46 @@ Download NCBI taxonomy on the **same day** you sync with NCBI.
    tar xvzf taxdump_<date>.tar.gz -C taxdump_<date>
 ```
 
-### Download the latest RefSeq and GenBank assembly data 
-1. In /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy):
-```
-rsync ftp.ncbi.nlm.nih.gov::genomes/refseq/archaea/assembly_summary.txt assembly_summary_archaea_refseq.txt    
-rsync ftp.ncbi.nlm.nih.gov::genomes/refseq/bacteria/assembly_summary.txt assembly_summary_bacteria_refseq.txt    
-rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/archaea/assembly_summary.txt assembly_summary_archaea_genbank.txt    
-rsync ftp.ncbi.nlm.nih.gov::genomes/genbank/bacteria/assembly_summary.txt assembly_summary_bacteria_genbank.txt
-cat assembly_summary_archaea_genbank.txt assembly_summary_bacteria_genbank.txt > assembly_summary_genbank.txt
-cat assembly_summary_archaea_refseq.txt assembly_summary_bacteria_refseq.txt > assembly_summary_refseq.txt
+### Download the latest RefSeq and GenBank assembly data
 
-Now lets do the same for fungal genomes:
-* [[Fungi - Sync with RefSeq/GenBank]]
+1. From `/srv/db/gtdb/metadata/<release#>/ncbi/taxonomy`:
 
-```
+```bash
+   wget https://ftp.ncbi.nlm.nih.gov/genomes/refseq/archaea/assembly_summary.txt  -O assembly_summary_archaea_refseq.txt
+   wget https://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt -O assembly_summary_bacteria_refseq.txt
+   wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/archaea/assembly_summary.txt -O assembly_summary_archaea_genbank.txt
+   wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/bacteria/assembly_summary.txt -O assembly_summary_bacteria_genbank.txt
 
-2. Remove all genomes associated with 'large multi-isolate project':
-```
-grep -v 'large multi-isolate project' assembly_summary_archaea_genbank.txt > assembly_summary_archaea_genbank_nolargeproject.txt
-grep -v 'large multi-isolate project' assembly_summary_bacteria_genbank.txt > assembly_summary_bacteria_genbank_nolargeproject.txt
-grep -v 'large multi-isolate project' assembly_summary_bacteria_refseq.txt > assembly_summary_bacteria_refseq_nolargeproject.txt
-grep -v 'large multi-isolate project' assembly_summary_archaea_refseq.txt > assembly_summary_archaea_refseq_nolargeproject.txt
+   cat assembly_summary_archaea_genbank.txt assembly_summary_bacteria_genbank.txt > assembly_summary_genbank.txt
+   cat assembly_summary_archaea_refseq.txt  assembly_summary_bacteria_refseq.txt  > assembly_summary_refseq.txt
 ```
 
-remove the 2 first line of each nolargeproject.txt.   
-```
-sed -i '1,2d' *_nolargeproject.txt
+2. Do the same for fungal genomes: [[Fungi - Sync with RefSeq/GenBank]]
+
+3. Remove all genomes associated with `large multi-isolate project`:
+
+```bash
+   grep -v 'large multi-isolate project' assembly_summary_archaea_genbank.txt  > assembly_summary_archaea_genbank_nolargeproject.txt
+   grep -v 'large multi-isolate project' assembly_summary_bacteria_genbank.txt > assembly_summary_bacteria_genbank_nolargeproject.txt
+   grep -v 'large multi-isolate project' assembly_summary_bacteria_refseq.txt  > assembly_summary_bacteria_refseq_nolargeproject.txt
+   grep -v 'large multi-isolate project' assembly_summary_archaea_refseq.txt   > assembly_summary_archaea_refseq_nolargeproject.txt
 ```
 
-3. For EACH of the assembly summary file downloaded get the 20th column of the file ( this is the ftp URL for each assemblies):
+4. Remove the first two lines (headers) from each `_nolargeproject.txt` file:
+
+```bash
+   sed -i '/^#/d' *_nolargeproject.txt
 ```
-export VERSION=95
-cut -f20 assembly_summary_bacteria_refseq_nolargeproject.txt | grep 'ftp' > bac120_refseq_r$VERSION.lst
-cut -f20 assembly_summary_archaea_refseq_nolargeproject.txt | grep 'ftp' > ar53_refseq_r$VERSION.lst
-cut -f20 assembly_summary_bacteria_genbank_nolargeproject.txt | grep 'ftp' > bac120_genbank_r$VERSION.lst
-cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt | grep 'ftp' > ar53_genbank_r$VERSION.lst
+
+5. For **each** assembly summary file, extract column 20 — the FTP URL for each assembly:
+
+```bash
+   export VERSION=238
+
+   cut -f20 assembly_summary_bacteria_refseq_nolargeproject.txt  | grep 'ftp' > bac120_refseq_r$VERSION.lst
+   cut -f20 assembly_summary_archaea_refseq_nolargeproject.txt   | grep 'ftp' > ar53_refseq_r$VERSION.lst
+   cut -f20 assembly_summary_bacteria_genbank_nolargeproject.txt | grep 'ftp' > bac120_genbank_r$VERSION.lst
+   cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt  | grep 'ftp' > ar53_genbank_r$VERSION.lst
 ```
 
 ### Download LPSN data.   
@@ -64,15 +69,25 @@ cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt | grep 'ftp' > ar53
 
 
 ### Generate 7-rank NCBI taxonomy
-NCBI taxonomy information should be placed in /srv/db/gtdb/metadata/<_release#_>/ncbi/taxonomy:
 
-Using the taxdump.tar.gz, assembly_summary_refseq.txt and assembly_summary_genbank.txt downloaded previously:
+Place NCBI taxonomy information in `/srv/db/gtdb/metadata/<release#>/ncbi/taxonomy`. Using the `taxdump.tar.gz`, `assembly_summary_refseq.txt`, and `assembly_summary_genbank.txt` downloaded previously:
 
-1. Run the ncbi_taxonomy.py script to create summary files of the NCBI taxonomy file:
-```
-mkdir standardised_taxonomy
-cd standardised_taxonomy
-gtdb_migration_tk parse_ncbi_taxonomy -t ../20190725/ --rb ../assembly_summary_bacteria_refseq.txt --ra ../assembly_summary_archaea_refseq.txt --gb ../assembly_summary_bacteria_genbank.txt --ga ../assembly_summary_archaea_genbank.txt -p ncbi_r202
+1. Run `gtdb_migration_tk parse_ncbi_taxonomy` to create summary files of the NCBI taxonomy:
+
+```bash
+   export VERSION=<release#>   # e.g. 238
+   export DATE=<YYYYMMDD>      # e.g. 20260915
+
+   mkdir standardised_taxonomy
+   cd standardised_taxonomy
+
+   gtdb_migration_tk parse_ncbi_taxonomy \
+       -t  ../taxdump_$DATE/ \
+       --rb ../assembly_summary_bacteria_refseq.txt \
+       --ra ../assembly_summary_archaea_refseq.txt \
+       --gb ../assembly_summary_bacteria_genbank.txt \
+       --ga ../assembly_summary_archaea_genbank.txt \
+       -p  ncbi_r$VERSION
 ```
 
 
