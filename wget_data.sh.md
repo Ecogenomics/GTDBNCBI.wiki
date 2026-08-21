@@ -1,3 +1,4 @@
+```bash
 #!/bin/bash
 # wget_data.sh — replacement for rsync_data.sh (NCBI retired rsync on 2026-06-01).
 # Downloads each genome assembly directory over HTTPS, skipping files that are
@@ -43,3 +44,4 @@ done < "$input"
 # this fixes anything pre-existing).
 find genomes -type d -exec chmod 755 {} + 2>/dev/null
 find genomes -type f -exec chmod 644 {} + 2>/dev/null
+```
