@@ -1,30 +1,35 @@
-Welcome to the GTDB wiki! This wiki contains information for GTDB developers.
+# GTDB Wiki
 
-Updating to a new release of RefSeq/GenBank (Bacteria/Archaea):
-* [[Sync with RefSeq/GenBank]]
-* [[Update database metadata]]
-* [[Updating GTDB species representatives]]
-* [[Infer and decorate tree for new release]]
-* [[Create SILVA SSU mapping file]]
-* [[Check Integrity of GTDB]]
-* [[Internal GTDB Release Notes]]
+Information for GTDB developers.
 
-Other guides:
-* [[Data dictionary]]
-* [[Update GTDB taxonomy]]
-* [[Generating data files for GTDB website]]
-* [[Create GTDB SSU tree]]
-* [[Update LTP Database]]
-* [[Explicitly defining synonym species]] (e.g. Shigella spp. being synonyms of E. coli)
-* [[Useful PostgresQL Commands]]
+## Update to a new RefSeq/GenBank release (Bacteria/Archaea)
 
-Running the GTDB tool:
-* [[Taxonomy]]
+1. [[Sync with RefSeq/GenBank]]
+2. [[Update database metadata]]
+3. [[Updating GTDB species representatives]]
+4. [[Infer and decorate tree for new release]]
+5. [[Create SILVA SSU mapping file]]
+6. [[Check Integrity of GTDB]]
+7. [[Internal GTDB Release Notes]]
 
-Updating to a new release of RefSeq/GenBank (Fungal):
-* [[Fungi - Sync with RefSeq/GenBank]]
+## Update to a new RefSeq/GenBank release (Fungal)
 
+- [[Fungi - Sync with RefSeq/GenBank]]
 
-Deprecated:
-* [[Generate new exception lists]]
+## Other guides
 
+- [[Data dictionary]]
+- [[Update GTDB taxonomy]]
+- [[Generating data files for GTDB website]]
+- [[Create GTDB SSU tree]]
+- [[Update LTP Database]]
+- [[Explicitly defining synonym species]] — e.g. *Shigella* spp. as synonyms of *E. coli*
+- [[Useful PostgreSQL Commands]]
+
+## Running the GTDB tool
+
+- [[Taxonomy]]
+
+## Deprecated
+
+- [[Generate new exception lists]]
