@@ -56,12 +56,12 @@ Download NCBI taxonomy on the **same day** you sync with NCBI.
 5. For **each** assembly summary file, extract column 20 — the FTP URL for each assembly:
 
 ```bash
-   export VERSION=238
+export VERSION=238
 
-   cut -f20 assembly_summary_bacteria_refseq_nolargeproject.txt  | grep 'ftp' > bac120_refseq_r$VERSION.lst
-   cut -f20 assembly_summary_archaea_refseq_nolargeproject.txt   | grep 'ftp' > ar53_refseq_r$VERSION.lst
-   cut -f20 assembly_summary_bacteria_genbank_nolargeproject.txt | grep 'ftp' > bac120_genbank_r$VERSION.lst
-   cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt  | grep 'ftp' > ar53_genbank_r$VERSION.lst
+cut -f20 assembly_summary_bacteria_refseq_nolargeproject.txt  | grep 'ftp' > bac120_refseq_r$VERSION.lst
+cut -f20 assembly_summary_archaea_refseq_nolargeproject.txt   | grep 'ftp' > ar53_refseq_r$VERSION.lst
+cut -f20 assembly_summary_bacteria_genbank_nolargeproject.txt | grep 'ftp' > bac120_genbank_r$VERSION.lst
+cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt  | grep 'ftp' > ar53_genbank_r$VERSION.lst
 ```
 
 ### Download LPSN data.   
@@ -75,13 +75,13 @@ Place NCBI taxonomy information in `/srv/db/gtdb/metadata/<release#>/ncbi/taxono
 1. Run `gtdb_migration_tk parse_ncbi_taxonomy` to create summary files of the NCBI taxonomy:
 
 ```bash
-   export VERSION=<release#>   # e.g. 238
-   export DATE=<YYYYMMDD>      # e.g. 20260915
+export VERSION=<release#>   # e.g. 238
+export DATE=<YYYYMMDD>      # e.g. 20260915
 
-   mkdir standardised_taxonomy
-   cd standardised_taxonomy
+mkdir standardised_taxonomy
+cd standardised_taxonomy
 
-   gtdb_migration_tk parse_ncbi_taxonomy \
+gtdb_migration_tk parse_ncbi_taxonomy \
        -t  ../taxdump_$DATE/ \
        --rb ../assembly_summary_bacteria_refseq.txt \
        --ra ../assembly_summary_archaea_refseq.txt \
