@@ -101,11 +101,11 @@ gtdb_migration_tk parse_ncbi_taxonomy \
    > files to identify which to remove **before** downloading.
 
 ```bash
-   gtdb_migration_tk clean_ftp \
-       --new_list_genomes assembly_summary_archaea_genbank_nolargeproject.txt,assembly_summary_archaea_refseq_nolargeproject.txt,assembly_summary_bacteria_genbank_nolargeproject.txt,assembly_summary_bacteria_refseq_nolargeproject.txt \
-       --ftp_genome_dir_file /srv/db/gtdb/metadata/release<release#>/ncbi/genome_dirs_ftp.tsv \
-       --report_dir report_clean_ftp/ \
-       --taxonomy_file standardised_taxonomy/ncbi_r<release#>_standardized.tsv
+gtdb_migration_tk clean_ftp \
+    --new_list_genomes assembly_summary_archaea_genbank_nolargeproject.txt,assembly_summary_archaea_refseq_nolargeproject.txt,assembly_summary_bacteria_genbank_nolargeproject.txt,assembly_summary_bacteria_refseq_nolargeproject.txt \
+    --ftp_genome_dir_file /srv/db/gtdb/metadata/release<release#>/ncbi/genome_dirs_ftp.tsv \
+    --report_dir report_clean_ftp/ \
+    --taxonomy_file standardised_taxonomy/ncbi_r<release#>_standardized.tsv
 ```
 
 2. **Download each genome over HTTPS** using [[wget_data.sh]].
