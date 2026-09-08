@@ -114,10 +114,10 @@ gtdb_migration_tk clean_ftp \
    > `wget_data.sh` skips unchanged files via `wget -N` (verified against NCBI's `Last-Modified` header).
 
 ```bash
-   cd /srv/db/ncbi/new_ftp_structure/
-   mkdir r<release#>_logs
+cd /srv/db/ncbi/new_ftp_structure/
+mkdir r<release#>_logs
 
-   cat /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/bac120_genbank_r<release#>.lst \
+cat /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/bac120_genbank_r<release#>.lst \
        | parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/wget_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
 ```
 
