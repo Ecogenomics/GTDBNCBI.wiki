@@ -123,60 +123,60 @@ done
 
 ## `verify_genomes.sh`
 
-Checks every downloaded genome against its own `md5checksums.txt` — the only reliable way to catch genomes left **incomplete** by 503 throttling or an interrupted run (wget's exit code and `-N` cannot). Files intentionally skipped during download (`README.txt` and the `*_assembly_structure` / `all_assembly_versions` / `representative` subtrees) are filtered out so their absence is not a false failure. Usage: `./verify_genomes.sh <list.lst> [--delete]`. Writes `<base>.bad` (bare URLs that failed); `--delete` removes each failed genome's directory so a follow-up sync re-downloads it cleanly (required, because `-N` would otherwise skip a partial file).
+Checks every downloaded genome against its own `md5checksums.txt` — the only reliable way to catch genomes left **incomplete** by 503 throttling or an interrupted run (wget's exit code and `-N` cannot). `md5sum` is local and CPU-bound (no NCBI limit), so this is where extra cores pay off: it fans out with GNU parallel. Files intentionally skipped during download (`README.txt` and the `*_assembly_structure` / `all_assembly_versions` / `representative` subtrees) are filtered out so their absence is not a false failure.
+
+Usage: `./verify_genomes.sh <list.lst> [jobs] [--delete]` (jobs default 8; use your core count). **Run it from `/srv/db/ncbi/new_ftp_structure/`** — it resolves genome dirs relative to `./genomes/`, same as the download scripts. Writes `<base>.bad` (bare URLs that failed); `--delete` removes each failed genome's directory so a follow-up sync re-downloads it cleanly (required, because `-N` would otherwise skip a partial file).
 
 ```bash
 #!/bin/bash
-# verify_genomes.sh — check downloaded NCBI genomes against their own md5checksums.txt.
-# Catches silently-incomplete or corrupt genomes that wget's exit code / -N cannot detect.
+# verify_genomes.sh — check downloaded NCBI genomes against md5checksums.txt, in parallel.
+# Usage: ./verify_genomes.sh <list.lst> [jobs] [--delete]   (run from .../new_ftp_structure/)
 set -u
+SELF=$(readlink -f "$0")   # absolute path, so parallel workers can re-invoke this script
 
-LST=${1:-}
-DELETE=0
-[ "${2:-}" = "--delete" ] && DELETE=1
-
-if [ -z "$LST" ] || [ ! -r "$LST" ]; then
-    echo "usage: $0 <list.lst> [--delete]" >&2
-    exit 2
+# ---- worker mode: check ONE genome; print its URL to stdout iff it FAILS ----
+if [ "${1:-}" = "--one" ]; then
+    delete=$2; url=$3
+    d="genomes/${url#https://ftp.ncbi.nlm.nih.gov/genomes/}"; d="${d%/}"
+    if [ ! -d "$d" ] || [ ! -f "$d/md5checksums.txt" ]; then
+        [ "$delete" = "1" ] && [ -d "$d" ] && rm -rf "$d"
+        echo "$url"; exit 0
+    fi
+    filtered=$(grep -v -E 'README\.txt|_assembly_structure/|/all_assembly_versions/|/representative/' "$d/md5checksums.txt")
+    if ( cd "$d" && printf '%s\n' "$filtered" | md5sum -c --quiet --strict ) >/dev/null 2>&1; then
+        :                      # ok -> print nothing
+    else
+        [ "$delete" = "1" ] && rm -rf "$d"
+        echo "$url"            # fail -> emit URL
+    fi
+    exit 0
 fi
+
+# ---- main: parse args and fan out ----
+LST=${1:-}
+[ -z "$LST" ] || [ ! -r "$LST" ] && { echo "usage: $0 <list.lst> [jobs] [--delete]" >&2; exit 2; }
+shift
+JOBS=8; DELETE=0
+for a in "$@"; do
+    case "$a" in
+        --delete) DELETE=1 ;;
+        [0-9]*)   JOBS=$a ;;
+    esac
+done
 
 base=$(basename "$LST"); base=${base%.lst}
 BAD="$PWD/${base}.bad"
-: > "$BAD"
+total=$(grep -cve '^[[:space:]]*$' "$LST")
 
-ok=0; bad=0; nodir=0; total=0
+note=""; [ "$DELETE" -eq 1 ] && note=" (delete on fail)"
+echo "Verifying ${base}: ${total} genomes, -j${JOBS}${note}"
+# each worker prints its URL to stdout only on failure -> collect into BAD.
+grep -v '^[[:space:]]*$' "$LST" | parallel --ungroup -j"$JOBS" "$SELF" --one "$DELETE" {} > "$BAD"
 
-while IFS= read -r url; do
-    [ -z "$url" ] && continue
-    total=$((total+1))
-    d="genomes/${url#https://ftp.ncbi.nlm.nih.gov/genomes/}"; d="${d%/}"
-
-    if [ ! -d "$d" ] || [ ! -f "$d/md5checksums.txt" ]; then
-        nodir=$((nodir+1)); echo "$url" >> "$BAD"
-        [ "$DELETE" -eq 1 ] && [ -d "$d" ] && rm -rf "$d"
-        continue
-    fi
-
-    # keep only files we actually download; strip excluded ones so absence != failure
-    filtered=$(grep -v -E 'README\.txt|_assembly_structure/|/all_assembly_versions/|/representative/' "$d/md5checksums.txt")
-
-    if ( cd "$d" && printf '%s\n' "$filtered" | md5sum -c --quiet --strict ) >/dev/null 2>&1; then
-        ok=$((ok+1))
-    else
-        bad=$((bad+1)); echo "$url" >> "$BAD"
-        [ "$DELETE" -eq 1 ] && rm -rf "$d"
-    fi
-
-    if [ $((total % 500)) -eq 0 ]; then
-        printf '\r  checked %s: ok=%s bad=%s missing=%s   ' "$total" "$ok" "$bad" "$nodir"
-    fi
-done < "$LST"
-
-printf '\r  checked %s: ok=%s bad=%s missing=%s   \n' "$total" "$ok" "$bad" "$nodir"
-failed=$((bad + nodir))
-echo "Failed verification: $failed  ->  $BAD"
-[ "$DELETE" -eq 1 ] && echo "(bad directories deleted; re-run sync on $BAD to refetch)"
-[ "$failed" -eq 0 ] && echo "All genomes verified clean."
+bad=$(grep -cve '^[[:space:]]*$' "$BAD")
+echo "Failed verification: ${bad} / ${total}  ->  $BAD"
+[ "$DELETE" -eq 1 ] && [ "$bad" -gt 0 ] && echo "(bad directories deleted; re-run sync on $BAD to refetch)"
+[ "$bad" -eq 0 ] && echo "All genomes verified clean."
 exit 0
 ```
 
@@ -187,11 +187,9 @@ cd /srv/db/ncbi/new_ftp_structure/
 L=/srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy
 
 for f in ar53_refseq bac120_refseq ar53_genbank bac120_genbank; do
-    ./sync_ncbi_list.sh "$L/${f}_r<release#>.lst"          # 1. download
-    ./verify_genomes.sh "$L/${f}_r<release#>.lst" --delete # 2. verify, delete bad
-    ./sync_ncbi_list.sh "${f}_r<release#>.bad"             # 3. refetch failures
-    ./verify_genomes.sh "$L/${f}_r<release#>.lst"          # 4. confirm clean (.bad empty)
+    ./sync_ncbi_list.sh "$L/${f}_r<release#>.lst"             # 1. download        (-j6, NCBI-limited)
+    ./verify_genomes.sh "$L/${f}_r<release#>.lst" 20 --delete # 2. verify + delete bad (-j20, CPU-bound)
+    ./sync_ncbi_list.sh "${f}_r<release#>.bad"                # 3. refetch failures
+    ./verify_genomes.sh "$L/${f}_r<release#>.lst" 20         # 4. confirm clean (.bad empty)
 done
 ```
-
-> Verification `md5sum`s every file, so it is I/O/CPU-bound locally (no NCBI limit) — this is where extra cores help. For the large `bac120` lists, split the list and run several `verify_genomes.sh` instances on the subsets in parallel.
