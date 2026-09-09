@@ -59,13 +59,60 @@ exit "$overall_rc"
 
 ## `sync_ncbi_list.sh`
 
-Runs `wget_data.sh` over one list with live progress; returns when the list is done.
+Runs `wget_data.sh` over one list with live progress; returns when the list is done. Usage: `./sync_ncbi_list.sh <list.lst> [jobs]` (jobs default 6). Writes `<base>.fail` (dead/failed URLs) and `<base>.log` (full wget output) in the current directory.
 
 ```bash
-./sync_ncbi_list.sh <path/to/list.lst> [jobs]     # jobs defaults to 6
+#!/bin/bash
+# sync_ncbi_list.sh — download every genome in ONE NCBI .lst via wget_data.sh,
+# with live progress and a per-list failure log. Returns only when the list is done.
+set -u
+
+WGET_DATA=/srv/db/ncbi/new_ftp_structure/wget_data.sh
+LST=${1:-}
+JOBS=${2:-6}     # NCBI throttles higher concurrency with HTTP 503; keep 6-8.
+
+if [ -z "$LST" ] || [ ! -r "$LST" ]; then
+    echo "usage: $0 <list.lst> [jobs]   (list not found: '$LST')" >&2
+    exit 2
+fi
+if [ ! -x "$WGET_DATA" ]; then
+    echo "error: $WGET_DATA not found or not executable" >&2
+    exit 2
+fi
+
+base=$(basename "$LST"); base=${base%.lst}
+FAIL="$PWD/${base}.fail"
+RUNLOG="$PWD/${base}.log"
+total=$(wc -l < "$LST")
+
+: > "$FAIL"
+: > "$RUNLOG"
+
+echo "Syncing ${base}: ${total} genomes, -j${JOBS}"
+echo "  fail log: $FAIL"
+echo "  run log : $RUNLOG"
+
+# Download in the background so we can print progress.
+cat "$LST" | parallel --ungroup -j"$JOBS" --delay 0.5 "$WGET_DATA" "$FAIL" {} > "$RUNLOG" 2>&1 &
+pid=$!
+
+while kill -0 "$pid" 2>/dev/null; do
+    done=$(grep -c '^>>>' "$RUNLOG" 2>/dev/null); done=${done:-0}
+    failed=$(wc -l < "$FAIL" 2>/dev/null); failed=${failed:-0}
+    printf '\r  %s / %s done, %s failed    ' "$done" "$total" "$failed"
+    sleep 5
+done
+wait "$pid"
+
+done=$(grep -c '^>>>' "$RUNLOG" 2>/dev/null); done=${done:-0}
+failed=$(wc -l < "$FAIL" 2>/dev/null); failed=${failed:-0}
+printf '\r  %s / %s done, %s failed    \n' "$done" "$total" "$failed"
+echo "Finished ${base}."
+[ "$failed" -gt 0 ] && echo "  -> ${failed} dead/failed URLs listed in $FAIL"
+exit 0
 ```
 
-Writes `<base>.fail` (dead/failed URLs) and `<base>.log` (full wget output) in the current directory. Loop over all four lists:
+Loop over all four lists:
 
 ```bash
 L=/srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy
@@ -76,14 +123,62 @@ done
 
 ## `verify_genomes.sh`
 
-Checks every downloaded genome against its own `md5checksums.txt` — the only reliable way to catch genomes left **incomplete** by 503 throttling or an interrupted run (wget's exit code and `-N` cannot). Files intentionally skipped during download (`README.txt` and the `*_assembly_structure` / `all_assembly_versions` / `representative` subtrees) are filtered out so their absence is not a false failure.
+Checks every downloaded genome against its own `md5checksums.txt` — the only reliable way to catch genomes left **incomplete** by 503 throttling or an interrupted run (wget's exit code and `-N` cannot). Files intentionally skipped during download (`README.txt` and the `*_assembly_structure` / `all_assembly_versions` / `representative` subtrees) are filtered out so their absence is not a false failure. Usage: `./verify_genomes.sh <list.lst> [--delete]`. Writes `<base>.bad` (bare URLs that failed); `--delete` removes each failed genome's directory so a follow-up sync re-downloads it cleanly (required, because `-N` would otherwise skip a partial file).
 
 ```bash
-./verify_genomes.sh <path/to/list.lst> [--delete]
-```
+#!/bin/bash
+# verify_genomes.sh — check downloaded NCBI genomes against their own md5checksums.txt.
+# Catches silently-incomplete or corrupt genomes that wget's exit code / -N cannot detect.
+set -u
 
-- Writes `<base>.bad` — bare URLs that failed verification.
-- `--delete` removes the directory of each failed genome so a follow-up `sync_ncbi_list.sh` re-downloads it cleanly (required, because `-N` would otherwise skip a partial file).
+LST=${1:-}
+DELETE=0
+[ "${2:-}" = "--delete" ] && DELETE=1
+
+if [ -z "$LST" ] || [ ! -r "$LST" ]; then
+    echo "usage: $0 <list.lst> [--delete]" >&2
+    exit 2
+fi
+
+base=$(basename "$LST"); base=${base%.lst}
+BAD="$PWD/${base}.bad"
+: > "$BAD"
+
+ok=0; bad=0; nodir=0; total=0
+
+while IFS= read -r url; do
+    [ -z "$url" ] && continue
+    total=$((total+1))
+    d="genomes/${url#https://ftp.ncbi.nlm.nih.gov/genomes/}"; d="${d%/}"
+
+    if [ ! -d "$d" ] || [ ! -f "$d/md5checksums.txt" ]; then
+        nodir=$((nodir+1)); echo "$url" >> "$BAD"
+        [ "$DELETE" -eq 1 ] && [ -d "$d" ] && rm -rf "$d"
+        continue
+    fi
+
+    # keep only files we actually download; strip excluded ones so absence != failure
+    filtered=$(grep -v -E 'README\.txt|_assembly_structure/|/all_assembly_versions/|/representative/' "$d/md5checksums.txt")
+
+    if ( cd "$d" && printf '%s\n' "$filtered" | md5sum -c --quiet --strict ) >/dev/null 2>&1; then
+        ok=$((ok+1))
+    else
+        bad=$((bad+1)); echo "$url" >> "$BAD"
+        [ "$DELETE" -eq 1 ] && rm -rf "$d"
+    fi
+
+    if [ $((total % 500)) -eq 0 ]; then
+        printf '\r  checked %s: ok=%s bad=%s missing=%s   ' "$total" "$ok" "$bad" "$nodir"
+    fi
+done < "$LST"
+
+printf '\r  checked %s: ok=%s bad=%s missing=%s   \n' "$total" "$ok" "$bad" "$nodir"
+failed=$((bad + nodir))
+echo "Failed verification: $failed  ->  $BAD"
+[ "$DELETE" -eq 1 ] && echo "(bad directories deleted; re-run sync on $BAD to refetch)"
+[ "$failed" -eq 0 ] && echo "All genomes verified clean."
+exit 0
+```
 
 Full download → verify → refetch loop:
 
