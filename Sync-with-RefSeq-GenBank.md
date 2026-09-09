@@ -108,17 +108,27 @@ gtdb_migration_tk clean_ftp \
     --taxonomy_file standardised_taxonomy/ncbi_r<release#>_standardized.tsv
 ```
 
-2. **Download each genome over HTTPS** using [[wget_data.sh]].
+2. **Download each genome over HTTPS.** Use the scripts documented in [[Genome download scripts]]:
 
    > NCBI [retired rsync on 1 June 2026](https://ncbiinsights.ncbi.nlm.nih.gov/2026/03/25/retire-rsync-support-ftp-downloads/);
    > `wget_data.sh` skips unchanged files via `wget -N` (verified against NCBI's `Last-Modified` header).
 
 ```bash
 cd /srv/db/ncbi/new_ftp_structure/
-mkdir r<release#>_logs
+L=/srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy
 
-cat /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/bac120_genbank_r<release#>.lst \
-       | parallel --eta -j20 /srv/db/ncbi/new_ftp_structure/wget_data.sh '<(' echo {} ')' '&&' echo finished {} '>>' bac120_gbk.log
+for f in ar53_refseq bac120_refseq ar53_genbank bac120_genbank; do
+    ./sync_ncbi_list.sh "$L/${f}_r<release#>.lst"      # downloads, -j6, per-list fail log
+done
+```
+
+3. **Verify integrity and re-fetch any incomplete genomes:**
+
+```bash
+for f in ar53_refseq bac120_refseq ar53_genbank bac120_genbank; do
+    ./verify_genomes.sh "$L/${f}_r<release#>.lst" --delete   # -> ${f}_r<release#>.bad
+    ./sync_ncbi_list.sh "${f}_r<release#>.bad"               # re-download the failures
+done
 ```
 
 ### Copy from NCBI Folder to GTDB Folder
