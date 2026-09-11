@@ -53,20 +53,8 @@ grep -v 'large multi-isolate project' assembly_summary_archaea_refseq.txt   > as
 sed -i '/^#/d' *_nolargeproject.txt
 ```
 
-5. For **each** assembly summary file, extract column 20 — the FTP URL for each assembly:
-
-```bash
-export VERSION=238
-
-cut -f20 assembly_summary_bacteria_refseq_nolargeproject.txt  | grep 'ftp' > bac120_refseq_r$VERSION.lst
-cut -f20 assembly_summary_archaea_refseq_nolargeproject.txt   | grep 'ftp' > ar53_refseq_r$VERSION.lst
-cut -f20 assembly_summary_bacteria_genbank_nolargeproject.txt | grep 'ftp' > bac120_genbank_r$VERSION.lst
-cut -f20 assembly_summary_archaea_genbank_nolargeproject.txt  | grep 'ftp' > ar53_genbank_r$VERSION.lst
-```
-
 ### Download LPSN data.   
 [[Select Strains]]
-
 
 ### Generate 7-rank NCBI taxonomy
 
