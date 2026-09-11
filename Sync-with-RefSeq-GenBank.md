@@ -96,28 +96,32 @@ gtdb_migration_tk clean_ftp \
     --taxonomy_file standardised_taxonomy/ncbi_r<release#>_standardized.tsv
 ```
 
-2. **Download each genome over HTTPS.** Use the scripts documented in [[Genome download scripts]]:
+2. **Download each NCBI genome over HTTPS.**:
 
    > NCBI [retired rsync on 1 June 2026](https://ncbiinsights.ncbi.nlm.nih.gov/2026/03/25/retire-rsync-support-ftp-downloads/);
-   > `wget_data.sh` skips unchanged files via `wget -N` (verified against NCBI's `Last-Modified` header).
 
 ```bash
 cd /srv/db/ncbi/new_ftp_structure/
-L=/srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy
+NCBI_DIR=/srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy
 
-for f in ar53_refseq bac120_refseq ar53_genbank bac120_genbank; do
-    ./sync_ncbi_list.sh "$L/${f}_r<release#>.lst"      # downloads, -j6, per-list fail log
-done
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_refseq.txt" -l assembly_summary_archaea_refseq.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_genbank.txt" -l assembly_summary_archaea_genbank.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_refseq.txt" -l assembly_summary_bacteria_refseq.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_genbank.txt" -l assembly_summary_bacteria_genbank.log
 ```
 
 3. **Verify integrity and re-fetch any incomplete genomes:**
 
+All genomes should sync with no failures reported (see *.fail files). Proper syncing can be double checked using:
+
 ```bash
-for f in ar53_refseq bac120_refseq ar53_genbank bac120_genbank; do
-    ./verify_genomes.sh "$L/${f}_r<release#>.lst" --delete   # -> ${f}_r<release#>.bad
-    ./sync_ncbi_list.sh "${f}_r<release#>.bad"               # re-download the failures
-done
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_refseq.txt" --verify-only -l assembly_summary_archaea_refseq-verify.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_genbank.txt" --verify-only -l assembly_summary_archaea_genbank-verify.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_refseq.txt" --verify-only -l assembly_summary_bacteria_refseq-verify.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_genbank.txt" --verify-only -l assembly_summary_bacteria_genbank-verify.log
 ```
+
+If there are genome assemblies that are failing, they can be removed using `--delete` and re-synced from NCBI.
 
 ### Copy from NCBI Folder to GTDB Folder
 
