@@ -95,7 +95,7 @@ gtdb_migration_tk clean_ftp \
     --taxonomy_file standardised_taxonomy/ncbi_r<release#>_standardized.tsv
 ```
 
-2. **Download each NCBI genome over HTTPS:**:
+2. **Download each NCBI genome over HTTPS:**
 
    > NCBI [retired rsync on 1 June 2026](https://ncbiinsights.ncbi.nlm.nih.gov/2026/03/25/retire-rsync-support-ftp-downloads/);
 
