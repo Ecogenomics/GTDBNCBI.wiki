@@ -63,7 +63,7 @@ Place NCBI taxonomy information in `/srv/db/gtdb/metadata/<release#>/ncbi/taxono
 1. Run `gtdb_migration_tk parse_ncbi_taxonomy` to create summary files of the NCBI taxonomy:
 
 ```bash
-export VERSION=<release#>   # e.g. 238
+export VERSION=<release#>   # e.g. 237
 export DATE=<YYYYMMDD>      # e.g. 20260915
 
 mkdir standardised_taxonomy
@@ -78,10 +78,9 @@ gtdb_migration_tk parse_ncbi_taxonomy \
        -p  ncbi_r$VERSION
 ```
 
-
 ### Update FTP directory
 
-1. **Remove deprecated genomes from the FTP directory.**
+1. **Remove deprecated genomes from the FTP directory:**
 
    > Because we download each genome individually from the assembly summary file, we
    > don't know which genomes have been removed upstream. We compare the previous
@@ -96,7 +95,7 @@ gtdb_migration_tk clean_ftp \
     --taxonomy_file standardised_taxonomy/ncbi_r<release#>_standardized.tsv
 ```
 
-2. **Download each NCBI genome over HTTPS.**:
+2. **Download each NCBI genome over HTTPS:**:
 
    > NCBI [retired rsync on 1 June 2026](https://ncbiinsights.ncbi.nlm.nih.gov/2026/03/25/retire-rsync-support-ftp-downloads/);
 
