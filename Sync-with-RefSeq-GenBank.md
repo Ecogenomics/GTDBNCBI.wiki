@@ -52,7 +52,7 @@ grep -v 'large multi-isolate project' assembly_summary_archaea_refseq.txt > asse
 
 ### Generate 7-rank NCBI taxonomy
 
-Place NCBI taxonomy information in `/srv/db/gtdb/metadata/<release#>/ncbi/taxonomy`. Using the `taxdump.tar.gz`, `assembly_summary_refseq.txt`, and `assembly_summary_genbank.txt` downloaded previously:
+Place NCBI taxonomy information in `/srv/db/gtdb/metadata/<release>/ncbi/taxonomy`. Using the `taxdump.tar.gz`, `assembly_summary_refseq.txt`, and `assembly_summary_genbank.txt` downloaded previously:
 
 1. Run `gtdb_migration_tk parse_ncbi_taxonomy` to create summary files of the NCBI taxonomy:
 
@@ -83,8 +83,8 @@ gtdb_migration_tk parse_ncbi_taxonomy \
 
 ```bash
 gtdb_migration_tk clean_ftp \
-    --new_list_genomes assembly_summary_archaea_genbank_nolargeproject.txt,assembly_summary_archaea_refseq_nolargeproject.txt,assembly_summary_bacteria_genbank_nolargeproject.txt,assembly_summary_bacteria_refseq_nolargeproject.txt \
-    --ftp_genome_dirs_file /srv/db/gtdb/metadata/release<prev_release>/ncbi/genome_dirs_ftp.tsv \
+    --new_list_genomes assembly_summary_archaea_genbank_nolargeproject.txt assembly_summary_archaea_refseq_nolargeproject.txt assembly_summary_bacteria_genbank_nolargeproject.txt assembly_summary_bacteria_refseq_nolargeproject.txt \
+    --ftp_genome_dirs_file /srv/db/gtdb/metadata/<prev_release>/ncbi/genome_dirs_ftp.tsv \
     --report_dir report_clean_ftp/ \
     --taxonomy_file standardised_taxonomy/ncbi_r<release>_standardized.tsv
 ```
@@ -120,13 +120,13 @@ If there are genome assemblies that are failing, they can be removed using `--de
 
 Create the new <release#> folder in `/srv/db/gtdb/genomes/ncbi/`:
 ```
-mkdir -p /srv/db/gtdb/genomes/ncbi/<release#>/refseq/
-mkdir -p /srv/db/gtdb/genomes/ncbi/<release#>/genbank/
+mkdir -p /srv/db/gtdb/genomes/ncbi/<release>/refseq/
+mkdir -p /srv/db/gtdb/genomes/ncbi/<release>/genbank/
 ```
 
 Before copying, list all records in GenBank and RefSeq FTP folders:	
 ```
-gtdb_migration_tk list_genomes -g /srv/db/ncbi/new_ftp_structure/genomes/all/ -o /srv/db/gtdb/metadata/<release#>/ncbi/genome_dirs_ftp.tsv
+gtdb_migration_tk list_genomes -n assembly_summary_archaea_genbank_nolargeproject.txt assembly_summary_archaea_refseq_nolargeproject.txt assembly_summary_bacteria_genbank_nolargeproject.txt assembly_summary_bacteria_refseq_nolargeproject.txt -g /srv/db/ncbi/new_ftp_structure/genomes/all -o /srv/db/gtdb/metadata/<release>/ncbi/genome_dirs_ftp.tsv
 ```
 
 Update RefSeq
