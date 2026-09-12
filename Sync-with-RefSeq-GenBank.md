@@ -47,12 +47,6 @@ grep -v 'large multi-isolate project' assembly_summary_bacteria_refseq.txt  > as
 grep -v 'large multi-isolate project' assembly_summary_archaea_refseq.txt   > assembly_summary_archaea_refseq_nolargeproject.txt
 ```
 
-4. Remove the first two lines (headers) from each `_nolargeproject.txt` file:
-
-```bash
-sed -i '/^#/d' *_nolargeproject.txt
-```
-
 ### Download LPSN data.   
 [[Select Strains]]
 
