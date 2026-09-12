@@ -108,10 +108,10 @@ gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_genbank_nola
 All genomes should sync with no failures reported (see *.fail files). Proper syncing can be double checked using:
 
 ```bash
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_refseq.txt" --verify-only -l assembly_summary_archaea_refseq-verify.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_genbank.txt" --verify-only -l assembly_summary_archaea_genbank-verify.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_refseq.txt" --verify-only -l assembly_summary_bacteria_refseq-verify.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_genbank.txt" --verify-only -l assembly_summary_bacteria_genbank-verify.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_refseq_nolargeproject.txt" --verify-only -l assembly_summary_archaea_refseq-verify.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_genbank_nolargeproject.txt" --verify-only -l assembly_summary_archaea_genbank-verify.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_refseq_nolargeproject.txt" --verify-only -l assembly_summary_bacteria_refseq-verify.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_genbank_nolargeproject.txt" --verify-only -l assembly_summary_bacteria_genbank-verify.log
 ```
 
 If there are genome assemblies that are failing, they can be removed using `--delete` and re-synced from NCBI.
