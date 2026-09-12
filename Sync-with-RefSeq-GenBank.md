@@ -1,7 +1,5 @@
 NCBI updates RefSeq/GenBank on odd-numbered months. We aim to update GTDB every 6 releases (September:data download/April: GTDB release. Genome assemblies are mirrored from NCBI's FTP site.
 
-> **Note (2026):** NCBI [retired rsync on 1 June 2026](https://ncbiinsights.ncbi.nlm.nih.gov/2026/03/25/retire-rsync-support-ftp-downloads/). Use `wget`/`curl` over HTTPS instead.
-
 ### Download latest NCBI taxonomy
 
 Download NCBI taxonomy on the **same day** you sync with NCBI.
@@ -72,7 +70,7 @@ gtdb_migration_tk parse_ncbi_taxonomy \
        -p  ncbi_r$VERSION
 ```
 
-### Update FTP directory
+### Update NCBI FTP sync directory
 
 1. **Remove deprecated genomes from the FTP directory:**
 
