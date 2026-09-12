@@ -78,15 +78,15 @@ gtdb_migration_tk parse_ncbi_taxonomy \
 
    > Because we download each genome individually from the assembly summary file, we
    > don't know which genomes have been removed upstream. We compare the previous
-   > release's `genome_dirs.tsv` against the current assembly summary / `*_r$VERSION.lst`
+   > release's `genome_dirs_ftp.tsv` against the current assembly summary
    > files to identify which to remove **before** downloading.
 
 ```bash
 gtdb_migration_tk clean_ftp \
     --new_list_genomes assembly_summary_archaea_genbank_nolargeproject.txt,assembly_summary_archaea_refseq_nolargeproject.txt,assembly_summary_bacteria_genbank_nolargeproject.txt,assembly_summary_bacteria_refseq_nolargeproject.txt \
-    --ftp_genome_dir_file /srv/db/gtdb/metadata/release<release#>/ncbi/genome_dirs_ftp.tsv \
+    --ftp_genome_dir_file /srv/db/gtdb/metadata/release<prev_release>/ncbi/genome_dirs_ftp.tsv \
     --report_dir report_clean_ftp/ \
-    --taxonomy_file standardised_taxonomy/ncbi_r<release#>_standardized.tsv
+    --taxonomy_file standardised_taxonomy/ncbi_r<release>_standardized.tsv
 ```
 
 2. **Download each NCBI genome over HTTPS:**
