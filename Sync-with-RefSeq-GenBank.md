@@ -84,7 +84,7 @@ gtdb_migration_tk parse_ncbi_taxonomy \
 ```bash
 gtdb_migration_tk clean_ftp \
     --new_list_genomes assembly_summary_archaea_genbank_nolargeproject.txt,assembly_summary_archaea_refseq_nolargeproject.txt,assembly_summary_bacteria_genbank_nolargeproject.txt,assembly_summary_bacteria_refseq_nolargeproject.txt \
-    --ftp_genome_dir_file /srv/db/gtdb/metadata/release<prev_release>/ncbi/genome_dirs_ftp.tsv \
+    --ftp_genome_dirs_file /srv/db/gtdb/metadata/release<prev_release>/ncbi/genome_dirs_ftp.tsv \
     --report_dir report_clean_ftp/ \
     --taxonomy_file standardised_taxonomy/ncbi_r<release>_standardized.tsv
 ```
