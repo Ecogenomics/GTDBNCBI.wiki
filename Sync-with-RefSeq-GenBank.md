@@ -41,10 +41,10 @@ cat assembly_summary_archaea_refseq.txt  assembly_summary_bacteria_refseq.txt  >
 3. Remove all genomes associated with `large multi-isolate project`:
 
 ```bash
-grep -v 'large multi-isolate project' assembly_summary_archaea_genbank.txt  > assembly_summary_archaea_genbank_nolargeproject.txt
+grep -v 'large multi-isolate project' assembly_summary_archaea_genbank.txt > assembly_summary_archaea_genbank_nolargeproject.txt
 grep -v 'large multi-isolate project' assembly_summary_bacteria_genbank.txt > assembly_summary_bacteria_genbank_nolargeproject.txt
-grep -v 'large multi-isolate project' assembly_summary_bacteria_refseq.txt  > assembly_summary_bacteria_refseq_nolargeproject.txt
-grep -v 'large multi-isolate project' assembly_summary_archaea_refseq.txt   > assembly_summary_archaea_refseq_nolargeproject.txt
+grep -v 'large multi-isolate project' assembly_summary_bacteria_refseq.txt > assembly_summary_bacteria_refseq_nolargeproject.txt
+grep -v 'large multi-isolate project' assembly_summary_archaea_refseq.txt > assembly_summary_archaea_refseq_nolargeproject.txt
 ```
 
 ### Download LPSN data.   
@@ -97,10 +97,10 @@ gtdb_migration_tk clean_ftp \
 cd /srv/db/ncbi/new_ftp_structure/
 NCBI_DIR=/srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy
 
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_refseq.txt" -l assembly_summary_archaea_refseq.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_genbank.txt" -l assembly_summary_archaea_genbank.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_refseq.txt" -l assembly_summary_bacteria_refseq.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_genbank.txt" -l assembly_summary_bacteria_genbank.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_refseq_nolargeproject.txt" -l assembly_summary_archaea_refseq.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_genbank_nolargeproject.txt" -l assembly_summary_archaea_genbank.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_refseq_nolargeproject.txt" -l assembly_summary_bacteria_refseq.log
+gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_genbank_nolargeproject.txt" -l assembly_summary_bacteria_genbank.log
 ```
 
 3. **Verify integrity and re-fetch any incomplete genomes:**
