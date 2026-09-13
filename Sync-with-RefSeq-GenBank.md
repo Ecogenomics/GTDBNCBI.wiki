@@ -24,47 +24,25 @@ gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release#>/ncbi -v
 gtdb_migration_tk select_genomes -n assembly_summary_archaea_genbank.txt.gz assembly_summary_archaea_refseq.txt.gz assembly_summary_bacteria_genbank.txt.gz assembly_summary_bacteria_refseq.txt.gz -o select_genomes
 ```
 
-1. Remove deprecated genomes from the FTP directory:
-
-Because we download each genome individually from the assembly summary file, we
-don't know which genomes have been suppressed (removed) at NCBI. We compare the previous
-GTDB release's `genome_dirs_ftp.tsv` file against the current NCBI assembly summary
-files to identify which genomes to remove from the FTP directory **before** downloading.
+2. Sync NCBI genomes that have been selected for inclusion in next GTDB release:
 
 ```bash
-gtdb_migration_tk clean_ftp \
-    --new_list_genomes assembly_summary_archaea_genbank_nolargeproject.txt assembly_summary_archaea_refseq_nolargeproject.txt assembly_summary_bacteria_genbank_nolargeproject.txt assembly_summary_bacteria_refseq_nolargeproject.txt \
-    --ftp_genome_dirs_file /srv/db/gtdb/metadata/<prev_release>/ncbi/genome_dirs_ftp.tsv \
-    --report_dir report_clean_ftp/ \
-    --taxonomy_file standardised_taxonomy/ncbi_r<release>_standardized.tsv
+gtdb_migration_tk ncbi_genome_sync --gtdb_selected_genomes /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --root genomes --log gtdb_selected_genomes-r<release>.log
 ```
 
-2. Download each NCBI genome over HTTPS:
+The sync includes removing any genomes that are no longer in GTDB, downloading all new genomes, and updating all data files that have changed for existing genomes.
 
    > Note: NCBI [retired rsync on 1 June 2026](https://ncbiinsights.ncbi.nlm.nih.gov/2026/03/25/retire-rsync-support-ftp-downloads/)
 
-```bash
-cd /srv/db/ncbi/new_ftp_structure
-NCBI_DIR=/srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy
-
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_refseq_nolargeproject.txt" -l assembly_summary_archaea_refseq.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_genbank_nolargeproject.txt" -l assembly_summary_archaea_genbank.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_refseq_nolargeproject.txt" -l assembly_summary_bacteria_refseq.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_genbank_nolargeproject.txt" -l assembly_summary_bacteria_genbank.log
-```
-
 3. Verify integrity and re-fetch any incomplete genomes:
 
-All genomes should sync with no failures reported (see *.fail files). Proper syncing can be double checked using:
+All genomes should sync with no failures reported (see *.fail file). Proper syncing can be double checked using:
 
 ```bash
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_refseq_nolargeproject.txt" --verify-only -l assembly_summary_archaea_refseq-verify.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_archaea_genbank_nolargeproject.txt" --verify-only -l assembly_summary_archaea_genbank-verify.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_refseq_nolargeproject.txt" --verify-only -l assembly_summary_bacteria_refseq-verify.log
-gtdb_migration_tk ncbi_sync -s "$NCBI_DIR/assembly_summary_bacteria_genbank_nolargeproject.txt" --verify-only -l assembly_summary_bacteria_genbank-verify.log
+gtdb_migration_tk ncbi_sync --gtdb_selected_genomes /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --verify-only -l gtdb_selected_genomes-r<release>-verify.log
 ```
 
-If there are genome assemblies that are failing, they can be removed using `--delete` and re-synced from NCBI using the *.fail files as input to `ncbi_sync`.
+If there are genome assemblies that are failing, they can be removed using `--delete` and re-synced from NCBI using the *.fail files as input to `ncbi_sync` with the `--retry` argument.
 
 ### Copy from NCBI FTP Directory to GTDB Directories
 
