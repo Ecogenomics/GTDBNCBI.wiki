@@ -4,19 +4,13 @@ NCBI updates RefSeq/GenBank on odd-numbered months. We aim to update GTDB annual
 
 Note: download NCBI metadata files on the **same day** you sync with NCBI genomes.
 
-1. Create the NCBI metadata directory:
+1. Download and extract the latest NCBI taxonomy and assembly summary files:
 
 ```bash
-mkdir -p /srv/db/gtdb/metadata/<release#>/ncbi
+gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release#>/ncbi
 ```
 
-2. Download and extract the latest NCBI taxonomy and assembly summary files:
-
-```bash
-gtdb_migration_tk ncbi_metadata_sync -o taxonomy
-```
-
-3. Do the same for fungal genomes: [[Fungi - Sync with RefSeq/GenBank]]
+2. Do the same for fungal genomes: [[Fungi - Sync with RefSeq/GenBank]]
 
 ### Download LPSN data
    
