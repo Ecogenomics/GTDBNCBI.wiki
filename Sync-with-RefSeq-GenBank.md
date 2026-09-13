@@ -18,6 +18,12 @@ gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release#>/ncbi -v
 
 ### Update NCBI FTP sync directory
 
+1. Determine NCBI genomes that will comprise the next GTDB release: 
+
+```bash
+gtdb_migration_tk select_genomes -n assembly_summary_archaea_genbank.txt.gz assembly_summary_archaea_refseq.txt.gz assembly_summary_bacteria_genbank.txt.gz assembly_summary_bacteria_refseq.txt.gz -o select_genomes
+```
+
 1. Remove deprecated genomes from the FTP directory:
 
 Because we download each genome individually from the assembly summary file, we
