@@ -1,39 +1,25 @@
 NCBI updates RefSeq/GenBank on odd-numbered months. We aim to update GTDB annually (September: data download; April: GTDB release). Genome assemblies are mirrored from NCBI's FTP site.
 
-### Download latest NCBI taxonomy
+### Download latest NCBI taxonomy and assembly summary files
 
-Download NCBI taxonomy on the **same day** you sync with NCBI.
+Note: download NCBI metadata files on the **same day** you sync with NCBI genomes.
 
-1. Create the NCBI taxonomy metadata directory:
-
-```bash
-mkdir -p /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
-```
-
-2. Download and extract the latest NCBI taxonomy database:
+1. Create the NCBI metadata directory:
 
 ```bash
-cd /srv/db/gtdb/metadata/<release#>/ncbi/taxonomy
-wget https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz
-mv taxdump.tar.gz taxdump_<date>.tar.gz   # e.g. taxdump_20220718.tar.gz
-mkdir taxdump_<date>
-tar xvzf taxdump_<date>.tar.gz -C taxdump_<date>
+mkdir -p /srv/db/gtdb/metadata/<release#>/ncbi
 ```
 
-### Download the latest RefSeq and GenBank assembly data
-
-1. Download to `/srv/db/gtdb/metadata/<release>/ncbi/taxonomy`:
+2. Download and extract the latest NCBI taxonomy and assembly summary files:
 
 ```bash
-wget https://ftp.ncbi.nlm.nih.gov/genomes/refseq/archaea/assembly_summary.txt  -O assembly_summary_archaea_refseq.txt
-wget https://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt -O assembly_summary_bacteria_refseq.txt
-wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/archaea/assembly_summary.txt -O assembly_summary_archaea_genbank.txt
-wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/bacteria/assembly_summary.txt -O assembly_summary_bacteria_genbank.txt
+gtdb_migration_tk ncbi_metadata_sync -o taxonomy
 ```
 
-2. Do the same for fungal genomes: [[Fungi - Sync with RefSeq/GenBank]]
+3. Do the same for fungal genomes: [[Fungi - Sync with RefSeq/GenBank]]
 
-### Download LPSN data   
+### Download LPSN data
+   
 [[Select Strains]]
 
 ### Generate 7-rank NCBI taxonomy
