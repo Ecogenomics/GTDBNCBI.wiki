@@ -48,7 +48,7 @@ If there are genome assemblies that are failing, they can be removed using `--de
 
 1. List all genome assemblies in the GenBank and RefSeq NCBI FTP directory:
 ```bash
-gtdb_migration_tk list_genomes -g /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --root /srv/db/ncbi/new_ftp_structure/genomes/all -o /srv/db/gtdb/metadata/<release>/ncbi/genome_dirs_ftp.tsv
+gtdb_migration_tk list_genomes -g /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz -d /srv/db/ncbi/new_ftp_structure/genomes/all -o /srv/db/gtdb/metadata/<release>/ncbi/genome_dirs_ftp.tsv
 ```
 
 Create the new <release> folder in `/srv/db/gtdb/genomes/ncbi/`:
