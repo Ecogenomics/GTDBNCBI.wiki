@@ -29,9 +29,6 @@ wget https://ftp.ncbi.nlm.nih.gov/genomes/refseq/archaea/assembly_summary.txt  -
 wget https://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt -O assembly_summary_bacteria_refseq.txt
 wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/archaea/assembly_summary.txt -O assembly_summary_archaea_genbank.txt
 wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/bacteria/assembly_summary.txt -O assembly_summary_bacteria_genbank.txt
-
-cat assembly_summary_archaea_genbank.txt assembly_summary_bacteria_genbank.txt > assembly_summary_genbank.txt
-cat assembly_summary_archaea_refseq.txt  assembly_summary_bacteria_refseq.txt  > assembly_summary_refseq.txt
 ```
 
 2. Do the same for fungal genomes: [[Fungi - Sync with RefSeq/GenBank]]
