@@ -24,10 +24,10 @@ gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release#>/ncbi -v
 gtdb_migration_tk select_genomes -n assembly_summary_archaea_genbank.txt.gz assembly_summary_archaea_refseq.txt.gz assembly_summary_bacteria_genbank.txt.gz assembly_summary_bacteria_refseq.txt.gz -o select_genomes
 ```
 
-2. Sync NCBI genomes that have been selected for inclusion in next GTDB release:
+2. Sync NCBI genomes that have been selected for inclusion in next GTDB release (from the /srv/db/ncbi/new_ftp_structure directory):
 
 ```bash
-gtdb_migration_tk ncbi_genome_sync --gtdb_selected_genomes /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --root genomes --log gtdb_selected_genomes-r<release>.log
+gtdb_migration_tk ncbi_genome_sync -g /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --root genomes --log gtdb_selected_genomes-r<release>.log
 ```
 
 The sync includes removing any genomes that are no longer in GTDB, downloading all new genomes, and updating all data files that have changed for existing genomes.
@@ -36,19 +36,19 @@ The sync includes removing any genomes that are no longer in GTDB, downloading a
 
 3. Verify integrity and re-fetch any incomplete genomes:
 
-All genomes should sync with no failures reported (see *.fail file). Proper syncing can be double checked using:
+All genomes should sync with no failures reported (see *.fail file). Proper syncing should be verified using:
 
 ```bash
-gtdb_migration_tk ncbi_sync --gtdb_selected_genomes /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --verify-only -l gtdb_selected_genomes-r<release>-verify.log
+gtdb_migration_tk ncbi_sync -g /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --verify-only -l gtdb_selected_genomes-r<release>-verify.log
 ```
 
 If there are genome assemblies that are failing, they can be removed using `--delete` and re-synced from NCBI using the *.fail files as input to `ncbi_sync` with the `--retry` argument.
 
 ### Copy from NCBI FTP Directory to GTDB Directories
 
-Before copying, list all records in GenBank and RefSeq FTP folders. This command also verifies that the NCBI FTP directory contains all and only the genomes specified in the NCBI assembly summary.
+1. List all genome assemblies in the GenBank and RefSeq NCBI FTP directory:
 ```bash
-gtdb_migration_tk list_genomes -n assembly_summary_archaea_genbank_nolargeproject.txt assembly_summary_archaea_refseq_nolargeproject.txt assembly_summary_bacteria_genbank_nolargeproject.txt assembly_summary_bacteria_refseq_nolargeproject.txt -g /srv/db/ncbi/new_ftp_structure/genomes/all -o /srv/db/gtdb/metadata/<release>/ncbi/genome_dirs_ftp.tsv
+gtdb_migration_tk list_genomes -g /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --root /srv/db/ncbi/new_ftp_structure/genomes/all -o /srv/db/gtdb/metadata/<release>/ncbi/genome_dirs_ftp.tsv
 ```
 
 Create the new <release> folder in `/srv/db/gtdb/genomes/ncbi/`:
