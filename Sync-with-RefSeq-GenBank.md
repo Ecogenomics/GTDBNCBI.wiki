@@ -4,7 +4,7 @@ NCBI updates RefSeq/GenBank on odd-numbered months. We aim to update GTDB annual
 
 Note: download NCBI metadata files on the **same day** you sync with NCBI genomes.
 
-This command will download the NCBI taxonomy and assembly summary files. It will also generate files with the standardised 7-rank NCBI taxonomy for each genome.
+This command downloads NCBI taxonomy and assembly summary files, and generate files with the standardised 7-rank NCBI taxonomy for each genome.
 
 1. Download and extract the latest NCBI taxonomy and assembly summary files:
 
