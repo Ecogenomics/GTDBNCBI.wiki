@@ -1,13 +1,15 @@
 NCBI updates RefSeq/GenBank on odd-numbered months. We aim to update GTDB annually (September: data download; April: GTDB release). Genome assemblies are mirrored from NCBI's FTP site.
 
-### Download latest NCBI taxonomy and assembly summary files
+### Download latest NCBI metadata files
 
 Note: download NCBI metadata files on the **same day** you sync with NCBI genomes.
+
+This command will download the NCBI taxonomy and assembly summary files. It will also generate files with the standardised 7-rank NCBI taxonomy for each genome.
 
 1. Download and extract the latest NCBI taxonomy and assembly summary files:
 
 ```bash
-gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release#>/ncbi
+gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release#>/ncbi -v 237
 ```
 
 2. Do the same for fungal genomes: [[Fungi - Sync with RefSeq/GenBank]]
@@ -15,28 +17,6 @@ gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release#>/ncbi
 ### Download LPSN data
    
 [[Select Strains]]
-
-### Generate 7-rank NCBI taxonomy
-
-Place NCBI taxonomy information in `/srv/db/gtdb/metadata/<release>/ncbi/taxonomy`. Using the `taxdump.tar.gz`, `assembly_summary_refseq.txt`, and `assembly_summary_genbank.txt` downloaded previously:
-
-1. Run `gtdb_migration_tk parse_ncbi_taxonomy` to create summary files of the NCBI taxonomy:
-
-```bash
-export VERSION=<release#>   # e.g. 237
-export DATE=<YYYYMMDD>      # e.g. 20260915
-
-mkdir standardised_taxonomy
-cd standardised_taxonomy
-
-gtdb_migration_tk parse_ncbi_taxonomy \
-       -t  ../taxdump_$DATE/ \
-       --rb ../assembly_summary_bacteria_refseq.txt \
-       --ra ../assembly_summary_archaea_refseq.txt \
-       --gb ../assembly_summary_bacteria_genbank.txt \
-       --ga ../assembly_summary_archaea_genbank.txt \
-       -p  ncbi_r$VERSION
-```
 
 ### Update NCBI FTP sync directory
 
