@@ -36,15 +36,6 @@ cat assembly_summary_archaea_refseq.txt  assembly_summary_bacteria_refseq.txt  >
 
 2. Do the same for fungal genomes: [[Fungi - Sync with RefSeq/GenBank]]
 
-3. Remove all genomes associated with `large multi-isolate project`:
-
-```bash
-grep -v 'large multi-isolate project' assembly_summary_archaea_genbank.txt > assembly_summary_archaea_genbank_nolargeproject.txt
-grep -v 'large multi-isolate project' assembly_summary_bacteria_genbank.txt > assembly_summary_bacteria_genbank_nolargeproject.txt
-grep -v 'large multi-isolate project' assembly_summary_bacteria_refseq.txt > assembly_summary_bacteria_refseq_nolargeproject.txt
-grep -v 'large multi-isolate project' assembly_summary_archaea_refseq.txt > assembly_summary_archaea_refseq_nolargeproject.txt
-```
-
 ### Download LPSN data   
 [[Select Strains]]
 
