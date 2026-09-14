@@ -15,7 +15,7 @@ The `lpsn_gss_file` file is obtained from the Download section of the [LPSN webs
 
 # Create date table
 ``` 
-gtdb_migration_tk strains date_table --lpsn_scraped_species_info parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file lpsn_gss_<date>.csv --output_file /srv/db/gtdb/metadata/<release>/strain_table/year_table.txt
+gtdb_migration_tk strains date_table --lpsn_scraped_species_info ./parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file lpsn_gss_<date>.csv --output_file /srv/db/gtdb/metadata/<release>/strain_table/lpsn_year_table.txt
 ```
 
 # Export GTDB metadata
@@ -25,7 +25,7 @@ gtdb_migration_tk strains date_table --lpsn_scraped_species_info parse_html/all_
 
 # Create summary table for each source
 ```
-gtdb_migration_tk strains type_table --lpsn_dir ../lpsn/lpsn_<lpsn_date>/parse_html/all_ranks/ --year_table year_table.tsv --metadata /srv/db/gtdb/metadata/<release>/strain_table/metadata_file.tsv --ncbi_names /srv/db/gtdb/metadata/<release>/ncbi/taxonomy/taxdump_<ncbi_date>/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/<release>/ncbi/taxonomy/taxdump_<ncbi_date>/nodes.dmp --cpus 2 --output_dir . --lpsn_gss_file ../lpsn/lpsn_<lpsn_date>/lpsn_gss_<gss_date>.csv
+gtdb_migration_tk strains type_table --lpsn_dir ./parse_html/all_ranks/ --year_table /srv/db/gtdb/metadata/<release>/strain_table/lpsn_year_table.txtyear_table.tsv --metadata /srv/db/gtdb/metadata/<release>/strain_table/metadata_file.tsv --ncbi_names /srv/db/gtdb/metadata/<release>/ncbi/taxonomy/taxdump_<ncbi_date>/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/<release>/ncbi/taxonomy/taxdump_<ncbi_date>/nodes.dmp --cpus 2 --output_dir . --lpsn_gss_file ../lpsn/lpsn_<lpsn_date>/lpsn_gss_<gss_date>.csv
 ```
 
 
