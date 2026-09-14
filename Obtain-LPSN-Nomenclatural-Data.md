@@ -20,7 +20,7 @@ gtdb_migration_tk strains date_table --lpsn_scraped_species_info ./parse_html/al
 
 # Export GTDB metadata
 ```
-
+gtdb metadata export --output /srv/db/gtdb/metadata/<release>/strain_table/gtdb_metadata_<version>.tsv
 ```
 
 # Create summary table for each source
