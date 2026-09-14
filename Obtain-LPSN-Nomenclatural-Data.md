@@ -15,12 +15,12 @@ The `lpsn_gss_file` file is obtained from the Download section of the [LPSN webs
 
 ### Create the date table
 ``` 
-gtdb_migration_tk strains date_table --lpsn_scraped_species_info /srv/db/gtdb/metadata/release<release#>/lpsn/parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file ../lpsn/lpsn_gss_2022-09-19.csv --output_file year_table.txt
+gtdb_migration_tk strains date_table --lpsn_scraped_species_info /srv/db/gtdb/metadata/<release>/lpsn/parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file ../lpsn/lpsn_gss_<date>.csv --output_file year_table.txt
 ```
 
 ### Create a summary table for each source
 ```
-gtdb_migration_tk strains type_table --lpsn_dir ../lpsn/lpsn_20240917/parse_html/all_ranks/ --year_table year_table.tsv --metadata /srv/db/gtdb/metadata/release226/strain_table/metadata_file.tsv --ncbi_names /srv/db/gtdb/metadata/release226/ncbi/taxonomy/taxdump_20240914/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/release226/ncbi/taxonomy/taxdump_20240914/nodes.dmp --cpus 2 --output_dir . --lpsn_gss_file ../lpsn/lpsn_20240917/lpsn_gss_2024-10-04.csv
+gtdb_migration_tk strains type_table --lpsn_dir ../lpsn/lpsn_<lpsn_date>/parse_html/all_ranks/ --year_table year_table.tsv --metadata /srv/db/gtdb/metadata/<release>/strain_table/metadata_file.tsv --ncbi_names /srv/db/gtdb/metadata/<release>/ncbi/taxonomy/taxdump_<ncbi_date>/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/<release>/ncbi/taxonomy/taxdump_<ncbi_date>/nodes.dmp --cpus 2 --output_dir . --lpsn_gss_file ../lpsn/lpsn_<lpsn_date>/lpsn_gss_<gss_date>.csv
 ```
 
 
