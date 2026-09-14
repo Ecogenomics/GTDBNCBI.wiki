@@ -15,7 +15,7 @@ The `lpsn_gss_file` file is obtained from the Download section of the [LPSN webs
 
 # Create date table
 ``` 
-gtdb_migration_tk strains date_table --lpsn_scraped_species_info /srv/db/gtdb/metadata/<release>/lpsn/parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file ../lpsn/lpsn_gss_<date>.csv --output_file year_table.txt
+gtdb_migration_tk strains date_table --lpsn_scraped_species_info parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file lpsn_gss_<date>.csv --output_file /srv/db/gtdb/metadata/<release>/strain_table/year_table.txt
 ```
 
 # Export GTDB metadata
