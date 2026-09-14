@@ -1,11 +1,11 @@
 We aim to update GTDB annually (September: NCBI data download; April: GTDB release). Genome assemblies are mirrored from NCBI's FTP site.
 
-Note: download NCBI metadata files on the **same day** you sync with NCBI genomes
+ > Note: download NCBI metadata files on the **same day** you sync with NCBI genomes
 
 # Conventions
 
-- <release>: release of GTDB being prepared (e.g. release237 or just 237 depending on context)
-- <prev_release>: prior release of GTDB that is being updated (e.g. release 232 or just 232 depending on context)
+- \<**release**\>: release of GTDB being prepared (e.g. release237 or just 237 depending on context)
+- \<**prev_release**\>: prior release of GTDB that is being updated (e.g. release 232 or just 232 depending on context)
 
 # Download latest NCBI metadata files
 
