@@ -10,14 +10,12 @@ We aim to update GTDB annually (September: NCBI data download; April: GTDB relea
 
 # Download latest NCBI metadata files
 
-1. Download the NCBI taxonomy and assembly summary files, and generate standardised 7-rank NCBI taxonomy files for each genome:
+Download the NCBI taxonomy and assembly summary files, and generate standardised 7-rank NCBI taxonomy files for each genome:
 ```bash
 gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release>/ncbi -r 237 --group PROK
 
 gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb_fungi/metadata/<release>/ncbi -r 237 --group FUNGI
 ```
-
-2. Do the same for fungal genomes: [[Fungi - Sync with RefSeq/GenBank]]
 
 # Download LPSN data
 
