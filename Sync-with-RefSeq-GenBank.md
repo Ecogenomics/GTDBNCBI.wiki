@@ -13,6 +13,7 @@ We aim to update GTDB annually (September: NCBI data download; April: GTDB relea
 1. Download the NCBI taxonomy and assembly summary files, and generate standardised 7-rank NCBI taxonomy files for each genome:
 ```bash
 gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release>/ncbi -v 237 --group PROK
+
 gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb_fungi/metadata/<release>/ncbi -v 237 --group FUNGI
 ```
 
@@ -41,13 +42,17 @@ gtdb_migration_tk lpsn parse_html --in_dir . -o parse_html/ --lpsn_gss_file lpsn
 1. Determine NCBI genomes that will comprise the next GTDB release: 
 
 ```bash
-gtdb_migration_tk select_genomes -n assembly_summary_archaea_genbank.txt.gz assembly_summary_archaea_refseq.txt.gz assembly_summary_bacteria_genbank.txt.gz assembly_summary_bacteria_refseq.txt.gz -o select_genomes
+gtdb_migration_tk select_genomes -n assembly_summary_archaea_genbank.txt.gz assembly_summary_archaea_refseq.txt.gz assembly_summary_bacteria_genbank.txt.gz assembly_summary_bacteria_refseq.txt.gz -o /srv/db/gtdb/metadata/<release>/ncbi/select_genomes
+
+gtdb_migration_tk select_genomes -n assembly_summary_fungi_genbank.txt.gz assembly_summary_fungi_refseq.txt.gz -o /srv/db/gtdb_fungi/metadata/<release>/ncbi/select_genomes
 ```
 
-2. Sync NCBI genomes that have been selected for inclusion in next GTDB release (from the /srv/db/ncbi/new_ftp_structure directory):
+2. Sync NCBI prokaryotic (/srv/db/ncbi/ftp_sync_prok) and fungal (/srv/db/ncbi/ftp_sync_fungi) genomes that have been selected for inclusion in next GTDB release (from the  directory):
 
 ```bash
 gtdb_migration_tk ncbi_genome_sync -g /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --root genomes --log gtdb_selected_genomes-r<release>.log
+
+gtdb_migration_tk ncbi_genome_sync -g /srv/db/gtdb_fungi/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --root genomes --log gtdb_selected_genomes-r<release>.log
 ```
 
 The sync includes removing any genomes that are no longer in GTDB, downloading new genomes, and updating files that have changed for existing genomes.
