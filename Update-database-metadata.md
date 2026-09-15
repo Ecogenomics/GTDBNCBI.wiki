@@ -7,7 +7,7 @@ NCBI gene calling is very conservative. This can negatively impact the CheckM es
 
 *Prodigal version: v2.6.3*
 ```
-module load biolib prodigal (optional)
+module load prodigal (optional)
 gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genome_dirs.tsv -c 30 -l logs/prodigal.log
 ```
 
