@@ -45,7 +45,7 @@ gtdb_migration_tk select_genomes -n assembly_summary_archaea_genbank.txt.gz asse
 gtdb_migration_tk select_genomes -n assembly_summary_fungi_genbank.txt.gz assembly_summary_fungi_refseq.txt.gz -o /srv/db/gtdb_fungi/metadata/<release>/ncbi/select_genomes
 ```
 
-2. Sync NCBI prokaryotic (/srv/db/ncbi/ftp_sync_prok) and fungal (/srv/db/ncbi/ftp_sync_fungi) genomes that have been selected for inclusion in next GTDB release (from the  directory):
+2. Sync NCBI prokaryotic (/srv/db/ncbi/ftp_sync_prok) and fungal (/srv/db/ncbi_ftp_sync/fungi) genomes that have been selected for inclusion in next GTDB release (from the  directory):
 
 ```bash
 gtdb_migration_tk ncbi_genome_sync -g /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --root genomes --log gtdb_selected_genomes-r<release>.log
