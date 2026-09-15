@@ -7,4 +7,7 @@
   - 58.5 hours using 16 requests per second (--rate 16)
   - 1 failed genomes (GCF_056491165.1 which is now suppressed at NCBI)
 
-- Bacterial GenBank genomes (assembly_summary_bacteria_genbank_nolargeproject.txt):
+- GTDB Migration Tk was modified after the RefSeq genomes were sync'ed to just sync all required genomes for a GTDB release:
+  - 1,346,119 total genomes: 199,839 new genomes; 83,285 requiring update
+  - 43 hours using 20 requests per second (--rate 20)
+  - 1 failed genomes (GCA_056491145.1 which is now suppressed at NCBI)
