@@ -1,6 +1,6 @@
 We aim to update GTDB annually (September: NCBI data download; April: GTDB release). Genome assemblies are mirrored from NCBI's FTP site.
 
- > Note: download NCBI metadata files on the **same day** you sync with NCBI genomes
+ > Note: download NCBI and LPSN metadata files on the **same day** you sync with NCBI genomes
 
 # Conventions
 
