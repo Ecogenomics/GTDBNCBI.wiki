@@ -1,10 +1,6 @@
-Metadata for NCBI genomes needs to be generated after syncing with RefSeq and GenBank. Most of this data is calculated externally to the GTDB to improve efficiency.\
-In general, scripts need to be run once for RefSeq and then again for GenBank.
+Metadata for NCBI genomes needs to be generated after syncing with RefSeq and GenBank. Most of this data is calculated externally to the GTDB to improve efficiency. In general, scripts need to be run once for RefSeq and then again for GenBank.
 
-Ideally, metadata would only be generated when required, but it some cases it is calculated _de novo_ for all genomes for simplicity. Some data should be calculated _de novo_ for all genomes on a regular bases. For example, 16S classification when there is a new SILVA/LTP database.
-
-All scripts have been moved in [gtdb_migration_tk](https://github.com/Ecogenomics/gtdb-migration-tk).\
-**TODO**: develop a clean conda image for gtdb_migration_tk dev
+Ideally, metadata would only be generated when required, but in some cases it is calculated _de novo_ for all genomes for simplicity. Some data should be calculated _de novo_ for all genomes on a regular bases. For example, 16S classification when there is a new SILVA/LTP database.
 
 ### Call genes on RefSeq and GenBank genomes
 NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and results in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal:
