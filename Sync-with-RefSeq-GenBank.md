@@ -6,11 +6,11 @@ We aim to update GTDB annually (September: NCBI data download; April: GTDB relea
 
 - \<**release**\>: release of GTDB being prepared (e.g. release237 or just 237 depending on context)
 - \<**prev_release**\>: prior release of GTDB that is being updated (e.g. release 232 or just 232 depending on context)
+- \<**date**\>: date in YYYYMMDD format
 
 # Download latest NCBI metadata files
 
 1. Download the NCBI taxonomy and assembly summary files, and generate standardised 7-rank NCBI taxonomy files for each genome:
-
 ```bash
 gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release>/ncbi -v 237
 ```
@@ -18,8 +18,22 @@ gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release>/ncbi -v 
 2. Do the same for fungal genomes: [[Fungi - Sync with RefSeq/GenBank]]
 
 # Download LPSN data
+
+1. Pull LPSN data from website:
+```bash
+gtdb_migration_tk lpsn pull_html -o /srv/db/gtdb/metadata/<release>/lpsn/lpsn_<date>
+```
+
+It may be necessary to run `lpsn pull_html` multiple times since downloading of LPSN pages can fail. Failed downloads are indicated in the *_failed.lst files. The `--skip_taxa_per_letter_dl` can be used to speed up additional runs of `pull_html`. There should be no failed downloads before proceeding with `lpsn parse_html`.
+
+2. Download the `lpsn_gss_file` file from the Download section of the [LPSN website](https://lpsn.dsmz.de).
+
+3. Generate metadata files from the LPSN website and GSS file:
+```bash
+gtdb_migration_tk lpsn parse_html --in_dir . -o parse_html/ --lpsn_gss_file lpsn_gss_2022-09-19.csv
+```
    
- - see [[Obtain LPSN Nomenclatural Data]]
+ - WIP: remaining instructions under [[Obtain LPSN Nomenclatural Data]] need to be run after GTDB database is created
 
 # Update NCBI FTP sync directory
 
