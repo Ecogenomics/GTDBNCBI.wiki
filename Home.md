@@ -2,7 +2,7 @@
 
 Information for GTDB developers.
 
-## Update to a new RefSeq/GenBank release (Bacteria/Archaea)
+## Update to a new RefSeq/GenBank release (Bacteria, Archaea, and Fungi)
 
 1. [[Download NCBI metadata and genome assembly data]]
 2. [[Update database metadata]]
@@ -11,10 +11,6 @@ Information for GTDB developers.
 5. [[Create SILVA SSU mapping file]]
 6. [[Check Integrity of GTDB]]
 7. [[Internal GTDB Release Notes]]
-
-## Update to a new RefSeq/GenBank release (Fungal)
-
-- [[Fungi - Sync with RefSeq/GenBank]]
 
 ## Other guides
 
