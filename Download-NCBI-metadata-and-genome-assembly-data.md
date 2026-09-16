@@ -70,13 +70,13 @@ gtdb_migration_tk ncbi_genome_sync --retry ncbi_genome_sync-r<release>.fail --ro
 All genomes should sync with no failures reported (see *.fail file). Proper syncing should then be verified using:
 
 ```bash
-gtdb_migration_tk ncbi_sync -g /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --root genomes --verify-only -l gtdb_selected_genomes-r<release>-verify.log
+gtdb_migration_tk ncbi_genome_sync -g /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --root genomes --verify-only -l gtdb_selected_genomes-r<release>-verify.log
 ```
 
 Any genome with a file that does not match it's checksum will be reported in the *.bad file. This can happen due to bit rot or because a file has been accidently changed. For such genomes, the full genome directory can be deleted and then resynced, e.g.: 
 
 ```bash
-gtdb_migration_tk ncbi_sync --retry /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes-r<release>-verify.bad --root genomes --verify --delete -l gtdb_selected_genomes-r<release>-fix.log
+gtdb_migration_tk ncbi_genome_sync --retry /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes-r<release>-verify.bad --root genomes --verify --delete -l gtdb_selected_genomes-r<release>-fix.log
 ```
 
 # Copy from NCBI FTP directory to GTDB directories
