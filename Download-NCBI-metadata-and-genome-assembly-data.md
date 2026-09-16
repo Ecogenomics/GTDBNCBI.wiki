@@ -57,15 +57,27 @@ The sync includes removing any genomes that are no longer in GTDB, downloading n
 
    > Note: NCBI [retired rsync on 1 June 2026](https://ncbiinsights.ncbi.nlm.nih.gov/2026/03/25/retire-rsync-support-ftp-downloads)
 
-3. Verify integrity and re-fetch any incomplete genomes:
+3. Retry genomes that failed to sync
 
-All genomes should sync with no failures reported (see *.fail file). Proper syncing can be verified using:
+Genome assemblies that failed to sync are given in the *.fail file. These should be manually inspected. Often these will be genomes that have been suppressed at NCBI and no longer have a complete set of data files on the NCBI FTP site. Such failures are acceptable. However, it is possible to have genomes that have failed unexpectedly (e.g. due to a temporary network error or exceeding NCBI's request rate limit). Syncing of such genomes should be retried using the --retry argument, e.g.:
+
+```bash
+gtdb_migration_tk ncbi_genome_sync --retry ncbi_genome_sync-r<release>.fail --root genomes --log ncbi_genome_sync-r<release>-retry.log
+```
+
+3. Verify integrity and re-fetch any corrupt genomes:
+
+All genomes should sync with no failures reported (see *.fail file). Proper syncing should then be verified using:
 
 ```bash
 gtdb_migration_tk ncbi_sync -g /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes.tsv.gz --root genomes --verify-only -l gtdb_selected_genomes-r<release>-verify.log
 ```
 
-If there are genome assemblies that are failing, they should first be manually inspected. Often these will be genomes that have been suppressed at NCBI and no longer have a complete set of data files on the NCBI FTP site. Such failures are acceptable. If there are genomes that have failed unexpectly, they can be removed using `--delete` and re-synced from NCBI using the *.fail files as input to `ncbi_sync` with the `--retry` argument.
+Any genome with a file that does not match it's checksum will be reported in the *.bad file. This can happen due to bit rot or because a file has been accidently changed. For such genomes, the full genome directory can be deleted and then resynced, e.g.: 
+
+```bash
+gtdb_migration_tk ncbi_sync -g /srv/db/gtdb/metadata/<release>/ncbi/select_genomes/gtdb_selected_genomes-r<release>-verify.bad --root genomes --verify --delete -l gtdb_selected_genomes-r<release>-fix.log
+```
 
 # Copy from NCBI FTP directory to GTDB directories
 
