@@ -1,4 +1,4 @@
-# Syncing NCBI Genomes
+# Syncing Prokaryotic NCBI Genomes
 
 - sync of Archaea done partially by Pierre and partially by Donovan using different scripts; have settled on the method implemented as ncbi_sync in the GTDB Migration Tk which specifically limits requests per second to minimize errors messages from NCBI
 
@@ -11,3 +11,15 @@
   - 1,346,119 total genomes: 199,839 new genomes; 83,285 requiring update
   - 43 hours using 20 requests per second (--rate 20)
   - 1 failed genomes (GCA_056491145.1 which is now suppressed at NCBI)
+
+- Verification of FTP sync:
+  - 
+
+# Syncing Fungal NCBI Genomes
+
+- Sync of fungal genomes:
+  - 26,328 genomes with 19,2000 unchanged
+  - ~2 hrs with 20 requests per second
+  - 230 genomes failed, but these were all HTTP 404 errors and manual spot checking confirmed these are genomes without the required NCBI data files
+
+- Verification of FTP sync:
