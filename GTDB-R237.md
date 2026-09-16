@@ -23,3 +23,5 @@
   - 230 genomes failed, but these were all HTTP 404 errors and manual spot checking confirmed these are genomes without the required NCBI data files
 
 - Verification of FTP sync:
+  - 18 min to verify 26,328 genomes
+  - 230 genomes reported as missing a directory as expected
