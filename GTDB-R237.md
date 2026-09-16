@@ -13,7 +13,7 @@
   - 1 failed genomes (GCA_056491145.1 which is now suppressed at NCBI)
 
 - Verification of FTP sync:
-  - 
+  - 1,319 genomes passed verification after fix to GTDB Migration Tk to check the uncompressed_checksums.txt file. Unfortunately, the md5checksums.txt file is out-of-date for a small number of *_fcs_report.txt report files, but the correct MD5 sum is in uncompressed_checksums.txt file.
 
 # Syncing Fungal NCBI Genomes
 
