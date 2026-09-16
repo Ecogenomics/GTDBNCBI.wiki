@@ -79,6 +79,8 @@ Any genome with a file that does not match it's checksum will be reported in the
 gtdb_migration_tk ncbi_genome_sync --retry gtdb_selected_genomes-r<release>-verify.bad --root genomes --verify --delete -l gtdb_selected_genomes-r<release>-fix.log
 ```
 
+Running `--verify-only` will also report any additional files found for a genome assembly in the *.extra file. These are files not required by GTDB and in general should no be present here as the NCBI sync is meant to be a mirror of files required by GTDB. Such files should be manually removed.
+
 # Copy from NCBI FTP directory to GTDB directories
 
 1. List all genome assemblies in the GenBank and RefSeq NCBI FTP directory:
