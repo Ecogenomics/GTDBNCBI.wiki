@@ -3,9 +3,15 @@ Metadata for NCBI genomes needs to be generated after syncing with RefSeq and Ge
 ### Call genes on RefSeq and GenBank genomes
 NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and results in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal to ensure they are called in a consistent manner:
 
-*Prodigal version: v2.6.3*
+1. Predict translation tables using gTranslate and compare to NCBI translation table data:
+```bash
+gtdb_migration_tk trans_table -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -c 96 -l logs/trans_table.log
 ```
-gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genome_dirs.tsv -c 30 -l logs/prodigal.log
+
+2. Call genes using Prodigal:
+*Prodigal version: v2.6.3*
+```bash
+gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -c 30 -l logs/prodigal.log
 ```
 
 ### Search and Align HMMs:
