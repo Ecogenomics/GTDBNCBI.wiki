@@ -30,3 +30,5 @@
   - 230 genomes reported as missing a directory as expected
 
 - Copy genomes to GTDB genome directory
+  - 26,098 genomes to copy (674 RefSeq, 25,424 GenBank)
+  - ~1 hr
