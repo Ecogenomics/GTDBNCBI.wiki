@@ -1,11 +1,13 @@
 Metadata for NCBI genomes needs to be generated after syncing with RefSeq and GenBank. Most of this data is calculated externally to the GTDB to improve efficiency. Ideally, metadata would only be generated when required, but in some cases it is calculated _de novo_ for all genomes for simplicity. Some data should be calculated _de novo_ for all genomes on a regular bases. For example, 16S classification when there is a new SILVA/LTP database.
 
+ > Note: commands should be run from `/srv/db/gtdb/metadata/<release>`
+
 ### Call genes on RefSeq and GenBank genomes
 NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and results in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal to ensure they are called in a consistent manner:
 
 1. Predict translation tables using gTranslate and compare to NCBI translation table data:
 ```bash
-gtdb_migration_tk trans_table -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -c 96 -l logs/trans_table.log
+gtdb_migration_tk trans_table -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -o translation_tables -c 96 -l logs/trans_table.log
 ```
 
 gTranslate is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. A comparison with NCBI translation table data is given in `ncbi_tt_comparison.tsv`. Conflicts between gTranslate and NCBI are marked with a `conflict` tag. These should be reviewed to ensure gTranslate is correct. If gTranslate appears to be incorrect, a corrections file needs to be manually produced which is a two column TSV file with the headers genome_id and translation_table. This can be provided in the next step and will override the gTranslate prediction.
@@ -13,7 +15,7 @@ gTranslate is run on batches of genomes (default = 10,000) so it can be run acro
 2. Call genes using Prodigal:
 *Prodigal version: v2.6.3*
 ```bash
-gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -c 30 -l logs/prodigal.log
+gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv --trans_table translation_tables/gtranslate.translation_table_summary.tsv -c 30 -l logs/prodigal.log
 ```
 
 ### Search and Align HMMs:
