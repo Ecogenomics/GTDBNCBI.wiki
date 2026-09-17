@@ -26,7 +26,7 @@
   - 17 genomes where uncompressed_checksums.txt was used to validated file MD5 checksum
 
 - Verification of FTP sync:
-  - 18 min to verify 26,328 genomes
+  - 22 min to verify 26,328 genomes
   - 230 genomes reported as missing a directory as expected
 
 - Copy genomes to GTDB genome directory
