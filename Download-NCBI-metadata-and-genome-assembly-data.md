@@ -98,17 +98,11 @@ gtdb_migration_tk update_genomes --ftp_directory /srv/db/ncbi_ftp_sync/prok/geno
 gtdb_migration_tk update_genomes --ftp_directory /srv/db/ncbi_ftp_sync/fungi/genomes --new_directory /srv/db/gtdb_fungi/genomes/ncbi/<release> --ftp_genome_dirs_file /srv/db/gtdb_fungi/metadata/<release>/ncbi/genome_dirs_ftp.tsv --old_genome_dirs_file /srv/db/gtdb/genomes/ncbi/<prev_release>/genome_dirs.tsv
 ```
 
-***
+3. Resolved genomes requiring manual curation:
+  
+In general, this step should not be required. However, if the expected set of files for a genome have become compromised it is possible that the `update_genomes` step will encounter a situation it can't resolve. Such cases are written to the `report.log` file (grep `to_curate`) and must be manually inspected and resolved.
 
-**Optional Step**: Manually curate conflicting genomes.    
-Sometimes (rarely), NCBI versioning of assembly is conflicting(GCF_000026325.1_ASM2632v1,GCF_000026325.1_ASM2632v2). The log has to be updated manually.
-To track which assembly is conflicting:
-```
-grep 'to_curate' report_gcf.log
-```
-Go to the genome directory, clean it ( remove duplicate assembly report, copy the proper version..etc) and updated the status ( unmodified/modified...) in report_gcf.log
-
-***
+# Next step
 
 Next steps of the update are under [[Update database metadata]].
  
