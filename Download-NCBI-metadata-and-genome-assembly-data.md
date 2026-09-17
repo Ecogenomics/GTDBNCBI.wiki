@@ -110,57 +110,5 @@ Go to the genome directory, clean it ( remove duplicate assembly report, copy th
 
 ***
 
-
-List all records in the new RefSeq folder
-```
-gtdb_migration_tk list_genomes -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq -o /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv
-```
-Update GenBank folder
-```
-gtdb_migration_tk update_genbank    
---ftp_genbank_directory /srv/db/ncbi/new_ftp_structure/genomes/all/    
---new_genbank_directory ~/tmp_dir/test_update_refseq_multithreads/    
---new_ftp_genbank_dirs_file /srv/db/gtdb/metadata/release<current_release#>/ncbi/ftp_genome_dirs.tsv    
---old_genbank_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release<old_release#>/genbank/genome_dirs.tsv    
---arc_assembly_summary /srv/db/gtdb/metadata/release<current_release#>/ncbi/taxonomy/assembly_summary_archaea_genbank.txt    
---bac_assembly_summary /srv/db/gtdb/metadata/release<current_release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt    
---cpus 30    
---new_refseq_genome_dirs_file /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv
-```
-List all records in the new Genbank folder:
-```
-gtdb_migration_tk list_genomes -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/ -o /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv
-```
-
-For the next steps of the update, go to [[Update database metadata]]
-  
-====================================================================================================================
-
-*_How update_refseq_from_ftp.py works (TO REVIEW):_
-
-* For each domain:
-    * List the RefSeq records present in the FTP folder (they have to be qualified as latest)
-    * List the RefSeq records present in the previous GTDB folder
-    * If a genome is present in the FTP list but not in the old GTDB list:
-        * Add the genome folder to the new gtdb folder
-    * If the new genome is actually a new version of an existing genome:
-        * Replace the old one by this new one
-    * If a genome is not present in the FTP:
-        * Delete the genome from GTDB
-        * Modify the lists having the deleted genomes.
-    * If the genomes is present in both FTP and old GTDB:
-        * Compare the checksum file of the 2 folder
-        * If the checksum of the genomic.fna.gz and/or protein.faa.gz files are different:
-            * Copy the FTP folder to the new GTDB folder
-            * Unzip all gz file in the new GTDB folder
-            * Update the sha sizes in the GTDB
-        * If checksum of the genomic.fna.gz and/or protein.faa.gz files are the same:
-            * Copy the old GTDB folder to the new GTDB folder
-            * Compare the genbank files between the GTDB folder and FTP folder:
-            * If there is a change:
-                 * Copy the genbank files from FTP that are different from the GTDB folder
-                 * Copy the checksum files from FTP
-             * Compare the report files between the GTDB folder and FTP folder:
-             * If there is a change:
-                 * Copy the report files from FTP that are different from the GTDB folder
-		
+Next steps of the update are under [[Update database metadata]].
+ 
