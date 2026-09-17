@@ -1,4 +1,4 @@
-# Syncing Prokaryotic NCBI Genomes
+# Prokaryotic Genomes
 
 - sync of Archaea done partially by Pierre and partially by Donovan using different scripts; have settled on the method implemented as ncbi_sync in the GTDB Migration Tk which specifically limits requests per second to minimize errors messages from NCBI
 
@@ -17,7 +17,7 @@
 
 - Copy genomes to GTDB genome directory
 
-# Syncing Fungal NCBI Genomes
+# Fungal Genomes
 
 - Sync of fungal genomes:
   - 26,328 genomes all download from scratch
