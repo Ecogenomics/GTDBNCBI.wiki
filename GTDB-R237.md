@@ -15,13 +15,18 @@
 - Verification of FTP sync:
   - 1,319 genomes passed verification after fix to GTDB Migration Tk to check the uncompressed_checksums.txt file. Unfortunately, the md5checksums.txt file is out-of-date for a small number of *_fcs_report.txt report files, but the correct MD5 sum is in uncompressed_checksums.txt file.
 
+- Copy genomes to GTDB genome directory
+
 # Syncing Fungal NCBI Genomes
 
 - Sync of fungal genomes:
-  - 26,328 genomes with 19,2000 unchanged
-  - ~2 hrs with 20 requests per second
-  - 230 genomes failed, but these were all HTTP 404 errors and manual spot checking confirmed these are genomes without the required NCBI data files
+  - 26,328 genomes all download from scratch
+  - ~5 hrs with 20 requests per second
+  - 230 genomes failed with HTTP 404 errors; manual spot checking confirmed these are genomes without required NCBI data files
+  - 17 genomes where uncompressed_checksums.txt was used to validated file MD5 checksum
 
 - Verification of FTP sync:
   - 18 min to verify 26,328 genomes
   - 230 genomes reported as missing a directory as expected
+
+- Copy genomes to GTDB genome directory
