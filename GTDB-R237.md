@@ -16,6 +16,8 @@
   - 1,319 genomes passed verification after fix to GTDB Migration Tk to check the uncompressed_checksums.txt file. Unfortunately, the md5checksums.txt file is out-of-date for a small number of *_fcs_report.txt report files, but the correct MD5 sum is in uncompressed_checksums.txt file.
 
 - Copy genomes to GTDB genome directory
+  - copied 1,043,035 genomes (444,299 RefSeq, 598,736 GenBank)
+  - 1 failed genomes (GCF_030217685.1 which is now suppressed at NCBI)
 
 # Fungal Genomes
 
