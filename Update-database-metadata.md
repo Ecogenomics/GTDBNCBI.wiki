@@ -7,7 +7,7 @@ NCBI gene calling is very conservative. This can negatively impact the CheckM es
 
 1. Predict translation tables using gTranslate and compare to NCBI translation table data:
 ```bash
-gtdb_migration_tk trans_table -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -o translation_tables -c 96 -l logs/trans_table.log
+gtdb_migration_tk trans_table -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -t /srv/db/gtdb/metadata/<release>/ncbi/taxonomy/standardised_taxonomy/ncbi_r237_standardized.tsv -o translation_tables -c 96 -l logs/trans_table.log
 ```
 
 gTranslate is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. A comparison with NCBI translation table data is given in `ncbi_tt_comparison.tsv`. Conflicts between gTranslate and NCBI are marked with a `conflict` tag. These should be reviewed to ensure gTranslate is correct. If gTranslate appears to be incorrect, a corrections file needs to be manually produced which is a two column TSV file with the headers genome_id and translation_table. This can be provided in the next step and will override the gTranslate prediction.
