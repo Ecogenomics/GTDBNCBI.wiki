@@ -21,7 +21,7 @@
 
 - trans_table: Run gTranslate over GTDB genomes
   - ~23 hrs for the ~1.3 million GTDB R237 genomes when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
-  - 377 genomes conflicted between gTranslate and NCBI metadata
+  - 786,144 genome(s) have a translation table from NCBI, and gTranslate disagrees with NCBI on 377 of them (0.05%)
 
 # Fungal Genomes
 
