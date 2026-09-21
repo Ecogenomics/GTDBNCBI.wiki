@@ -20,6 +20,8 @@ gTranslate is run on batches of genomes (default = 10,000) so it can be run acro
 gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv --trans_table translation_tables/gtranslate.translation_table_summary.tsv.gz --tt_override ./translation_tables/tt_corrections.tsv -c 96 -l logs/prodigal.log
 ```
 
+ > Note: Genomes without a predicted translation table from the previous step are skipped (see ./translation_tables/gtranslate_no_prediction.tsv).
+
 ### Search and Align HMMs:
 *pfam_search version: v0.1*\
 *hmmer version: v3.1b2*\
