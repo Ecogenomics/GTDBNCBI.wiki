@@ -7,17 +7,21 @@
   - 58.5 hours using 16 requests per second (--rate 16)
   - 1 failed genomes (GCF_056491165.1 which is now suppressed at NCBI)
 
-- GTDB Migration Tk was modified after the RefSeq genomes were sync'ed to just sync all required genomes for a GTDB release:
+- ncbi_genome_sync: GTDB Migration Tk was modified after the RefSeq genomes were sync'ed to sync all required genomes for a GTDB release:
   - 1,346,119 total genomes: 199,839 new genomes; 83,285 requiring update
   - 43 hours using 20 requests per second (--rate 20)
   - 1 failed genomes (GCA_056491145.1 which is now suppressed at NCBI)
 
-- Verification of FTP sync:
+- ncbi_genome_sync: Verification of FTP sync:
   - 1,319 genomes passed verification after fix to GTDB Migration Tk to check the uncompressed_checksums.txt file. Unfortunately, the md5checksums.txt file is out-of-date for a small number of *_fcs_report.txt report files, but the correct MD5 sum is in uncompressed_checksums.txt file.
 
-- Copy genomes to GTDB genome directory
+- update_genomes: Copy genomes to GTDB genome directory
   - copied 1,043,035 genomes (444,299 RefSeq, 598,736 GenBank)
   - 1 failed genomes (GCF_030217685.1 which is now suppressed at NCBI)
+
+- trans_table: Run gTranslate over GTDB genomes
+  - ~23 hrs for the ~1.3 million GTDB R237 genomes when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
+  - 377 genomes conflicted between gTranslate and NCBI metadata
 
 # Fungal Genomes
 
