@@ -17,7 +17,7 @@ gTranslate is run on batches of genomes (default = 10,000) so it can be run acro
 2. Call genes using Prodigal:
 *Prodigal version: v2.6.3*
 ```bash
-gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv --trans_table translation_tables/gtranslate.translation_table_summary.tsv -c 30 -l logs/prodigal.log
+gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv --trans_table translation_tables/gtranslate.translation_table_summary.tsv.gz --tt_override ./translation_tables/tt_corrections.tsv -c 96 -l logs/prodigal.log
 ```
 
 ### Search and Align HMMs:
