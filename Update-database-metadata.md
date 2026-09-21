@@ -10,7 +10,9 @@ NCBI gene calling is very conservative. This can negatively impact the CheckM es
 gtdb_migration_tk trans_table -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -t /srv/db/gtdb/metadata/<release>/ncbi/taxonomy/standardised_taxonomy/ncbi_r237_standardized.tsv -o translation_tables -c 96 -l logs/trans_table.log
 ```
 
-gTranslate is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. A comparison with NCBI translation table data is performed and conflicting gTranslate predictions written to `ncbi_tt_conflict.tsv`. These should be reviewed to ensure gTranslate is correct. If gTranslate appears to be incorrect, a corrections file needs to be manually produced which is a two column TSV file with the headers genome_id and translation_table. This can be provided in the next step and will override the gTranslate prediction.
+gTranslate is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. A comparison with NCBI translation table data is performed and conflicting gTranslate predictions written to `ncbi_tt_conflict.tsv`. These should be reviewed to ensure gTranslate is correct. If gTranslate appears to be incorrect, a corrections file needs to be manually produced which is a two column TSV file with the headers genome_id and translation_table. This can be provided in the next step and will override the gTranslate prediction. Hints on how to resolve conflicts is given on the [Resolving gTranslate and NCBI conflicts] page.
+
+  > Requirements: took ~23 hrs for the ~1.3 million GTDB R237 genomes when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
 
 2. Call genes using Prodigal:
 *Prodigal version: v2.6.3*
