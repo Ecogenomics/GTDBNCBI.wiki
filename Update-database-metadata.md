@@ -7,7 +7,7 @@ NCBI gene calling is very conservative. This can negatively impact the CheckM es
 
 1. Predict translation tables using gTranslate and compare to NCBI translation table data:
 ```bash
-gtdb_migration_tk trans_table -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -t /srv/db/gtdb/metadata/<release>/ncbi/taxonomy/standardised_taxonomy/ncbi_r237_standardized.tsv -o translation_tables -c 96 -l logs/trans_table.log
+gtdb_migration_tk trans_table -g ../../genomes/ncbi/<release>/genome_dirs.tsv -t ncbi/taxonomy/standardised_taxonomy/ncbi_r237_standardized.tsv -o translation_tables -c 96 -l logs/trans_table.log
 ```
 
 gTranslate is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. A comparison with NCBI translation table data is performed and conflicting gTranslate predictions written to `ncbi_tt_conflict.tsv`. These should be reviewed to ensure gTranslate is correct. If gTranslate appears to be incorrect, a corrections file named needs to be manually produced which is a two column TSV file with the headers genome_id and translation_table. This file should be named `tt_corrections.tsv` and placed in the `translation_tables` output directory. This file can be provided in the `prodigal` step and will override the gTranslate prediction. Hints on how to resolve conflicts is given on the [[Resolving gTranslate and NCBI conflicts]] page.
@@ -19,7 +19,7 @@ gTranslate is run on batches of genomes (default = 10,000) so it can be run acro
 *Prodigal version: v2.6.3*
 
 ```bash
-gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv --trans_table translation_tables/gtranslate.translation_table_summary.tsv.gz --tt_override ./translation_tables/tt_corrections.tsv -o prodigal -c 96 -l logs/prodigal.log
+gtdb_migration_tk prodigal -g ../../genomes/ncbi/<release>/genome_dirs.tsv --trans_table translation_tables/gtranslate.translation_table_summary.tsv.gz --tt_override ./translation_tables/tt_corrections.tsv -o prodigal -c 96 -l logs/prodigal.log
 ```
 
 Prodigal is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Note that final Prodigal results are stored in a `prodigal` directory under the directory paths specified in `genome_dirs.tsv`.  
@@ -37,49 +37,43 @@ GTDB marker genes are identified using a reduced set of Pfam and TIGRfam HMMs (D
 
 _DB Lite_ (recommended)
 ```bash
-gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db pfam --hmm_db_path /srv/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15 -o hmmsearch -c 96 -l logs/hmmsearch_pfam.log
+gtdb_migration_tk hmmsearch -g ../../genomes/ncbi/<release>/genome_dirs.tsv -r ../../genomes/ncbi/<release>/report.log --db pfam --hmm_db_path ../../marker_genes/hmms_extended_pfam33.1_tigr15 -o hmmsearch -c 96 -l logs/hmmsearch_pfam.log
 
-gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path /srv/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15 -o hmmsearch -c 96 -l logs/hmmsearch_tigrfam.log
+gtdb_migration_tk hmmsearch -g ../../genomes/ncbi/<release>/genome_dirs.tsv -r ../../genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path ../../marker_genes/hmms_extended_pfam33.1_tigr15 -o hmmsearch -c 96 -l logs/hmmsearch_tigrfam.log
 ```
 
 _Full DB_ (for testing/evaluation purposes only)
 ```bash
-gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db pfam --hmm_db_path /srv/db/pfam/33.1 -o hmmsearch -c 96 -l logs/hmmsearch_pfam.log
+gtdb_migration_tk hmmsearch -g ../../genomes/ncbi/<release>/genome_dirs.tsv -r ../../genomes/ncbi/<release>/report.log --db pfam --hmm_db_path /srv/db/pfam/33.1 -o hmmsearch -c 96 -l logs/hmmsearch_pfam.log
 
-gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path /srv/db/tigrfam/15.0/TIGRFAMs_15.0_HMM -o hmmsearch -c 96 -l logs/hmmsearch_tigrfam.log
+gtdb_migration_tk hmmsearch -g ../../genomes/ncbi/<release>/genome_dirs.tsv -r ../../genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path /srv/db/tigrfam/15.0/TIGRFAMs_15.0_HMM -o hmmsearch -c 96 -l logs/hmmsearch_tigrfam.log
 ```
 
  > Note: if required, HMMER tophit files can be regenerated without recalling genes using the `gtdb_migration_tk top_hit` command.
 
-# Generate ribosomal metadata:
+# Generate genome and gene metadata
+Calculate genome (e.g., GC) and protein (e.g., gene count) attributes:
+```bash
+gtdb_migration_tk genomic_metadata -g ../../genomes/ncbi/<release>/genome_dirs.tsv -o genomic_metadata -c 96 -l logs/genomic_metadata.log
+```
 
-Identification and classification of 5S, 16S, and 23S rRNA genes can be done following the steps at:
-[[Generate-Ribosomal-Metadata]]
-
-### Predict transfer RNAs
+# Predict transfer RNAs
 
 Identification of transfer RNAs (tRNAs) is done using _trnascan_:    
 ```bash
 module load trnascan-se (optional)
-gtdb_migration_tk trnascan -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome_dirs.tsv -c 30 
+gtdb_migration_tk trnascan -g ../../genomes/ncbi/<release>/genome_dirs.tsv
 --gbk_bac_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt 
 --gbk_arc_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_genbank.txt 
 --rfq_arc_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_refseq.txt 
 --rfq_bac_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt
--l logs/trnascan.log
+-o trnascan -c 96 -l logs/trnascan.log
 ```
 
-# Generate genome and gene metadata
-Calculate genome (e.g., GC) and protein (e.g., gene count) attributes:
-```bash
-gtdb_migration_tk metadata -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -c 96 -l logs/metadata.log
-```
+# Generate ribosomal metadata
 
-# Generate metadata tables
-rRNA operon genes, tRNAs, genome and gene attributes can be combined into a set of tables as follows:
-```bash
-
-```
+Identification and classification of 5S, 16S, and 23S rRNA genes can be done following the steps at:
+[[Generate-Ribosomal-Metadata]]
 
 ### Estimate genome quality
 The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
