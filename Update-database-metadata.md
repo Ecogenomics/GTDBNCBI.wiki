@@ -25,6 +25,7 @@ gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.ts
 Prodigal is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Note that final Prodigal results are stored in a `prodigal` directory under the directory paths specified in `genome_dirs.tsv`.  
 
  > Note: Genomes without a predicted translation table from the previous step are skipped (see ./translation_tables/gtranslate_no_prediction.tsv).
+ > Requirements: took ~10 hrs for the ~300,000 GTDB R237 genomes without prior Prodigal results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
 
 ### Search and Align HMMs:
 *pfam_search version: v0.1*\
