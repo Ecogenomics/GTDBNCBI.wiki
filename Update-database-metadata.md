@@ -36,14 +36,14 @@ Prodigal is run on batches of genomes (default = 10,000) so it can be run across
 GTDB marker genes are identified using a reduced set of Pfam and TIGRfam HMMs (DB Lite) that have been evaluated to give near identical results to using the full set of HMMs. Using DB Lite is recommended and is the default of GTDB:
 
 _DB Lite_ (recommended)
-```
+```bash
 gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db pfam --hmm_db_path /srv/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15 -o hmmsearch -c 96 -l logs/hmmsearch_pfam.log
 
 gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path /srv/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15 -o hmmsearch -c 96 -l logs/hmmsearch_tigrfam.log
 ```
 
 _Full DB_ (for testing/evaluation purposes only)
-```
+```bash
 gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db pfam --hmm_db_path /srv/db/pfam/33.1 -o hmmsearch -c 96 -l logs/hmmsearch_pfam.log
 
 gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path /srv/db/tigrfam/15.0/TIGRFAMs_15.0_HMM -o hmmsearch -c 96 -l logs/hmmsearch_tigrfam.log
@@ -51,19 +51,15 @@ gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.t
 
  > Note: if required, HMMER tophit files can be regenerated without recalling genes using the `gtdb_migration_tk top_hit` command.
 
-# Generate metadata
-generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files:
-```
-gtdb_migration_tk metadata -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genome_dirs.tsv -c 30 -l logs/gtdb_metadata.log
-```
+# Generate ribosomal metadata:
 
-### Generate Ribosomal Metadata:
+Identification and classification of 5S, 16S, and 23S rRNA genes can be done following the steps at:
 [[Generate-Ribosomal-Metadata]]
 
-### Predict transfer RNA
+### Predict transfer RNAs
 
-we use _trnascan_: identify tRNAs in genomes    
-```
+Identification of transfer RNAs (tRNAs) is done using _trnascan_:    
+```bash
 module load trnascan-se (optional)
 gtdb_migration_tk trnascan -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome_dirs.tsv -c 30 
 --gbk_bac_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt 
@@ -71,6 +67,18 @@ gtdb_migration_tk trnascan -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome
 --rfq_arc_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_refseq.txt 
 --rfq_bac_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt
 -l logs/trnascan.log
+```
+
+# Generate genome and gene metadata
+Calculate genome (e.g., GC) and protein (e.g., gene count) attributes:
+```bash
+gtdb_migration_tk metadata -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -c 96 -l logs/metadata.log
+```
+
+# Generate metadata tables
+rRNA operon genes, tRNAs, genome and gene attributes can be combined into a set of tables as follows:
+```bash
+
 ```
 
 ### Estimate genome quality
