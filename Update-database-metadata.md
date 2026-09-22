@@ -37,16 +37,16 @@ GTDB marker genes are identified using a reduced set of Pfam and TIGRfam HMMs (D
 
 _DB Lite_ (recommended)
 ```
-gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db pfam --hmm_db_path /srv/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15 -c 96 -l logs/hmmsearch_pfam.log
+gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db pfam --hmm_db_path /srv/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15 -o hmmsearch -c 96 -l logs/hmmsearch_pfam.log
 
-gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path /srv/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15 -c 96 -l logs/hmmsearch_tigrfam.log
+gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path /srv/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15 -o hmmsearch -c 96 -l logs/hmmsearch_tigrfam.log
 ```
 
 _Full DB_ (for testing/evaluation purposes only)
 ```
-gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db pfam --hmm_db_path /srv/db/pfam/33.1 -c 96 -l logs/hmmsearch_pfam.log
+gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db pfam --hmm_db_path /srv/db/pfam/33.1 -o hmmsearch -c 96 -l logs/hmmsearch_pfam.log
 
-gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path /srv/db/tigrfam/15.0/TIGRFAMs_15.0_HMM -c 96 -l logs/hmmsearch_tigrfam.log
+gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path /srv/db/tigrfam/15.0/TIGRFAMs_15.0_HMM -o hmmsearch -c 96 -l logs/hmmsearch_tigrfam.log
 ```
 
  > Note: if required, HMMER tophit files can be regenerated without recalling genes using the `gtdb_migration_tk top_hit` command.
