@@ -2,7 +2,7 @@ Metadata for NCBI genomes needs to be generated after syncing with RefSeq and Ge
 
  > Note: commands should be run from `/srv/db/gtdb/metadata/<release>`
 
-### Call genes on RefSeq and GenBank genomes
+# Call genes on RefSeq and GenBank genomes
 NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and results in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal to ensure they are called in a consistent manner:
 
 1. Predict translation tables using gTranslate and compare to NCBI translation table data:
@@ -25,12 +25,14 @@ gtdb_migration_tk prodigal -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.ts
 Prodigal is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Note that final Prodigal results are stored in a `prodigal` directory under the directory paths specified in `genome_dirs.tsv`.  
 
  > Note: Genomes without a predicted translation table from the previous step are skipped (see ./translation_tables/gtranslate_no_prediction.tsv).
+ 
  > Requirements: took ~10 hrs for the ~300,000 GTDB R237 genomes without prior Prodigal results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
 
-### Search and Align HMMs:
+# Search and align genes to HMMs
 *pfam_search version: v0.1*\
 *hmmer version: v3.1b2*\
-**It is important to get this version of hmmer to get the same annotations of previous versions.
+
+ > Note: it is important to use HMMER v3.1b2 to obtain the same results as previous GTDB versions
 
 _for full database_
 ```
