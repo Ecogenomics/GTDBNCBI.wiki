@@ -39,31 +39,19 @@ _DB Lite_ (recommended)
 ```
 gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db pfam --hmm_db_path /srv/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15 -c 96 -l logs/hmmsearch_pfam.log
 
-
-
-gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release214/genbank/extra_gbk_report_gcf.log --db pfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv -c 30 --folder_suffix 33.1_lite --hmm_db_path /srv/whitlam/bio/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15/ -l logs/genbank_pfam_lite.log
-
-gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/report_gcf.log --db tigrfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv -c 30 --folder_suffix 15.0_lite --hmm_db_path /srv/whitlam/bio/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15/tigrfam.hmm -l logs/refseq_tigrfam_lite.log
-
-gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release214/genbank/extra_gbk_report_gcf.log --db tigrfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv -c 30 --folder_suffix 15.0_lite --hmm_db_path /srv/whitlam/bio/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15/tigrfam.hmm -l logs/genbank_tigrfam_lite.log
+gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path /srv/db/gtdb/marker_genes/hmms_extended_pfam33.1_tigr15 -c 96 -l logs/hmmsearch_tigrfam.log
 ```
 
-_Full DB_ (for testing/evaluation purposes)
+_Full DB_ (for testing/evaluation purposes only)
 ```
-gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/report_gcf.log --db pfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv -c 30 --folder_suffix 33.1 --hmm_db_path /srv/db/pfam/33.1/ -l logs/refseq_pfam.log
-gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release214/genbank/extra_gbk_report_gcf.log --db pfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv -c 30 --folder_suffix 33.1 --hmm_db_path /srv/db/pfam/33.1/ -l logs/genbank_pfam.log
+gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db pfam --hmm_db_path /srv/db/pfam/33.1 -c 96 -l logs/hmmsearch_pfam.log
 
-gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/report_gcf.log --db tigrfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/refseq/genome_dirs.tsv -c 30 --folder_suffix 15.0 --hmm_db_path /srv/whitlam/bio/db/tigrfam/15.0/TIGRFAMs_15.0_HMM/tigrfam.hmm -l logs/refseq_tigrfam.log
-gtdb_migration_tk hmmsearch -r /srv/db/gtdb/genomes/ncbi/release214/genbank/extra_gbk_report_gcf.log --db tigrfam -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genbank/genome_dirs.tsv -c 30 --folder_suffix 15.0 --hmm_db_path /srv/whitlam/bio/db/tigrfam/15.0/TIGRFAMs_15.0_HMM/tigrfam.hmm -l logs/genbank_tigrfam.log
+gtdb_migration_tk hmmsearch -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -r /srv/db/gtdb/genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path /srv/db/tigrfam/15.0/TIGRFAMs_15.0_HMM -c 96 -l logs/hmmsearch_tigrfam.log
 ```
 
-OPTIONAL:
-It is possible to regenerate tophit files without recalling the genes.
-```
-gtdb_migration_tk top_hit
-``` 
+ > Note: if required, HMMER tophit files can be regenerated without recalling genes using the `gtdb_migration_tk top_hit` command.
 
-### Generate Metadata:
+# Generate metadata
 generate metadata derived from nucleotide (e.g., GC) and protein (e.g., gene count) files:
 ```
 gtdb_migration_tk metadata -g /srv/db/gtdb/genomes/ncbi/release<current_release#>/genome_dirs.tsv -c 30 -l logs/gtdb_metadata.log
