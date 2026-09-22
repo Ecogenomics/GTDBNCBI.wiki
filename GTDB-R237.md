@@ -23,6 +23,10 @@
   - ~23 hrs for the ~1.3 million GTDB R237 genomes when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
   - 786,144 genome(s) have a translation table from NCBI, and gTranslate disagrees with NCBI on 377 of them (0.05%)
 
+- prodigal: Run Prodigal over GTDB genomes
+  - took ~10 hrs for the ~300,000 GTDB R237 genomes without prior Prodigal results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
+  - 8 genome(s) had no called genes; this is acceptable as Prodigal does fail to process extremely poor quality genomes (e.g. excessive number of ambiguous bases)
+
 # Fungal Genomes
 
 - Sync of fungal genomes:
