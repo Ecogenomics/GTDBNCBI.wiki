@@ -33,7 +33,7 @@
 
 - genomic:metadata: Calculate common gene and protein metadata attributes
   - took ~9 hrs for the 1,346,118 GTDB R237 genomes using 40 CPUs
-  - 3 genomes failed: GCA_056140655.1, GCA_056491145.1, GCF_056491165.1
+  - 3 genomes failed: GCA_056140655.1, GCA_056491145.1, GCF_056491165.1 (all suppressed in RefSeq and GenBank)
 
 # Fungal Genomes
 
