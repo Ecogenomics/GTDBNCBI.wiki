@@ -27,6 +27,10 @@
   - took ~10 hrs for the ~300,000 GTDB R237 genomes without prior Prodigal results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
   - 8 genome(s) had no called genes; this is acceptable as Prodigal does fail to process extremely poor quality genomes (e.g. excessive number of ambiguous bases)
 
+- hmmsearch: Runn hmmsearch over GTDB genomes
+  - took ~9 hrs for the ~300,000 GTDB R237 genomes without prior Pfam results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
+  - took ~X hrs for the ~300,000 GTDB R237 genomes without prior TIGRfam results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
+
 # Fungal Genomes
 
 - Sync of fungal genomes:
