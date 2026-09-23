@@ -41,6 +41,8 @@ gtdb_migration_tk hmmsearch -g ../../genomes/ncbi/<release>/genome_dirs.tsv -r .
 
 gtdb_migration_tk hmmsearch -g ../../genomes/ncbi/<release>/genome_dirs.tsv -r ../../genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path ../../marker_genes/hmms_extended_pfam33.1_tigr15 -o hmmsearch -c 96 -l logs/hmmsearch_tigrfam.log
 ```
+  > Requirements: took ~9 hrs for the ~300,000 GTDB R237 genomes without prior Pfam results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
+  > Requirements: took ~X hrs for the ~300,000 GTDB R237 genomes without prior TIGRfam results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
 
 _Full DB_ (for testing/evaluation purposes only)
 ```bash
