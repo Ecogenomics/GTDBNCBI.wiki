@@ -3,11 +3,11 @@ Metadata for NCBI genomes needs to be generated after syncing with RefSeq and Ge
  > Note: commands should be run from `/srv/db/gtdb/metadata/<release>`
 
 # Call genes on RefSeq and GenBank genomes
-NCBI gene calling is very conservative. This can negatively impact the CheckM estimates and results in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal to ensure they are called in a consistent manner:
+NCBI gene calling is conservative. This can negatively impact the CheckM estimates and results in valid marker genes being missed. As such, genes are called _de novo_ using Prodigal to ensure they are called in a consistent manner:
 
 1. Predict translation tables using gTranslate and compare to NCBI translation table data:
 ```bash
-gtdb_migration_tk trans_table -g ../../genomes/ncbi/<release>/genome_dirs.tsv -t ncbi/taxonomy/standardised_taxonomy/ncbi_r237_standardized.tsv -o translation_tables -c 96 -l logs/trans_table.log
+gtdb_migration_tk trans_table -g ../../genomes/ncbi/<release>/genome_dirs.tsv -t ncbi/taxonomy/standardised_taxonomy/ncbi_r237_standardized.tsv -o translation_tables -c 96 -l logs/trans_table-<server>.log
 ```
 
 gTranslate is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. A comparison with NCBI translation table data is performed and conflicting gTranslate predictions written to `ncbi_tt_conflict.tsv`. These should be reviewed to ensure gTranslate is correct. If gTranslate appears to be incorrect, a corrections file named needs to be manually produced which is a two column TSV file with the headers genome_id and translation_table. This file should be named `tt_corrections.tsv` and placed in the `translation_tables` output directory. This file can be provided in the `prodigal` step and will override the gTranslate prediction. Hints on how to resolve conflicts is given on the [[Resolving gTranslate and NCBI conflicts]] page.
@@ -19,10 +19,10 @@ gTranslate is run on batches of genomes (default = 10,000) so it can be run acro
 *Prodigal version: v2.6.3*
 
 ```bash
-gtdb_migration_tk prodigal -g ../../genomes/ncbi/<release>/genome_dirs.tsv --trans_table translation_tables/gtranslate.translation_table_summary.tsv.gz --tt_override ./translation_tables/tt_corrections.tsv -o prodigal -c 96 -l logs/prodigal.log
+gtdb_migration_tk prodigal -g ../../genomes/ncbi/<release>/genome_dirs.tsv --trans_table translation_tables/gtranslate.translation_table_summary.tsv.gz --tt_override ./translation_tables/tt_corrections.tsv -o prodigal -c 96 -l logs/prodigal-<server>.log
 ```
 
-Prodigal is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Note that final Prodigal results are stored in a `prodigal` directory under the directory paths specified in `genome_dirs.tsv`.  
+Prodigal is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Final Prodigal results are stored in a `prodigal` directory under the directory paths specified in `genome_dirs.tsv`.  
 
  > Note: Genomes without a predicted translation table from the previous step are skipped (see ./translation_tables/gtranslate_no_prediction.tsv).
  
@@ -37,10 +37,13 @@ GTDB marker genes are identified using a reduced set of Pfam and TIGRfam HMMs (D
 
 _DB Lite_ (recommended)
 ```bash
-gtdb_migration_tk hmmsearch -g ../../genomes/ncbi/<release>/genome_dirs.tsv -r ../../genomes/ncbi/<release>/report.log --db pfam --hmm_db_path ../../marker_genes/hmms_extended_pfam33.1_tigr15 -o hmmsearch -c 96 -l logs/hmmsearch_pfam.log
+gtdb_migration_tk hmmsearch -g ../../genomes/ncbi/<release>/genome_dirs.tsv -r ../../genomes/ncbi/<release>/report.log --db pfam --hmm_db_path ../../marker_genes/hmms_extended_pfam33.1_tigr15 -o hmmsearch -c 96 -l logs/hmmsearch_pfam-<server>.log
 
-gtdb_migration_tk hmmsearch -g ../../genomes/ncbi/<release>/genome_dirs.tsv -r ../../genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path ../../marker_genes/hmms_extended_pfam33.1_tigr15/tigrfam.hmm -o hmmsearch -c 96 -l logs/hmmsearch_tigrfam.log
+gtdb_migration_tk hmmsearch -g ../../genomes/ncbi/<release>/genome_dirs.tsv -r ../../genomes/ncbi/<release>/report.log --db tigrfam --hmm_db_path ../../marker_genes/hmms_extended_pfam33.1_tigr15/tigrfam.hmm -o hmmsearch -c 96 -l logs/hmmsearch_tigrfam-<server>.log
 ```
+
+hmmsearch is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Final results are stored under the `prodigal` directory of each genome.  
+
   > Requirements: took ~9 hrs for the ~300,000 GTDB R237 genomes without prior Pfam results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
   > Requirements: took ~15 hrs for the ~300,000 GTDB R237 genomes without prior TIGRfam results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
 
@@ -64,13 +67,10 @@ gtdb_migration_tk genomic_metadata -g ../../genomes/ncbi/<release>/genome_dirs.t
 Identification of transfer RNAs (tRNAs) is done using _trnascan_:    
 ```bash
 module load trnascan-se (optional)
-gtdb_migration_tk trnascan -g ../../genomes/ncbi/<release>/genome_dirs.tsv
---gbk_bac_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt 
---gbk_arc_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_genbank.txt 
---rfq_arc_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_refseq.txt 
---rfq_bac_assembly_file /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt
--o trnascan -c 96 -l logs/trnascan.log
+gtdb_migration_tk trnascan -g ../../genomes/ncbi/<release>/genome_dirs.tsv -d ../<prev_release>/representatives/sp_cluster_update/gtdb_<prev_release>_domain_report.tsv -t ./ncbi/taxonomy/standardised_taxonomy/ncbi_<release>_standardized.tsv -o trnascan -c 96 -l logs/trnascan-<server>.log
 ```
+
+tRNAscan-SE is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Final results are stored in a `trna` directory under the directory paths specified in `genome_dirs.tsv`.
 
 # Generate ribosomal metadata
 
