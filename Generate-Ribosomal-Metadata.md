@@ -26,7 +26,7 @@ Identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes aga
   * Check if a new version of [LTP](https://imedea.uib-csic.es/mmg/ltp/#LTP) has been released
   * Reed to run for 16S
 
-_Current LTP version: 10_2024_\
+_Current LTP version: 10_2024_
 
 Example:
 ````bash
