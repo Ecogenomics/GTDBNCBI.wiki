@@ -64,6 +64,8 @@ gtdb_migration_tk genomic_metadata -g ../../genomes/ncbi/<release>/genome_dirs.t
 
 # Predict transfer RNAs
 
+ > **Question for Pierre**: I modified this command to take the previous release domain report and the NCBI taxonomy file for the current release. These are used to determine the domain for each genome. This works, but doesn't seem right. Presumably we should use our domain marker sets to determine the correct domain for each genome, but this doesn't happen until later in this workflow. I haven't look into if the workflow can be modified to get this data earlier, but does seem like we need to know the domain of each genome at this point. It is used here and for the 5S/15S/23S rRNA step.
+
 Identification of transfer RNAs (tRNAs) is done using _trnascan_:    
 ```bash
 module load trnascan-se (optional)
