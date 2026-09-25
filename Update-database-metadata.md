@@ -74,6 +74,8 @@ gtdb_migration_tk trnascan -g ../../genomes/ncbi/<release>/genome_dirs.tsv -d ..
 
 tRNAscan-SE is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Final results are stored in a `trna` directory under the directory paths specified in `genome_dirs.tsv`.
 
+  > Requirements: took ~20 hrs for the ~300,000 GTDB R237 genomes without prior tRNA results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
+
 # Generate ribosomal metadata
 
 Identification and classification of 5S, 16S, and 23S rRNA genes can be done following the steps at:
