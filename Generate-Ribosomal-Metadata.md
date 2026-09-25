@@ -9,7 +9,7 @@ _Current SILVA version: 138.2_
 
 Example:
 ```bash
-module load hmmer/3.1b2 blast (optional)
+module load hmmer/3.1b2 ncbi-blast/2.16.0 (optional)
 
 gtdb_migration_tk rna_silva -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -d /srv/db/gtdb/metadata/<prev_release>/representatives/sp_cluster_update/gtdb_r<prev_release>_domain_report.tsv -t ncbi/taxonomy/standardised_taxonomy/ncbi_r<release>_standardized.tsv -v 138.2 -p /srv/db/silva -r ssu -o rna_silva -c 96 -l ./logs/rna_silva_138.2_ssu-<server>.log
 ```
