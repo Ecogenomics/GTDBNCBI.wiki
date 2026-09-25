@@ -11,7 +11,11 @@ Example:
 ```bash
 module load hmmer/3.1b2 ncbi-blast/2.16.0 (optional)
 
-gtdb_migration_tk rna_silva -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -d /srv/db/gtdb/metadata/<prev_release>/representatives/sp_cluster_update/gtdb_r<prev_release>_domain_report.tsv -t ncbi/taxonomy/standardised_taxonomy/ncbi_r<release>_standardized.tsv -v 138.2 -p /srv/db/silva -r ssu -o rna_silva -c 96 -l ./logs/rna_silva_138.2_ssu-<server>.log
+gtdb_migration_tk rna_silva -g ../../genomes/ncbi/<release>/genome_dirs.tsv -d ../metadata/<prev_release>/representatives/sp_cluster_update/gtdb_r<prev_release>_domain_report.tsv -t ncbi/taxonomy/standardised_taxonomy/ncbi_r<release>_standardized.tsv -v 138.2 -p /srv/db/silva -r ssu -o rna_silva -c 96 -l ./logs/rna_silva_138.2_ssu-<server>.log
+
+gtdb_migration_tk rna_silva -g ../../genomes/ncbi/<release>/genome_dirs.tsv -d ../metadata/<prev_release>/representatives/sp_cluster_update/gtdb_r<prev_release>_domain_report.tsv -t ncbi/taxonomy/standardised_taxonomy/ncbi_r<release>_standardized.tsv -v 138.2 -p /srv/db/silva -r lsu_23S -o rna_silva -c 96 -l ./logs/rna_silva_138.2_lsu_23S-<server>.log
+
+gtdb_migration_tk rna_silva -g ../../genomes/ncbi/<release>/genome_dirs.tsv -d ../metadata/<prev_release>/representatives/sp_cluster_update/gtdb_r<prev_release>_domain_report.tsv -t ncbi/taxonomy/standardised_taxonomy/ncbi_r<release>_standardized.tsv -v 138.2 -p /srv/db/silva -r lsu_5S -o rna_silva -c 96 -l ./logs/rna_silva_138.2_lsu_5S-<server>.log
 ```
 
 The `rna_silva` command is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Final results are stored in the `rna_silva_<version>` directory of each genome.
