@@ -5,7 +5,7 @@ Identify, extract, and taxonomically classify 16S, 23S, and 5S rRNA genes in gen
   * Check if a new version of SILVA has been released (see [[Update Silva]])
   * Run for 16S, 23S, and 5S rRNA genes
 
-_Current silva version: 138.2_
+_Current SILVA version: 138.2_
 
 Example:
 ```bash
