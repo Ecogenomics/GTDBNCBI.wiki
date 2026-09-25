@@ -26,7 +26,7 @@ _Current LTP version: 10_2024_\
 
 Example:
 ````bash
-gtdb_migration_tk rna_ltp -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv -d /srv/db/gtdb/metadata/<prev_release>/representatives/sp_cluster_update/gtdb_r<prev_release>_domain_report.tsv -t ncbi/taxonomy/standardised_taxonomy/ncbi_r<release>_standardized.tsv --ltp_version 10_202 --silva_version 138.2 -p /srv/db/silva -r ssu -c 96 -l ./logs/rna_ltp_138.2_ssu-<server>.log
+gtdb_migration_tk rna_ltp -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv --ltp_version 10_202 --silva_version 138.2 -p /srv/db/silva -r ssu -c 96 -l ./logs/rna_ltp_138.2_ssu-<server>.log
 ````
 
 The `rna_ltp` command is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Final results are stored in the `rna_ltp_<version>` directory of each genome.
