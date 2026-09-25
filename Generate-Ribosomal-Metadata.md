@@ -1,6 +1,4 @@
-# Generate Ribosomal Metadata
-
-## Classification against SILVA
+# Classification against SILVA
 Identify, extract, and taxonomically classify 16S, 23S, and 5S rRNA genes in genomes against SILVA
   * Check if a new version of SILVA has been released (see [[Update Silva]])
   * Run for 16S, 23S, and 5S rRNA genes
@@ -20,7 +18,7 @@ gtdb_migration_tk rna_silva -g ../../genomes/ncbi/<release>/genome_dirs.tsv -d .
 
 The `rna_silva` command is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Final results are stored in the `rna_silva_<version>` directory of each genome.
 
-## Classification against LTP
+# Classification against LTP
 
 Identifies, extracts, and taxonomically classifies 16S rRNA genes in genomes against the Living Tree Project (LTP)
   * Check if a new version of [LTP](https://imedea.uib-csic.es/mmg/ltp/#LTP) has been released
