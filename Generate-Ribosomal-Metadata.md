@@ -32,3 +32,5 @@ gtdb_migration_tk rna_ltp -g /srv/db/gtdb/genomes/ncbi/<release>/genome_dirs.tsv
 ````
 
 The `rna_ltp` command is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required. Final results are stored in the `rna_ltp_<version>` directory of each genome.
+
+ > Note: the `rna_ltp` step uses the 16S rRNA genes identified by the `rna_silva` step
