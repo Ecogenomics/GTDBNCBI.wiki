@@ -35,6 +35,9 @@
   - took ~9 hrs for the 1,346,118 GTDB R237 genomes using 40 CPUs
   - 3 genomes failed: GCA_056140655.1, GCA_056491145.1, GCF_056491165.1 (all suppressed in RefSeq and GenBank)
 
+- trnascan: Run tRNAscan-SE over GTDB genomes
+  - took ~20 hrs for the ~300,000 GTDB R237 genomes without prior tRNA results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
+
 # Fungal Genomes
 
 - Sync of fungal genomes:
