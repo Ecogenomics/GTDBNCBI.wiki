@@ -79,7 +79,7 @@ tRNAscan-SE is run on batches of genomes (default = 10,000) so it can be run acr
 # Generate ribosomal metadata
 
 Identification and classification of 5S, 16S, and 23S rRNA genes can be done following the steps at:
-[[Generate-Ribosomal-Metadata]]
+[[Generate Ribosomal Metadata]]
 
 ### Estimate genome quality
 The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
