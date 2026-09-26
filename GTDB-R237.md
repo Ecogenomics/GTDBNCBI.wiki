@@ -38,6 +38,9 @@
 - trnascan: Run tRNAscan-SE over GTDB genomes
   - took ~20 hrs for the ~300,000 GTDB R237 genomes without prior tRNA results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
 
+- rna_silva: Identify and classify 5S, 16S, and 23S rRNA genes
+  - 16S: ... seems stuck on one genome ...
+
 # Fungal Genomes
 
 - Sync of fungal genomes:
