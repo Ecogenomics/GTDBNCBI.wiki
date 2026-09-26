@@ -45,6 +45,8 @@ gtdb_migration_tk select_genomes -n assembly_summary_archaea_genbank.txt.gz asse
 gtdb_migration_tk select_genomes -n assembly_summary_fungi_genbank.txt.gz assembly_summary_fungi_refseq.txt.gz -o /srv/db/gtdb_fungi/metadata/<release>/ncbi/select_genomes
 ```
 
+ > Note: extremely small (--min_genome_size, default = 10 kb) and large (--max_genome_size, default = 100 Mb) are excluded as these can cause problems in downstream processing. The small assemblies are often amplicons erroneously submitted as a genome, while large assemblies are often full metagenomes.
+
 2. Sync NCBI prokaryotic (/srv/db/ncbi_ftp_sync/prok) and fungal (/srv/db/ncbi_ftp_sync/fungi) genomes that have been selected for inclusion in next GTDB release (from the  directory):
 
 ```bash
