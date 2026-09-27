@@ -134,6 +134,10 @@ gtdb_migration_tk update_db
 
 TODO: The function _checkPathRecord needs to be reviewed. sometimes the path is not properly set during a path change
 
+### Update LPSN data in DB
+
+See: [[Obtain LPSN Nomenclatural Data]]
+
 ### Realign updated NCBI genomes
 When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.1 -> GCF_000000.2) needs to be realigned because all aligned markers have been removed.  
 ```
