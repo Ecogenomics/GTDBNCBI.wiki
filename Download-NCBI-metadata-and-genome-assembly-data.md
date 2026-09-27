@@ -109,5 +109,5 @@ In general, this step should not be required. However, if the expected set of fi
 
 # Next step
 
-Next steps of the update are under [[Update database metadata]].
+Next steps of the update are under [[Generate GTDB metadata]].
  
