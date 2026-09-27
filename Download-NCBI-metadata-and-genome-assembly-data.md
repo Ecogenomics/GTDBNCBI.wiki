@@ -32,8 +32,11 @@ It may be necessary to run `lpsn pull_html` multiple times since downloading of 
 ```bash
 gtdb_migration_tk lpsn parse_html --in_dir . -o parse_html/ --lpsn_gss_file lpsn_gss_2022-09-19.csv
 ```
-   
- - WIP: remaining instructions under [[Obtain LPSN Nomenclatural Data]] need to be run after GTDB database is created
+
+4. Create date table
+``` 
+gtdb_migration_tk strains date_table --lpsn_scraped_species_info ./parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file lpsn_gss_<date>.csv --output_file /srv/db/gtdb/metadata/<release>/strain_table/lpsn_year_table.tsv
+```
 
 # Update NCBI FTP sync directory
 
