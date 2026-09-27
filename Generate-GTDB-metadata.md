@@ -86,12 +86,12 @@ Genome quality is estimated using CheckM v1 and v2.
 
 1. Estimate genome quality using CheckM v1:
 ```bash
-gtdb_migration_tk checkm -g ../../genomes/ncbi/<release>/genome_dirs.tsv --trans_table translation_tables/gtranslate.translation_table_summary.tsv.gz --tt_override translation_tables/tt_corrections.tsv --report ../../genomes/ncbi/release237/report.log -o checkm_v1 -c 96 -l logs/checkm_v1-<server>.log
+gtdb_migration_tk checkm -g ../../genomes/ncbi/<release>/genome_dirs.tsv --report ../../genomes/ncbi/<release>/report.log -o checkm -c 96 -l logs/checkm-<server>.log
 ```
 
 2. Estimate genome quality using CheckM v2:
 ```bash
-gtdb_migration_tk checkm2 -g ../../genomes/ncbi/<release>/genome_dirs.tsv --trans_table translation_tables/gtranslate.translation_table_summary.tsv.gz --tt_override translation_tables/tt_corrections.tsv --report ../../genomes/ncbi/release237/report.log -o checkm_v2 -c 96 -l logs/checkm_v2-<server>.log
+gtdb_migration_tk checkm2 -g ../../genomes/ncbi/<release>/genome_dirs.tsv --report ../../genomes/ncbi/<release>/report.log -o checkm2 -c 96 -l logs/checkm2-<server>.log
 ```
 
 CheckM v1 and v2 are run on batches of genomes (default = 10,000) so they can be run across multiple servers and to allow restarting if required.
