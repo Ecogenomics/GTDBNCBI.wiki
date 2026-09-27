@@ -5,6 +5,7 @@ Information for GTDB developers.
 ## Update to a new RefSeq/GenBank release (Bacteria, Archaea, and Fungi)
 
 1. [[Download NCBI metadata and genome assembly data]]
+2. [[Generate GTDB metadata]]
 2. [[Update database metadata]]
 3. [[Updating GTDB species representatives]]
 4. [[Infer and decorate tree for new release]]
