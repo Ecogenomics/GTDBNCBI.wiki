@@ -41,6 +41,9 @@
 - rna_silva: Identify and classify 5S, 16S, and 23S rRNA genes
   - 16S: ... seems stuck on one genome ...
 
+- checkm: Run CheckM over new/updated GTDB genomes
+  - GCA_057601725.1 was causing pplacer to crash. Claude was unable to establish why. The genome looks fine. Nonetheless, it was removed so have no CheckM quality estimates so this genome will fail QC.
+
 # Fungal Genomes
 
 - Sync of fungal genomes:
