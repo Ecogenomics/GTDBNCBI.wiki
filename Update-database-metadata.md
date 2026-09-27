@@ -81,44 +81,40 @@ tRNAscan-SE is run on batches of genomes (default = 10,000) so it can be run acr
 Identification and classification of 5S, 16S, and 23S rRNA genes can be done following the steps at:
 [[Generate Ribosomal Metadata]]
 
-### Estimate genome quality
-The quality of new genomes can be estimated with CheckM. Estimates should be put in `/srv/whitlam/bio/db/gtdb/metadata/<release#>/checkm/`.
+# Estimate genome quality
+Genome quality is estimated using CheckM v1 and v2.
 
-1. estimate genome quality for new genomes in RefSeq and GenBank:
-```
-module load biolib checkm (optional)
-gtdb_migration_tk checkm -g /srv/db/gtdb/genomes/ncbi/release<release#>/genbank/genome_dirs.tsv --report /srv/db/gtdb/genomes/ncbi/release<release#>/genbank/extra_gbk_report_gcf.log -o /srv/db/gtdb/metadata/release<release#>/checkm/genbank/ -c 40 -l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/check_genbank.log
-
-gtdb_migration_tk checkm -g /srv/db/gtdb/genomes/ncbi/release<release#>/refseq/genome_dirs.tsv --report /srv/db/gtdb/genomes/ncbi/release<release#>/refseq/report_gcf.log -o /srv/db/gtdb/metadata/release<release#>/checkm/refseq/ -c 40 -l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/check_refseq.log
+1. Estimate genome quality using CheckM v1:
+```bash
+gtdb_migration_tk checkm -g ../..//genomes/ncbi/<release>/genome_dirs.tsv --report ../../genomes/ncbi/release237/report.log -o checkm_v1 -c 96 -l logs/checkm_v1-<server>.log
 ```
 
-**OPTIONAL**
-In between official releases, checkM may have been calculated for other releases ( i.e. in between R95 and 202, R98,200,201 have been processed)
-So it's important to join the CheckM output files ( checkm.profiles,checkm.qa_sh100)
-
-```
-mkdir /srv/db/gtdb/metadata/release<release#>/checkm/join_releases
-gtdb_migration_tk join_checkm -f /srv/db/gtdb/metadata/release98/checkm/refseq/checkm.profiles.tsv /srv/db/gtdb/metadata/release200/checkm/refseq/checkm.profiles.tsv /srv/db/gtdb/metadata/release201/checkm/refseq/checkm.profiles.tsv /srv/db/gtdb/metadata/release202/checkm/refseq/checkm.profiles.tsv -o /srv/db/gtdb/metadata/release202/checkm/join_releases/checkm_profile_refseq.tsv -l /srv/db/gtdb/metadata/release202/checkm/join_releases/join_checkm_refseq.log
+2. Estimate genome quality using CheckM v2:
+```bash
+gtdb_migration_tk checkm2 -g ../..//genomes/ncbi/<release>/genome_dirs.tsv --report ../../genomes/ncbi/release237/report.log -o checkm_v2 -c 96 -l logs/checkm_v2-<server>.log
 ```
 
-### Add new genomes to the DB
+CheckM v1 and v2 are run on batches of genomes (default = 10,000) so they can be run across multiple servers and to allow restarting if required.
+
+# Add new genomes to the DB
 
 With the CheckM profile generated, new and updated genomes can be pushed to the database.
 
-1. Create a duplicate of the current database in PostgresQL:
-in watson 
+1. Create a duplicate of the current database in PostgreSQL (on Watson):
+```bash
+CREATE DATABASE <database_name> (e.g. database_name = gtdb_release237)
 ```
-CREATE DATABASE <_database_name_> (ie database_name = gtdb_release76)
-```
-2. Populate the new created database with the data from the previous version (ie gtdb_release75):
 
-port : 5432
+2. Populate the new created database with the data from the previous version (e.g. gtdb_release232):
+
+ > Port : 5432
+```bash
+pg_dump -h <hostname> -p <port> -U <user> gtdb_release<old> -f ~/pg_dumps/gtdb_release<old>_duplicate.sql
+psql -h <hostname> -p <port> -U <user> -d gtdb_release<new> -f ~/pg_dumps/gtdb_release<new>_duplicate.sql
 ```
-pg_dump -h <_hostname_> -p <_port_> -U <_user_> gtdb_release<old> -f ~/pg_dumps/gtdb_release<old>_duplicate.sql
-psql -h <_hostname_> -p <_port_> -U <_user_> -d gtdb_release<new> -f ~/pg_dumps/gtdb_release<new>_duplicate.sql
-```
-3. Run the commands
-```
+
+3. Update data in the database:
+```bash
 gtdb_migration_tk update_db 
 --hostname <hostname> -u <user>-p <password> -d <database>
 --checkm_profile /srv/db/gtdb/metadata/release<release#>/checkm/join_releases/checkm_profile_refseq.tsv
