@@ -1,8 +1,3 @@
-# Create date table
-``` 
-gtdb_migration_tk strains date_table --lpsn_scraped_species_info ./parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file lpsn_gss_<date>.csv --output_file /srv/db/gtdb/metadata/<release>/strain_table/lpsn_year_table.tsv
-```
-
 # Export GTDB metadata
 ```
 gtdb metadata export --output /srv/db/gtdb/metadata/<release>/strain_table/gtdb_metadata_<version>.tsv
