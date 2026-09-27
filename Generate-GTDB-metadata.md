@@ -86,7 +86,7 @@ Genome quality is estimated using CheckM v1 and v2.
 
 1. Estimate genome quality using CheckM v1:
 ```bash
-gtdb_migration_tk checkm -g ../../genomes/ncbi/<release>/genome_dirs.tsv --report ../../genomes/ncbi/<release>/report.log -o checkm -c 96 -l logs/checkm-<server>.log
+gtdb_migration_tk checkm -g ../../genomes/ncbi/<release>/genome_dirs.tsv --report ../../genomes/ncbi/<release>/report.log -o checkm -c 64 -l logs/checkm-<server>.log
 ```
 
 2. Estimate genome quality using CheckM v2:
