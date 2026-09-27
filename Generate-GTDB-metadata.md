@@ -95,3 +95,6 @@ gtdb_migration_tk checkm2 -g ../../genomes/ncbi/<release>/genome_dirs.tsv --tran
 ```
 
 CheckM v1 and v2 are run on batches of genomes (default = 10,000) so they can be run across multiple servers and to allow restarting if required.
+
+# Next step
+Next steps of the update are under [[Update database metadata]].
