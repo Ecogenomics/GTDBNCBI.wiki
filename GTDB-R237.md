@@ -42,7 +42,15 @@
   - 16S: ... seems stuck on one genome ...
 
 - checkm: Run CheckM over new/updated GTDB genomes
-  - GCA_057601725.1 was causing pplacer to crash. Claude was unable to establish why. The genome looks fine. Nonetheless, it was removed so have no CheckM quality estimates so this genome will fail QC.
+  - 7 genomes not assess as they either have no protein file (3 genomes) or exceed the 100 Mbp size limit (4 genomes)
+  - Important to use pplacer alpha22 use earlier version of pplacer have a corner case bug that causes it to crash on a number of good genomes
+  - took ~3 days for the ~300,000 GTDB R237 genomes when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
+
+- checkm2: Run CheckM v2 over new/updated GTDB genomes
+  - 10 genomes not assess as they either have no protein file (3 genomes) or exceed the 100 Mbp size limit (7 genomes)
+    - 3 more genome failed the genome size criterion as this filtering was only added part way through the CheckM v1 execution
+  - took ~21 hrs for the ~300,000 GTDB R237 genomes when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
+
 
 # Fungal Genomes
 
