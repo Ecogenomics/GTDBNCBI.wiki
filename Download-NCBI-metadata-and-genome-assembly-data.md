@@ -28,14 +28,19 @@ It may be necessary to run `lpsn pull_html` multiple times since downloading of 
 
 2. Download the `lpsn_gss_file` file from the Download section of the [LPSN website](https://lpsn.dsmz.de).
 
-3. Generate metadata files from the LPSN website and GSS file:
+3. Generate metadata files from the LPSN website and GSS file (from the lpsn/lpsn_<date> directory):
 ```bash
-gtdb_migration_tk lpsn parse_html --in_dir . -o parse_html/ --lpsn_gss_file lpsn_gss_2022-09-19.csv
+gtdb_migration_tk lpsn parse_html --in_dir . -o parse_html --lpsn_gss_file lpsn_gss_2022-09-19.csv
 ```
 
-4. Create date table
-``` 
-gtdb_migration_tk strains date_table --lpsn_scraped_species_info ./parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file lpsn_gss_<date>.csv --output_file /srv/db/gtdb/metadata/<release>/strain_table/lpsn_year_table.tsv
+4. Create date table (from the lpsn/lpsn_<date> directory):
+```bash 
+gtdb_migration_tk strains date_table --lpsn_scraped_species_info ./parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file lpsn_gss_<date>.csv --output_file ../../strain_table/lpsn_year_table.tsv
+```
+
+5. Create strain type table (from the lpsn/lpsn_<date> directory):
+```bash
+gtdb_migration_tk strains type_table -g ../../../../genomes/ncbi/<release>/genome_dirs.tsv -n ../../ncbi/assembly_summary_*.txt.gz --ncbi_names ../../ncbi/taxonomy/taxdump_<ncbi_date>/names.dmp --ncbi_nodes ../../ncbi/taxonomy/taxdump_<ncbi_date>/nodes.dmp --lpsn_gss_file lpsn_gss_<lopsn_date>.csv --lpsn_dir ./parse_html/all_ranks/ --year_table ../../strain_table/lpsn_year_table.tsv -o ../../strain_table
 ```
 
 # Update NCBI FTP sync directory
