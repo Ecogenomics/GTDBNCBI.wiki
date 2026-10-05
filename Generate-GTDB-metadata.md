@@ -89,12 +89,18 @@ Genome quality is estimated using CheckM v1 and v2.
 gtdb_migration_tk checkm -g ../../genomes/ncbi/<release>/genome_dirs.tsv --report ../../genomes/ncbi/<release>/report.log -o checkm -c 64 -l logs/checkm-<server>.log
 ```
 
+CheckM v1 is run on batches of genomes (default = 10,000) so it can be run across multiple servers and to allow restarting if required.
+
+  > Requirements: took ~3 days for the ~300,000 new/updated GTDB R237 genomes when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
+
 2. Estimate genome quality using CheckM v2:
 ```bash
 gtdb_migration_tk checkm2 -g ../../genomes/ncbi/<release>/genome_dirs.tsv --report ../../genomes/ncbi/<release>/report.log -o checkm2 -c 96 -l logs/checkm2-<server>.log
 ```
 
-CheckM v1 and v2 are run on batches of genomes (default = 10,000) so they can be run across multiple servers and to allow restarting if required.
+CheckM v2 is run on batches of genomes (default = 50,000) so it can be run across multiple servers and to allow restarting if required.
+
+  > Requirements: took ~21 hours for the ~300,000 new/updated GTDB R237 genomes when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
 
 # Next step
 Next steps of the update are under [[Update database metadata]].
