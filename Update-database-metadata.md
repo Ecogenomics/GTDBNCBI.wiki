@@ -15,26 +15,12 @@ pg_dump -h <hostname> -p <port> -U <user> gtdb_release<old> -f ~/pg_dumps/gtdb_r
 psql -h <hostname> -p <port> -U <user> -d gtdb_release<new> -f ~/pg_dumps/gtdb_release<new>_duplicate.sql
 ```
 
-3. Update the `genomes` table in the DB to reflect the genomes in the latest release:
+3. Update the `genomes` table in the DB to reflect new, updated, and removed genomes in the latest release:
 ```bash
-gtdb_migration_tk update_db 
---hostname <hostname> -u <user>-p <password> -d <database>
---checkm_profile /srv/db/gtdb/metadata/release<release#>/checkm/join_releases/checkm_profile_refseq.tsv
--g gtdb/genomes/ncbi/release<release#>/refseq/genome_dirs.tsv
---report_dir /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_log_20210826/
--l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_refseq_20210826.log
--f 2020-01-29 --repository refseq --cpus 20
-
-gtdb_migration_tk update_db 
---hostname <hostname> -u <user>-p <password> -d <database> 
---checkm_profile /srv/db/gtdb/metadata/release<release#>/checkm/join_releases/checkm_profile_genbank.tsv
--g /srv/db/gtdb/genomes/ncbi/release<release#>/genbank/genome_dirs.tsv
---report_dir /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_log_20210829
--l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/update_db_genbank_20210829.log
--f 2020-01-29 -r genbank --cpus 20
+gtdb_migration_tk update_db --hostname <host> -u <user> -d <db_name> -p <password> -g ../../../genomes/ncbi/release237/genome_dirs.tsv --report ../../../genomes/ncbi/release237/report.log -f 2026-09-05 -o update_db -c 96 -l ./logs/update_db.log --dry_run
 ```
 
-TODO: The function _checkPathRecord needs to be reviewed. sometimes the path is not properly set during a path change
+GTDB DB information can be found in the GTDB Bitwarden account.
 
 ### Update LPSN data in DB
 
