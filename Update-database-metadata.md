@@ -17,7 +17,7 @@ psql -h <hostname> -p <port> -U <user> -d gtdb_release<new> -f ~/pg_dumps/gtdb_r
 
 3. Update the `genomes` table in the DB to reflect new, updated, and removed genomes in the latest release:
 ```bash
-gtdb_migration_tk update_db --hostname <host> -u <user> -d <db_name> -p <password> -g ../../../genomes/ncbi/release237/genome_dirs.tsv --report ../../../genomes/ncbi/release237/report.log -f 2026-09-05 -o update_db -c 96 -l ./logs/update_db.log --dry_run
+gtdb_migration_tk update_db --hostname <host> -u <user> -d <db_name> -p <password> -g ../../../genomes/ncbi/release237/genome_dirs.tsv --report ../../../genomes/ncbi/release237/report.log -f 2026-09-05 -o update_db -c 64 -l ./logs/update_db.log --dry_run
 ```
 
 GTDB DB information can be found in the GTDB Bitwarden account.
