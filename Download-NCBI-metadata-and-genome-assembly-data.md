@@ -17,32 +17,6 @@ gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release>/ncbi -r 
 gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb_fungi/metadata/<release>/ncbi -r 237 --group FUNGI
 ```
 
-# Download and Generate LPSN data files
-
-1. Pull LPSN data from website:
-```bash
-gtdb_migration_tk lpsn pull_html -o /srv/db/gtdb/metadata/<release>/lpsn/lpsn_<date>
-```
-
-It may be necessary to run `lpsn pull_html` multiple times since downloading of LPSN pages can fail. Failed downloads are indicated in the *_failed.lst files. The `--skip_taxa_per_letter_dl` can be used to speed up additional runs of `pull_html`. There should be no failed downloads before proceeding with `lpsn parse_html`.
-
-2. Download the `lpsn_gss_file` file from the Download section of the [LPSN website](https://lpsn.dsmz.de).
-
-3. Generate metadata files from the LPSN website and GSS file (from the lpsn/lpsn_<date> directory):
-```bash
-gtdb_migration_tk lpsn parse_html --in_dir . -o parse_html --lpsn_gss_file lpsn_gss_2022-09-19.csv
-```
-
-4. Create date table (from the lpsn/lpsn_<date> directory):
-```bash 
-gtdb_migration_tk strains date_table --lpsn_scraped_species_info ./parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file lpsn_gss_<date>.csv --output_file ../../strain_table/lpsn_year_table.tsv
-```
-
-5. Create strain type table (from the lpsn/lpsn_<date> directory):
-```bash
-gtdb_migration_tk strains type_table -g ../../../../genomes/ncbi/<release>/genome_dirs.tsv -n ../../ncbi/assembly_summary_*.txt.gz --ncbi_names ../../ncbi/taxonomy/taxdump_<ncbi_date>/names.dmp --ncbi_nodes ../../ncbi/taxonomy/taxdump_<ncbi_date>/nodes.dmp --lpsn_gss_file lpsn_gss_<lopsn_date>.csv --lpsn_dir ./parse_html/all_ranks/ --year_table ../../strain_table/lpsn_year_table.tsv -o ../../strain_table
-```
-
 # Update NCBI FTP sync directory
 
 1. Determine NCBI genomes that will comprise the next GTDB release: 
@@ -111,6 +85,32 @@ gtdb_migration_tk update_genomes --ftp_directory /srv/db/ncbi_ftp_sync/fungi/gen
 3. Resolved genomes requiring manual curation:
   
 In general, this step should not be required. However, if the expected set of files for a genome have become compromised it is possible that the `update_genomes` step will encounter a situation it can't resolve. Such cases are written to the `report.log` file (grep `to_curate`) and must be manually inspected and resolved.
+
+# Download and Generate LPSN data files
+
+1. Pull LPSN data from website:
+```bash
+gtdb_migration_tk lpsn pull_html -o /srv/db/gtdb/metadata/<release>/lpsn/lpsn_<date>
+```
+
+It may be necessary to run `lpsn pull_html` multiple times since downloading of LPSN pages can fail. Failed downloads are indicated in the *_failed.lst files. The `--skip_taxa_per_letter_dl` can be used to speed up additional runs of `pull_html`. There should be no failed downloads before proceeding with `lpsn parse_html`.
+
+2. Download the `lpsn_gss_file` file from the Download section of the [LPSN website](https://lpsn.dsmz.de).
+
+3. Generate metadata files from the LPSN website and GSS file (from the lpsn/lpsn_<date> directory):
+```bash
+gtdb_migration_tk lpsn parse_html --in_dir . -o parse_html --lpsn_gss_file lpsn_gss_2022-09-19.csv
+```
+
+4. Create date table (from the lpsn/lpsn_<date> directory):
+```bash 
+gtdb_migration_tk strains date_table --lpsn_scraped_species_info ./parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file lpsn_gss_<date>.csv --output_file ../../strain_table/lpsn_year_table.tsv
+```
+
+5. Create strain type table (from the lpsn/lpsn_<date> directory):
+```bash
+gtdb_migration_tk strains type_table -g ../../../../genomes/ncbi/<release>/genome_dirs.tsv -n ../../ncbi/assembly_summary_*.txt.gz --ncbi_names ../../ncbi/taxonomy/taxdump_<ncbi_date>/names.dmp --ncbi_nodes ../../ncbi/taxonomy/taxdump_<ncbi_date>/nodes.dmp --lpsn_gss_file lpsn_gss_<lopsn_date>.csv --lpsn_dir ./parse_html/all_ranks/ --year_table ../../strain_table/lpsn_year_table.tsv -o ../../strain_table
+```
 
 # Next step
 
