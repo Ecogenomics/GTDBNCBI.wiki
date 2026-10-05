@@ -15,7 +15,7 @@ pg_dump -h <hostname> -p <port> -U <user> gtdb_release<old> -f ~/pg_dumps/gtdb_r
 psql -h <hostname> -p <port> -U <user> -d gtdb_release<new> -f ~/pg_dumps/gtdb_release<new>_duplicate.sql
 ```
 
-3. Update data in the database:
+3. Update the `genomes` table in the DB to reflect the genomes in the latest release:
 ```bash
 gtdb_migration_tk update_db 
 --hostname <hostname> -u <user>-p <password> -d <database>
