@@ -2,7 +2,7 @@
 
 With the CheckM profile generated, new and updated genomes can be pushed to the database.
 
-1. Create a duplicate of the current database in PostgreSQL (on Watson):
+1. Create a duplicate of the current database in PostgreSQL (on Nectar):
 ```bash
 CREATE DATABASE <database_name> (e.g. database_name = gtdb_release237)
 ```
