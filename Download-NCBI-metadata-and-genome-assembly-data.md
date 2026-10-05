@@ -17,7 +17,7 @@ gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb/metadata/<release>/ncbi -r 
 gtdb_migration_tk ncbi_metadata_sync -o /srv/db/gtdb_fungi/metadata/<release>/ncbi -r 237 --group FUNGI
 ```
 
-# Download LPSN data
+# Download and Generate LPSN data files
 
 1. Pull LPSN data from website:
 ```bash
