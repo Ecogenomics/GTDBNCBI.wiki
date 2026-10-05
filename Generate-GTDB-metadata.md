@@ -1,4 +1,4 @@
-etadata for NCBI genomes needs to be generated after syncing with RefSeq and GenBank. Ideally, metadata would only be generated when required, but in some cases it is calculated _de novo_ for all genomes for simplicity. Some data should be calculated _de novo_ for all genomes on a regular bases. For example, 16S classification when there is a new SILVA/LTP database.
+Metadata for NCBI genomes needs to be generated after syncing with RefSeq and GenBank. Ideally, metadata would only be generated when required, but in some cases it is calculated _de novo_ for all genomes for simplicity. Some data should be calculated _de novo_ for all genomes on a regular bases. For example, 16S classification when there is a new SILVA/LTP database.
 
  > Note: commands should be run from `/srv/db/gtdb/metadata/<release>/processing`
 
