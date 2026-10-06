@@ -112,6 +112,22 @@ gtdb_migration_tk strains date_table --lpsn_scraped_species_info ./parse_html/al
 gtdb_migration_tk strains type_table -g ../../../../genomes/ncbi/<release>/genome_dirs.tsv -n ../../ncbi/assembly_summary_*.txt.gz --ncbi_names ../../ncbi/taxonomy/taxdump_<ncbi_date>/names.dmp --ncbi_nodes ../../ncbi/taxonomy/taxdump_<ncbi_date>/nodes.dmp --lpsn_gss_file lpsn_gss_<lopsn_date>.csv --lpsn_dir ./parse_html/all_ranks/ --year_table ../../strain_table/lpsn_year_table.tsv -o ../../strain_table
 ```
 
+## Compare strains using old strain ID parsing
+Previous parsing disregard strain shorter than 2 characters and strains without any digit. Starting with R237, we include such strain IDs as there
+are some genomes where these provide a legitimate match. To compare results with these two parsing strategies, there is a boolean in the check_format_strain function in taxon_utils.py.
+
+```bash
+old_format = False
+```
+then 
+```bash
+mkdir old_format_with_digits
+cd old_format_with_digits
+gtdb_migration_tk strains type_table --lpsn_dir ../../lpsn/lpsn_20240917/parse_html/all_ranks/ --year_table ../year_table.tsv --metadata /srv/db/gtdb/metadata/release226/strain_table/metadata_file.tsv --ncbi_names /srv/db/gtdb/metadata/release226/ncbi/taxonomy/taxdump_20240914/names.dmp --ncbi_nodes /srv/db/gtdb/metadata/release226/ncbi/taxonomy/taxdump_20240914/nodes.dmp --cpus 2 --output_dir . --lpsn_gss_file ../../lpsn/lpsn_20240917/lpsn_gss_2024-10-04.csv
+```
+
+Then compare both files with the compare_strain_files.py (local sandbox, its a bit of a hack for now)
+
 # Next step
 
 Next steps of the update are under [[Generate GTDB metadata]].
