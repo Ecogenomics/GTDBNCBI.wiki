@@ -24,7 +24,7 @@ GTDB DB information can be found in the GTDB Bitwarden account.
 
 # Metadata
 
-1. import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
+1. Import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
 ```
 gtdb_migration_tk update_checkm_db --hostname <hostname> -u <user> -p <password> -d <database> --checkm_profile checkm/join_releases/checkm_profile_genbank.tsv -q checkm/join_releases/checkm_qa_sh100_genbank.tsv -m metadata_r202.tsv -l logs/update_checkm_db_genbank.log
 
