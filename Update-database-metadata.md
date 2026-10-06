@@ -22,11 +22,7 @@ gtdb_migration_tk update_db --hostname <host> -u <user> -d <db_name> -p <passwor
 
 GTDB DB information can be found in the GTDB Bitwarden account.
 
-### Update LPSN data in DB
-
-See: [[Obtain LPSN Nomenclatural Data]]
-
-### Realign updated NCBI genomes
+# Realign updated NCBI genomes
 When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.1 -> GCF_000000.2) needs to be realigned because all aligned markers have been removed.  
 ```
 gtdb -r power realign_updated_genomes
