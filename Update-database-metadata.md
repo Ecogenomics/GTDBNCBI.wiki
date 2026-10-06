@@ -17,18 +17,12 @@ psql -h <hostname> -p <port> -U <user> -d gtdb_release<new> -f ~/pg_dumps/gtdb_r
 
 3. Update the `genomes` table in the DB to reflect new, updated, and removed genomes in the latest release:
 ```bash
-gtdb_migration_tk update_db --hostname <host> -u <user> -d <db_name> -p <password> -g ../../../genomes/ncbi/release237/genome_dirs.tsv --report ../../../genomes/ncbi/release237/report.log -f 2026-09-05 -o update_db -c 64 -l ./logs/update_db.log --dry_run
+gtdb_migration_tk update_db --hostname <host> -u <user> -d <db_name> -p <password> -g ../../../genomes/ncbi/release237/genome_dirs.tsv --report ../../../genomes/ncbi/release237/report.log -f 2026-09-05 -o update_db -c 64 -l ./logs/update_db.log
 ```
 
 GTDB DB information can be found in the GTDB Bitwarden account.
 
-# Realign updated NCBI genomes
-When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.1 -> GCF_000000.2) needs to be realigned because all aligned markers have been removed.  
-```
-gtdb -r power realign_updated_genomes
-```
-
-### Metadata
+# Metadata
 
 1. import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
 ```
@@ -65,7 +59,6 @@ gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <passwor
 ### Add Checkm2 Information
 [[Checkm2 metadata]]
 
-
 ### Add 7-rank NCBI taxonomy
 The Standardised and non standardised taxonomy files were created during the sync of data ( early stage)
 Now we just need to add this information to the database.
@@ -74,8 +67,6 @@ Now we just need to add this information to the database.
 ```
 gtdb_migration_tk update_ncbitax_db --hostname <hostname> -u <user> -p <password> -d <db> -o ncbi_r202_organism_names.tsv --genome_list /srv/home/uqpchaum/tmp_dir/migration_tk_pycharm_tmp/metadata_r202.tsv --filtered ncbi_r202_standardised.tsv --unfiltered ncbi_r202_unfiltered_taxonomy.tsv -l /srv/db/gtdb/genomes/ncbi/release<#>/logs/update_ncbitax_db.log
 ```
-
-
 		
 ### Propagating GTDB taxonomy
 The final GTDB taxonomy from the previous release should be propagated to new releases. This can be done as follows:
@@ -93,6 +84,12 @@ gtdb_migration_tk update_propagated_tax --hostname <host> -u gtdb -p <pass> -d g
 ```
 
 The last command marks GTDB representatives with modified NCBI Accession numbers in the database. This should be done before assigning new NCBI genomes to representatives.
+
+# Realign updated NCBI genomes
+When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.1 -> GCF_000000.2) needs to be realigned because all aligned markers have been removed.  
+```
+gtdb -r power realign_updated_genomes
+```
 
 ### Realign main marker set for new genomes
 `gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 1,19 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
