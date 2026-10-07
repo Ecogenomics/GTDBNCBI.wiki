@@ -1,23 +1,21 @@
-# Add new genomes to the DB
+# Add new and updated genomes to the DB
 
-With the CheckM profile generated, new and updated genomes can be pushed to the database.
-
-1. Create a duplicate of the current database in PostgreSQL (on Nectar):
+1. Create a duplicate of the current PostgreSQL database (on Nectar):
 ```bash
-CREATE DATABASE <database_name> (e.g. database_name = gtdb_release237)
+CREATE DATABASE <database_name> (e.g. database_name = gtdb_r237_dev)
 ```
 
-2. Populate the new created database with the data from the previous version (e.g. gtdb_release232):
+2. Populate the newly created database with data from the previous version (e.g. gtdb_r232):
 
  > Port : 5432
 ```bash
-pg_dump -h <hostname> -p <port> -U <user> gtdb_release<old> -f ~/pg_dumps/gtdb_release<old>_duplicate.sql
-psql -h <hostname> -p <port> -U <user> -d gtdb_release<new> -f ~/pg_dumps/gtdb_release<new>_duplicate.sql
+pg_dump -h <hostname> -p <port> -U <user> gtdb_r<old> -f ~/pg_dumps/gtdb_r<old>_duplicate.sql
+psql -h <hostname> -p <port> -U <user> -d gtdb_r<new>_dev -f ~/pg_dumps/gtdb_r<old>_duplicate.sql
 ```
 
 3. Update the `genomes` table in the DB to reflect new, updated, and removed genomes in the latest release:
 ```bash
-gtdb_migration_tk update_db --hostname <host> -u <user> -d <db_name> -p <password> -g ../../../genomes/ncbi/release237/genome_dirs.tsv --report ../../../genomes/ncbi/release237/report.log -f 2026-09-05 -o update_db -c 64 -l ./logs/update_db.log
+gtdb_migration_tk update_db --hostname <host> -u <user> -d <db_name> -p <password> -g ../../../genomes/ncbi/<release>/genome_dirs.tsv --report ../../../genomes/ncbi/<release>/report.log -f 2026-09-05 -o update_db -c 64 -l ./logs/update_db.log
 ```
 
 GTDB DB information can be found in the GTDB Bitwarden account.
