@@ -38,7 +38,7 @@ Alternatively, if the PostgreSQL config and password files have been generated:
 gtdb_migration_tk update_db --db_service gtdb_r<new>_dev -g ../../../genomes/ncbi/<release>/genome_dirs.tsv --report ../../../genomes/ncbi/<release>/report.log -f 2026-09-05 -o update_db -c 64 -l ./logs/update_db.log
 ```
 
-The '-f' ('--ftp_download_date') should reflect the data NCBI genome and assembly summary files were downloaded.
+The `-f` (`--ftp_download_date`) should reflect the data NCBI genome and assembly summary files were downloaded.
 
 # Update metadata in DB
 
