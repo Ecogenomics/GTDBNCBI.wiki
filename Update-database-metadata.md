@@ -9,23 +9,23 @@ CREATE DATABASE <database_name> (e.g. database_name = gtdb_r237_dev)
 
 2. Populate the newly created database with data from the previous version (e.g. gtdb_r232):
 ```bash
-pg_dump -h <hostname> -p <port> -U <user> gtdb_r<old> -f ~/pg_dumps/gtdb_r<old>_duplicate.sql
-psql -h <hostname> -p <port> -U <user> -d gtdb_r<new>_dev -f ~/pg_dumps/gtdb_r<old>_duplicate.sql
+pg_dump -h <hostname> -p <port> -U <user> gtdb_<prev_release> -f ~/pg_dumps/gtdb_<prev_release>_duplicate.sql
+psql -h <hostname> -p <port> -U <user> -d gtdb_<release>_dev -f ~/pg_dumps/gtdb_r<prev_release>_duplicate.sql
 ```
 
 3. [Optional] Create PostgreSQL config file `.pg_service.conf` and password file `.pgpass` for accessing the DB by name:
 > .pg_service.conf
 ```bash
-[gtdb_r<new>_dev]
+[gtdb_<release>_dev]
 host=<host>
 port=<port>
-dbname=gtdb_r<new>_dev
+dbname=gtdb_<release>_dev
 user=<user>
 ```
 
 > .pgpass
 ```bash
-<host>:<port>gtdb_r<new>_dev:<user>:<db_password>
+<host>:<port>gtdb_<release>_dev:<user>:<db_password>
 ```
 
 4. Update the `genomes` table in the DB to reflect new, updated, and removed genomes in the latest release:
@@ -46,9 +46,10 @@ The `-f` (`--ftp_download_date`) should reflect the data NCBI genome and assembl
 ```
 gtdb_migration_tk update_checkm_db --db_service gtdb_r<new>_dev --checkm_profile checkm/join_releases/checkm_profile_genbank.tsv -q checkm/join_releases/checkm_qa_sh100_genbank.tsv -m metadata_r202.tsv -l logs/update_checkm_db_genbank.log
 ```
-2. create tables with metadata for all genomes:
+
+2. Create tables with metadata for all genomes:
 ```
-mkdir /srv/db/gtdb/metadata/release<release_number>/metadata_tables
+mkdir /srv/db/gtdb/metadata/<release>/metadata_tables
 cd /srv/db/gtdb/metadata/release<release_number>/metadata_tables/
 gtdb_migration_tk create_tables -g /srv/db/gtdb/genomes/ncbi/release214/genome_dirs.tsv -v 138.2 -o .
 ```
