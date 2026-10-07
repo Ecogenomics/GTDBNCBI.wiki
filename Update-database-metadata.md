@@ -47,35 +47,51 @@ The `-f` (`--ftp_download_date`) should reflect the data NCBI genome and assembl
 # Update metadata in DB
 
 1. Import CheckM v1 and v2 estimates into the `metadata_genes` table:
-```
+```bash
 gtdb_migration_tk update_checkm_db --db_service gtdb_r237_dev -f ./checkm/checkm.profiles.tsv.gz -q ./checkm/checkm.qa_sh100.tsv.gz -n ./checkm/checkm_not_assessed.tsv -o ./update_checkm_dbm -l ./logs/update_checkm_db.log
 
 gtdb_migration_tk update_checkm2_db --db_service gtdb_r237_dev -f ./checkm2/checkm2.quality_report.tsv.gz -n ./checkm2/checkm2_not_assessed.tsv -o ./update_checkm2_dbm -l ./logs/update_checkm2_db.log
 ```
 
 2. Create tables with metadata for all genomes:
-```
-gtdb_migration_tk create_tables -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -o create_tables -v 138.2 -c 8 -l ./logs/create_tables.log
+```bash
+gtdb_migration_tk create_tables -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -o metadata_tables -v 138.2 -c 8 -l ./logs/create_tables.log
 ```
 
-This creates the following tables: metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv, metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv
+This creates the following tables: 
+* `metadata_nt.tsv`
+* `metadata_gene.tsv`
+* `metadata_ssu_silva.tsv`
+* `metadata_lsu_silva.tsv`
+* `metadata_lsu_5S.tsv`
+* `metadata_ssu_silva_count.tsv`
+* `metadata_lsu_silva_count.tsv`
+* `metadata_lsu_5S_count.tsv`
+* `metadata_trna_count.tsv`
 
 3. Create NCBI specific metadata tables:
+```bash
+gtdb_migration_tk parse_ncbi_assemblies -n ../ncbi/assembly_summary_*.txt.gz -o metadata_tables -l ./logs/parse_ncbi_assemblies.log
 ```
-gtdb_migration_tk parse_assemblies --rb /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --ra /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --gb /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --ga /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_genbank.txt -m metadata_r#.tsv 
--o ncbi_assembly_summary.tsv
+This creates the `ncbi_assembly_summary.tsv` metadata file.
 
-gtdb_migration_tk parse_ncbi_dir -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome_dirs.tsv -o ncbi_assembly_metadata.tsv
-
-gtdb_migration_tk ncbi_strains --gb /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --ga /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_genbank.txt --rb /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --ra /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_refseq.txt -o . -g /srv/db/gtdb/genomes/ncbi/release<release#>/genome_dirs.tsv 
--l /srv/db/gtdb/genomes/ncbi/release<release#>/logs/ncbi_strains.log
+```bash
+gtdb_migration_tk parse_ncbi_dir -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -o metadata_tables -c 8 -l ./logs/parse_ncbi_dir.log 
 ```
 
-4. import all metadata tables into the database:
+This creates the `ncbi_assembly_metadata.tsv` metadata file.
+
+```bash
+gtdb_migration_tk ncbi_strains -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -n ../ncbi/assembly_summary_*.txt.gz -o metadata_tables
+-c 8 -l ./logs/ncbi_strains.log
 ```
+
+This creates the `strain_summary_file.tsv` metadata file.
+
+4. Import all metadata tables into the database:
+```bash
 UPDATE metadata_taxonomy SET ncbi_type_material_designation = NULL
-gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp -i /srv/db/gtdb/metadata/release<releasenumber>/metadata_tables/ --genome_list metadata_r202.tsv
-
+gtdb_migration_tk update_metadata_db --db_service gtdb_r237_dev -i metadata_tables
 ```
 
 ### Add 7-rank NCBI taxonomy
