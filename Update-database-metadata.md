@@ -46,9 +46,11 @@ The `-f` (`--ftp_download_date`) should reflect the data NCBI genome and assembl
 
 # Update metadata in DB
 
-1. Import CheckM estimates into the `metadata_genes` table:
+1. Import CheckM v1 and v2 estimates into the `metadata_genes` table:
 ```
-gtdb_migration_tk update_checkm_db --db_service gtdb_r237_dev -c ./checkm/checkm.profiles.tsv.gz -q ./checkm/checkm.qa_sh100.tsv.gz -n ./checkm/checkm_not_assessed.tsv -o ./update_checkm_dbm -l ./logs/update_checkm_db.log 
+gtdb_migration_tk update_checkm_db --db_service gtdb_r237_dev -f ./checkm/checkm.profiles.tsv.gz -q ./checkm/checkm.qa_sh100.tsv.gz -n ./checkm/checkm_not_assessed.tsv -o ./update_checkm_dbm -l ./logs/update_checkm_db.log
+
+gtdb_migration_tk update_checkm2_db --db_service gtdb_r237_dev -f ./checkm2/checkm2.quality_report.tsv.gz -n ./checkm2/checkm2_not_assessed.tsv -o ./update_checkm2_dbm -l ./logs/update_checkm2_db.log
 ```
 
 2. Create tables with metadata for all genomes:
@@ -75,9 +77,6 @@ UPDATE metadata_taxonomy SET ncbi_type_material_designation = NULL
 gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d gtdb_release202_temp -i /srv/db/gtdb/metadata/release<releasenumber>/metadata_tables/ --genome_list metadata_r202.tsv
 
 ```
-
-### Add Checkm2 Information
-[[Checkm2 metadata]]
 
 ### Add 7-rank NCBI taxonomy
 The Standardised and non standardised taxonomy files were created during the sync of data ( early stage)
