@@ -93,6 +93,14 @@ This creates the `strain_summary_file.tsv` metadata file.
 gtdb_migration_tk update_metadata_db --db_service gtdb_r237_dev -i metadata_tables
 ```
 
+### Set genome categoryfield
+**THIS IS A LONG STEP, run it early in the pipeline.**
+Update the "ncbi_genome_category" field to indicate if a genome is marked as a MAG or SAG at NCBI:
+```
+ * gtdb_migration_tk ncbi_genome_category --genbank_assembly_summary ncbi/taxonomy/assembly_summary_genbank.txt --refseq_assembly_summary ncbi/taxonomy/assembly_summary_refseq.txt -g /srv/db/gtdb/genomes/ncbi/release207/genome_dirs.tsv -o category_field/ncbi_genome_category.tsv -l category_field/ncbi_genome_category.log
+ * gtdb_migration_tk python -m gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d <db> --metadata_table category_field/ncbi_genome_category.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv -l /srv/db/gtdb/genomes/ncbi/release207/logs/update_ncbi_genome_category.log
+```
+
 # Add NCBI taxonomy to DB
 Standardized and unfiltered NCBI taxonomy files are created during the initial data sync with NCBI. This information must be added to the GTDB DB:
 
@@ -136,15 +144,6 @@ New genomes from NCBI may not yet have a designated domain under the GTDB taxono
 * `gtdb_migration_tk set_gtdb_domain --hostname <hostname> -u <user> -p <password> -d <db>`
 Check the log to see the conflict of domain 
 * `gtdb power taxonomy_check`
-
-
-### Set genome categoryfield
-**THIS IS A LONG STEP, run it early in the pipeline.**
-Update the "ncbi_genome_category" field to indicate if a genome is marked as a MAG or SAG at NCBI:
-```
- * gtdb_migration_tk ncbi_genome_category --genbank_assembly_summary ncbi/taxonomy/assembly_summary_genbank.txt --refseq_assembly_summary ncbi/taxonomy/assembly_summary_refseq.txt -g /srv/db/gtdb/genomes/ncbi/release207/genome_dirs.tsv -o category_field/ncbi_genome_category.tsv -l category_field/ncbi_genome_category.log
- * gtdb_migration_tk python -m gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d <db> --metadata_table category_field/ncbi_genome_category.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv -l /srv/db/gtdb/genomes/ncbi/release207/logs/update_ncbi_genome_category.log
-```
 
 ### Get Seqcode information
 [[Seqcode parsing]]
