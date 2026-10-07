@@ -1,32 +1,46 @@
 # Add new and updated genomes to the DB
 
+GTDB DB information can be found in the GTDB Bitwarden account.
+
 1. Create a duplicate of the current PostgreSQL database (on Nectar):
 ```bash
 CREATE DATABASE <database_name> (e.g. database_name = gtdb_r237_dev)
 ```
 
 2. Populate the newly created database with data from the previous version (e.g. gtdb_r232):
-
- > Port : 5432
 ```bash
 pg_dump -h <hostname> -p <port> -U <user> gtdb_r<old> -f ~/pg_dumps/gtdb_r<old>_duplicate.sql
 psql -h <hostname> -p <port> -U <user> -d gtdb_r<new>_dev -f ~/pg_dumps/gtdb_r<old>_duplicate.sql
 ```
 
-3. Update the `genomes` table in the DB to reflect new, updated, and removed genomes in the latest release:
+3. [Optional] Create PostgreSQL config file `.pg_service.conf` and password file `.pgpass` for accessing the DB by name:
+```bash
+[gtdb_r<new>_dev]
+host=<host>
+port=<port>
+dbname=gtdb_r<new>_dev
+user=<user>
+```
+
+```bash
+<host>:<port>gtdb_r<new>_dev:<user>:<db_password>
+```
+
+4. Update the `genomes` table in the DB to reflect new, updated, and removed genomes in the latest release:
 ```bash
 gtdb_migration_tk update_db --hostname <host> -u <user> -d <db_name> -p <password> -g ../../../genomes/ncbi/<release>/genome_dirs.tsv --report ../../../genomes/ncbi/<release>/report.log -f 2026-09-05 -o update_db -c 64 -l ./logs/update_db.log
 ```
 
-GTDB DB information can be found in the GTDB Bitwarden account.
+Alternatively, if the PostgreSQL config and password files have been generated:
+```bash
+gtdb_migration_tk update_db --db_service gtdb_r<new>_dev -g ../../../genomes/ncbi/<release>/genome_dirs.tsv --report ../../../genomes/ncbi/<release>/report.log -f 2026-09-05 -o update_db -c 64 -l ./logs/update_db.log
+```
 
-# Metadata
+# Update metadata in DB
 
 1. Import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
 ```
-gtdb_migration_tk update_checkm_db --hostname <hostname> -u <user> -p <password> -d <database> --checkm_profile checkm/join_releases/checkm_profile_genbank.tsv -q checkm/join_releases/checkm_qa_sh100_genbank.tsv -m metadata_r202.tsv -l logs/update_checkm_db_genbank.log
-
-gtdb_migration_tk update_checkm_db --hostname <hostname> -u <user> -p <password> -d <database> --checkm_profile checkm/join_releases/checkm_profile_refseq.tsv -q checkm/join_releases/checkm_qa_sh100_refseq.tsv -m metadata_r202.tsv -l logs/update_checkm_db_refseq.log
+gtdb_migration_tk update_checkm_db --db_service gtdb_r<new>_dev --checkm_profile checkm/join_releases/checkm_profile_genbank.tsv -q checkm/join_releases/checkm_qa_sh100_genbank.tsv -m metadata_r202.tsv -l logs/update_checkm_db_genbank.log
 ```
 2. create tables with metadata for all genomes:
 ```
