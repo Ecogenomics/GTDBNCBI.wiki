@@ -1,3 +1,7 @@
+GTDB metadata is stored in a PostgreSQL DB currently running on Nectar. 
+
+Note: commands should be run from /srv/db/gtdb/metadata/<release>/processing
+
 # Add new and updated genomes to the DB
 
 GTDB DB information can be found in the GTDB Bitwarden account.
@@ -44,18 +48,17 @@ The `-f` (`--ftp_download_date`) should reflect the data NCBI genome and assembl
 
 1. Import CheckM estimates into the `metadata_genes` table:
 ```
-gtdb_migration_tk update_checkm_db --db_service gtdb_r<new>_dev --checkm_profile checkm/join_releases/checkm_profile_genbank.tsv -q checkm/join_releases/checkm_qa_sh100_genbank.tsv -l logs/update_checkm_db_genbank.log
+gtdb_migration_tk update_checkm_db --db_service gtdb_r237_dev -c ./checkm/checkm.profiles.tsv.gz -q ./checkm/checkm.qa_sh100.tsv.gz -n ./checkm/checkm_not_assessed.tsv -o ./update_checkm_dbm -l ./logs/update_checkm_db.log 
 ```
 
 2. Create tables with metadata for all genomes:
 ```
-mkdir /srv/db/gtdb/metadata/<release>/metadata_tables
-cd /srv/db/gtdb/metadata/release<release_number>/metadata_tables/
-gtdb_migration_tk create_tables -g /srv/db/gtdb/genomes/ncbi/release214/genome_dirs.tsv -v 138.2 -o .
+gtdb_migration_tk create_tables -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -o create_tables -v 138.2 -l ./logs/create_tables.log
 ```
-gtdb_migration_tk create_tables: creates the metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv,'metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv tables
 
-3. create NCBI specific metadata tables
+This creates the following tables: metadata_nt.tsv, metadata_gene.tsv, metadata_ssu_silva.tsv, metadata_lsu_silva.tsv, metadata_lsu_5S.tsv, metadata_ssu_silva_count.tsv, metadata_lsu_silva_count.tsv, metadata_lsu_5S_count.tsv, and metadata_trna_count.tsv
+
+3. Create NCBI specific metadata tables:
 ```
 gtdb_migration_tk parse_assemblies --rb /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_refseq.txt --ra /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_refseq.txt --gb /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_bacteria_genbank.txt --ga /srv/db/gtdb/metadata/release<release#>/ncbi/taxonomy/assembly_summary_archaea_genbank.txt -m metadata_r#.tsv 
 -o ncbi_assembly_summary.tsv
