@@ -90,17 +90,14 @@ This creates the `strain_summary_file.tsv` metadata file.
 
 4. Import all metadata tables into the database:
 ```bash
-UPDATE metadata_taxonomy SET ncbi_type_material_designation = NULL
 gtdb_migration_tk update_metadata_db --db_service gtdb_r237_dev -i metadata_tables
 ```
 
-### Add 7-rank NCBI taxonomy
-The Standardised and non standardised taxonomy files were created during the sync of data ( early stage)
-Now we just need to add this information to the database.
+# Add NCBI taxonomy to DB
+Standardized and unfiltered NCBI taxonomy files are created during the initial data sync with NCBI. This information must be added to the GTDB DB:
 
-2. Add Information to the database:
 ```
-gtdb_migration_tk update_ncbitax_db --hostname <hostname> -u <user> -p <password> -d <db> -o ncbi_r202_organism_names.tsv --genome_list /srv/home/uqpchaum/tmp_dir/migration_tk_pycharm_tmp/metadata_r202.tsv --filtered ncbi_r202_standardised.tsv --unfiltered ncbi_r202_unfiltered_taxonomy.tsv -l /srv/db/gtdb/genomes/ncbi/release<#>/logs/update_ncbitax_db.log
+gtdb_migration_tk update_ncbi_tax_db --db_service gtdb_r237_dev -n ../ncbi/taxonomy/standardised_taxonomy/ncbi_<release>_organism_names.tsv --filtered ../ncbi/taxonomy/standardised_taxonomy/ncbi_<release>_standardized.tsv --unfiltered ../ncbi/taxonomy/standardised_taxonomy/ncbi_<release>_unfiltered_taxonomy.tsv -o update_ncbi_tax_db -l ./logs/update_ncbitax_db.log
 ```
 		
 ### Propagating GTDB taxonomy
