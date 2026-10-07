@@ -14,6 +14,7 @@ psql -h <hostname> -p <port> -U <user> -d gtdb_r<new>_dev -f ~/pg_dumps/gtdb_r<o
 ```
 
 3. [Optional] Create PostgreSQL config file `.pg_service.conf` and password file `.pgpass` for accessing the DB by name:
+> .pg_service.conf
 ```bash
 [gtdb_r<new>_dev]
 host=<host>
@@ -22,6 +23,7 @@ dbname=gtdb_r<new>_dev
 user=<user>
 ```
 
+> .pgpass
 ```bash
 <host>:<port>gtdb_r<new>_dev:<user>:<db_password>
 ```
