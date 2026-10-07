@@ -42,7 +42,7 @@ The `-f` (`--ftp_download_date`) should reflect the data NCBI genome and assembl
 
 # Update metadata in DB
 
-1. Import CheckM estimates; you will need to export the metadata for the new release first (gtdb metadata export):
+1. Import CheckM estimates into the `metadata_genes` table; you will need to export the metadata for the new release first (gtdb metadata export):
 ```
 gtdb_migration_tk update_checkm_db --db_service gtdb_r<new>_dev --checkm_profile checkm/join_releases/checkm_profile_genbank.tsv -q checkm/join_releases/checkm_qa_sh100_genbank.tsv -m metadata_r202.tsv -l logs/update_checkm_db_genbank.log
 ```
