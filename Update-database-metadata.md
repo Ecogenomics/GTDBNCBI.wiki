@@ -131,7 +131,7 @@ The command sets the GTDB taxonomy for all genomes that are shared between relea
 The bac120 (marker set 1) and ar53 (marker set 19) genes used for phylogenetic inference must be obtained and aligned with HMMER v3.4 for new genomes:
 
 ```bash
-gtdb_migration_tk align_marker_genes --db_service gtdb_r237_dev --marker_sets 1 19 -g ../../../genomes/ncbi/release237/genome_dirs.tsv --new_genomes -o align_marker_genes -c 96 -l ./logs/align_marker_genes
+gtdb_migration_tk align_marker_genes --db_service gtdb_r237_dev --marker_set_ids 1 19 -g ../../../genomes/ncbi/release237/genome_dirs.tsv --new_genomes -o align_marker_genes -c 96 -l ./logs/align_marker_genes
 ``` 
 
 ### Setting GTDB domain for NCBI genomes
