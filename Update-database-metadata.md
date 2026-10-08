@@ -55,7 +55,7 @@ gtdb_migration_tk update_checkm2_db --db_service gtdb_r237_dev -f ./checkm2/chec
 
 2. Create tables with metadata for all genomes:
 ```bash
-gtdb_migration_tk create_tables -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -o metadata_tables -v 138.2 -c 16 -l ./logs/create_tables.log
+gtdb_migration_tk create_tables -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -o metadata_tables -v 138.2 -c 64 -l ./logs/create_tables.log
 ```
 
 This creates the following tables: 
@@ -83,7 +83,7 @@ This creates the `ncbi_assembly_metadata.tsv` metadata file.
 
 ```bash
 gtdb_migration_tk ncbi_strains -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -n ../ncbi/assembly_summary_*.txt.gz -o metadata_tables
--c 8 -l ./logs/ncbi_strains.log
+-c 64 -l ./logs/ncbi_strains.log
 ```
 
 This creates the `strain_summary_file.tsv` metadata file.
