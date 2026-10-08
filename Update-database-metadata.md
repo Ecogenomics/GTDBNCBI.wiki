@@ -82,6 +82,12 @@ gtdb_migration_tk parse_ncbi_dir -g ../../../genomes/ncbi/<release>/genome_dirs.
 This creates the `ncbi_assembly_metadata.tsv.gz` metadata file.
 
 ```bash
+gtdb_migration_tk parse_ncbi_genome_category -g ../../../genomes/ncbi/release237/genome_dirs.tsv -n ../ncbi/assembly_summary_*.txt.gz -o metadata_tables -c 64 -l ./logs/parse_ncbi_genome_category.log
+```
+
+This creates the `ncbi_genome_category.tsv.gz` metadata file.
+
+```bash
 gtdb_migration_tk ncbi_strains -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -n ../ncbi/assembly_summary_*.txt.gz -o metadata_tables
 -c 64 -l ./logs/ncbi_strains.log
 ```
@@ -93,14 +99,6 @@ This creates the `strain_summary_file.tsv.gz` metadata file along with `substrai
 gtdb_migration_tk update_metadata_db --db_service gtdb_r237_dev -i metadata_tables
 ```
 
-### Set genome categoryfield
-**THIS IS A LONG STEP, run it early in the pipeline.**
-Update the "ncbi_genome_category" field to indicate if a genome is marked as a MAG or SAG at NCBI:
-```
- * gtdb_migration_tk ncbi_genome_category --genbank_assembly_summary ncbi/taxonomy/assembly_summary_genbank.txt --refseq_assembly_summary ncbi/taxonomy/assembly_summary_refseq.txt -g /srv/db/gtdb/genomes/ncbi/release207/genome_dirs.tsv -o category_field/ncbi_genome_category.tsv -l category_field/ncbi_genome_category.log
- * gtdb_migration_tk python -m gtdb_migration_tk update_metadata_db --hostname <hostname> -u <user> -p <password> -d <db> --metadata_table category_field/ncbi_genome_category.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_ncbi_genome_category.desc.tsv -l /srv/db/gtdb/genomes/ncbi/release207/logs/update_ncbi_genome_category.log
-```
-
 # Add NCBI taxonomy to DB
 Standardized and unfiltered NCBI taxonomy files are created during the initial data sync with NCBI. This information must be added to the GTDB DB:
 
@@ -108,22 +106,26 @@ Standardized and unfiltered NCBI taxonomy files are created during the initial d
 gtdb_migration_tk update_ncbi_tax_db --db_service gtdb_r237_dev -n ../ncbi/taxonomy/standardised_taxonomy/ncbi_<release>_organism_names.tsv --filtered ../ncbi/taxonomy/standardised_taxonomy/ncbi_<release>_standardized.tsv --unfiltered ../ncbi/taxonomy/standardised_taxonomy/ncbi_<release>_unfiltered_taxonomy.tsv -o update_ncbi_tax_db -l ./logs/update_ncbitax_db.log
 ```
 		
-### Propagating GTDB taxonomy
-The final GTDB taxonomy from the previous release should be propagated to new releases. This can be done as follows:
+# Propagating GTDB taxonomy
+The final GTDB taxonomy from the previous release should be propagated to this releases. This can be done as follows:
 
 1. Get final GTDB metadata from previous release:
-    * Load previous version of database
-    * gtdb metadata export --output gtdb_metadata_prev.csv
-2. Get initial metadata for current release:
-    * Load current version of database
-    * gtdb metadata export --output gtdb_metadata_cur.csv
-3. Propagate over previous taxonomy were possible:
+ * `wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar53_metadata.tsv.gz -O gtdb_<prev_release>_ar53_metadata.tsv.gz`
+ * `wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/bac120_metadata.tsv.gz  -O gtdb_<prev_release>_bac120_metadata.tsv.gz`
+
+2. Determine genomes in current release that should be assigned a GTDB classification from the previous release:
 ```
-gtdb_migration_tk propagate_gtdb_taxonomy --gtdb_metadata_prev metadata_r95.tsv --gtdb_metadata_cur metadata_r202_20201020.tsv --taxonomy_file gtdb_taxonomy_propagate.tsv --rep_file gtdb_rep_ids.txt --log propagate_taxonomy/propagate.log
-gtdb_migration_tk update_propagated_tax --hostname <host> -u gtdb -p <pass> -d gtdb_pierre_r220 -t gtdb_taxonomy_propagate.tsv --rep_file gtdb_rep_ids.txt -l propagate_taxonomy/update_taxonomy.log --truncate_taxonomy --genome_list metadata_export_b4_checkm.tsv -m metadata_export_b4_checkm.tsv
+gtdb_migration_tk propagate_gtdb_taxonomy --db_service gtdb_r237_dev --gtdb_metadata_prev gtdb_r232_ar53_metadata.tsv.gz gtdb_r232_bac120_metadata.tsv.gz -o propagate_gtdb_taxonomy -log ./logs/propagate_gtdb_taxonomy.log
 ```
 
-The last command marks GTDB representatives with modified NCBI Accession numbers in the database. This should be done before assigning new NCBI genomes to representatives.
+This command recognizes when genomes have moved between RefSeq and GenBank, or have had a genome assembly version bump. It produces the files `gtdb_taxonomy_propagated.tsv.gz` and `gtdb_sp_reps_propagated.tsv.gz.
+
+3. Add the propagated taxonomy information to the DB: 
+```bash
+gtdb_migration_tk update_propagated_tax --db_service gtdb_r237_dev -i ./propagate_gtdb_taxonomy  -l ./logs/update_propagated_tax.log
+```
+
+The command sets the GTDB taxonomy for all genomes that are shared between releases and sets the GTDB species representative flag for those genomes previously identified as a representative genome. This command should be run before assigning new genomes to representatives.
 
 # Realign updated NCBI genomes
 When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.1 -> GCF_000000.2) needs to be realigned because all aligned markers have been removed.  
