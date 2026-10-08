@@ -127,16 +127,8 @@ gtdb_migration_tk update_propagated_tax --db_service gtdb_r237_dev -i ./propagat
 
 The command sets the GTDB taxonomy for all genomes that are shared between releases and sets the GTDB species representative flag for those genomes previously identified as a representative genome. This command should be run before assigning new genomes to representatives.
 
-# Realign updated NCBI genomes
-When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.1 -> GCF_000000.2) needs to be realigned because all aligned markers have been removed.  
-```
-gtdb -r power realign_updated_genomes
-```
-
 # Align marker gene sets for new genomes
-The bac120 (marker set 1) and ar53 (marker set 19) genes used for phylogenetic inference must be obtained and aligned with hmmsearch (v3.1b2) for new genomes:
-
-***********TBD: NEED TO KNOW EXACT VERSION OF HMMSEARCH TO USE!
+The bac120 (marker set 1) and ar53 (marker set 19) genes used for phylogenetic inference must be obtained and aligned with HMMER v3.4 for new genomes:
 
 ```bash
 gtdb_migration_tk align_marker_genes --db_service gtdb_r237_dev --marker_sets 1 19 -g ../../../genomes/ncbi/release237/genome_dirs.tsv --new_genomes -o align_marker_genes -c 96 -l ./logs/align_marker_genes
