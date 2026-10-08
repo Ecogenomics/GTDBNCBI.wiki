@@ -133,11 +133,14 @@ When updating the NCBI genomes, genomes that have been updated (i.e. GCF_000000.
 gtdb -r power realign_updated_genomes
 ```
 
-### Realign main marker set for new genomes
-`gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 1,19 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
-We need to compare compare_markers to make sure all markers are properly aligned
-* `gtdb power compare_markers`
+# Align marker gene sets for new genomes
+The bac120 (marker set 1) and ar53 (marker set 19) genes used for phylogenetic inference must be obtained and aligned with hmmsearch (v3.1b2) for new genomes:
 
+***********TBD: NEED TO KNOW EXACT VERSION OF HMMSEARCH TO USE!
+
+```bash
+gtdb_migration_tk align_marker_genes --db_service gtdb_r237_dev --marker_sets 1 19 -g ../../../genomes/ncbi/release237/genome_dirs.tsv --new_genomes -o align_marker_genes -c 96 -l ./logs/align_marker_genes
+``` 
 
 ### Setting GTDB domain for NCBI genomes
 
