@@ -59,34 +59,34 @@ gtdb_migration_tk create_tables -g ../../../genomes/ncbi/<release>/genome_dirs.t
 ```
 
 This creates the following tables: 
-* `metadata_nt.tsv`
-* `metadata_gene.tsv`
-* `metadata_ssu_silva.tsv`
-* `metadata_lsu_silva.tsv`
-* `metadata_lsu_5S.tsv`
-* `metadata_ssu_silva_count.tsv`
-* `metadata_lsu_silva_count.tsv`
-* `metadata_lsu_5S_count.tsv`
-* `metadata_trna_count.tsv`
+* `metadata_nt.tsv.gz`
+* `metadata_gene.tsv.gz`
+* `metadata_ssu_silva.tsv.gz`
+* `metadata_lsu_silva.tsv.gz`
+* `metadata_lsu_5S.tsv.gz`
+* `metadata_ssu_silva_count.tsv.gz`
+* `metadata_lsu_silva_count.tsv.gz`
+* `metadata_lsu_5S_count.tsv.gz`
+* `metadata_trna_count.tsv.gz`
 
 3. Create NCBI specific metadata tables:
 ```bash
 gtdb_migration_tk parse_ncbi_assemblies -n ../ncbi/assembly_summary_*.txt.gz -o metadata_tables -l ./logs/parse_ncbi_assemblies.log
 ```
-This creates the `ncbi_assembly_summary.tsv` metadata file.
+This creates the `ncbi_assembly_summary.tsv.gz` metadata file.
 
 ```bash
 gtdb_migration_tk parse_ncbi_dir -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -o metadata_tables -c 64 -l ./logs/parse_ncbi_dir.log 
 ```
 
-This creates the `ncbi_assembly_metadata.tsv` metadata file.
+This creates the `ncbi_assembly_metadata.tsv.gz` metadata file.
 
 ```bash
 gtdb_migration_tk ncbi_strains -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -n ../ncbi/assembly_summary_*.txt.gz -o metadata_tables
 -c 64 -l ./logs/ncbi_strains.log
 ```
 
-This creates the `strain_summary_file.tsv` metadata file.
+This creates the `strain_summary_file.tsv.gz` metadata file along with `substrains.tsv` which lists identified substains, but is not directly used.
 
 4. Import all metadata tables into the database:
 ```bash
