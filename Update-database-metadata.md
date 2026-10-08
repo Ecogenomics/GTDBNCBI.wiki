@@ -168,7 +168,6 @@ Marker sets 11, 12, 13 (these are the ribosomal sets) and marker set 19 (this is
 
 
 # Add surveillance genomes
-[[Add Surveillance Genomes]]
 
 NCBI holds a growing number of surveillance genomes. We don't analyse the genomes, but we store them to display on the website.
 
