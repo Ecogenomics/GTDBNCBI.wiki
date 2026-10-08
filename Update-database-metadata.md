@@ -96,7 +96,7 @@ This creates the `strain_summary_file.tsv.gz` metadata file along with `substrai
 
 4. Import all metadata tables into the database:
 ```bash
-gtdb_migration_tk update_metadata_db --db_service gtdb_r237_dev -i metadata_tables
+gtdb_migration_tk update_metadata_db --db_service gtdb_r237_dev -i metadata_tables -l ./logs/update_metadata_db.log
 ```
 
 # Add NCBI taxonomy to DB
