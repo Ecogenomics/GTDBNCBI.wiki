@@ -29,9 +29,9 @@ Prodigal is run on batches of genomes (default = 10,000) so it can be run across
  > Requirements: took ~10 hrs for the ~300,000 GTDB R237 genomes without prior Prodigal results when run using 96 CPUs on Chifley, Howard, Holt, Hurley, and Page (i.e. effectively using 480 CPUs)
 
 # Search and align genes to HMMs
-*hmmer version: v3.1b2*
+*hmmer version: v3.4*
 
- > Note: it is important to use HMMER v3.1b2 to obtain the same results as previous GTDB versions
+ > Note: it is important to use HMMER v3.4 to obtain the same results as previous GTDB versions
 
 GTDB marker genes are identified using a reduced set of Pfam and TIGRfam HMMs (DB Lite) that have been evaluated to give near identical results to using the full set of HMMs. Using DB Lite is recommended and is the default of GTDB:
 
