@@ -132,7 +132,7 @@ gtdb_migration_tk update_propagated_tax --db_service gtdb_r237_dev -i ./propagat
 
 The command sets the GTDB taxonomy for all genomes that are shared between releases and sets the GTDB species representative flag for those genomes previously identified as a representative genome. This command should be run before assigning new genomes to representatives.
 
-# Align marker gene sets for new genomes
+# Align marker genes for new genomes
 Marker genes for the following sets must be aligned with HMMER v3.4 as they are used for phylogenetic inference:
 
 - bac120, 120 bacterial marker genes (set 1)
@@ -145,7 +145,7 @@ Marker genes for the following sets must be aligned with HMMER v3.4 as they are 
 gtdb_migration_tk align_marker_genes --db_service gtdb_r237_dev --marker_set_ids 1 19 11 12 13 -g ../../../genomes/ncbi/release237/genome_dirs.tsv --new_genomes -o align_marker_genes -c 96 -l ./logs/align_marker_genes
 ```  
 
-# Setting GTDB domain for new genomes
+# Set GTDB domain for new genomes
 
 New genomes will not have a designated domain under the GTDB taxonomy. Setting the GTDB domain is critical since this field is used for filtering (e.g., to create archaeal and bacterial specific trees). A genome is assigned to the domain with the highest percentage of bac120 (d__Bacteria) or ar53 (d__Archaeal) marker genes. The exception is if both marker sets have <10% of the genes, then the domain specified by the NCBI classification is used.
 
@@ -153,10 +153,21 @@ New genomes will not have a designated domain under the GTDB taxonomy. Setting t
 gtdb_migration_tk set_gtdb_domain --db_service gtdb_r237_dev -o set_gtdb_domain -l ./logs/set_gtdb_domain.log
 ```
 
-### Get Seqcode information
-[[Seqcode parsing]]
+# Add SeqCode metadata to DB
 
-# Add surveillance genomes
+1. Download SeqCode data for the SeqCode website:
+`gtdb_migration_tk generate_seqcode_table -o ../strain_table -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -c 96 -l logs/download_seqcode_data.log`
+
+2. Add SeqCode data to the DB:
+`gtdb_migration_tk update_metadata_db --hostname watson.ace.uq.edu.au -u gtdb -p <password> -d gtdb_pierre_r220 --metadata_table seqcode_table.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_seqcode.desc.tsv -l /srv/db/gtdb/genomes/ncbi/release220/logs/update_metadata_db_seqcode.tsv`
+
+### Update the type_designation columns
+Once NCBI, LPSN, and SeqCode data are in the database, we need to update the columns `gtdb_type_designation_ncbi_taxa_sources` and `gtdb_type_designation_ncbi_taxa` to reflect all the information we have from these 3 sources.
+```
+gtdb_migration_tk update_type_designation --hostname watson.ace.uq.edu.au -u gtdb -p <password> -d gtdb_pierre_r220
+```
+
+# Add surveillance genomes to DB
 
 NCBI holds a growing number of surveillance genomes. We don't analyse these genomes, but we store these genomes in the DB to display on the website.
 
