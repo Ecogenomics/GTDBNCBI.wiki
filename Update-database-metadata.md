@@ -128,7 +128,6 @@ gtdb_migration_tk update_propagated_tax --db_service gtdb_r237_dev -i ./propagat
 The command sets the GTDB taxonomy for all genomes that are shared between releases and sets the GTDB species representative flag for those genomes previously identified as a representative genome. This command should be run before assigning new genomes to representatives.
 
 # Align marker gene sets for new genomes
-# Align marker gene sets for new genomes
 Marker genes for the following sets must be aligned with HMMER v3.4 as they are used for phylogenetic inference:
 
 - bac120 (marker set 1)
