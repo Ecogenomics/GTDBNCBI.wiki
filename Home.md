@@ -10,8 +10,7 @@ Information for GTDB developers.
 4. [[Updating GTDB species representatives]]
 5. [[Infer and decorate tree for new release]]
 6. [[Create SILVA SSU mapping file]]
-7. [[Check Integrity of GTDB]]
-8. [[Internal GTDB Release Notes]]
+7. [[Internal GTDB Release Notes]]
 
 ## Other guides
 
