@@ -104,6 +104,10 @@ gtdb_migration_tk update_metadata_db --db_service gtdb_r237_dev -i metadata_tabl
 gtdb_migration_tk update_metadata_db --db_service gtdb_r237_dev --metadata_table ../strain_table/gtdb_type_strain_summary.tsv.gz --metadata_table_desc <git directory>/gtdb-migration-tk/gtdb_migration_tk/data_files/table_description/metadata_type_material.desc.tsv -l ./logs/update_metadata_db-type_material.log
 ```
 
+```
+gtdb_migration_tk update_metadata_db --db_service gtdb_r237_dev --metadata_table ../seqcode/seqcode_table.tsv --metadata_table_desc <git directory>/gtdb-migration-tk/gtdb_migration_tk/data_files/table_description/metadata_seqcode.desc.tsv -l ./logs/update_metadata_db_seqcode.tsv
+```
+
 # Add NCBI taxonomy to DB
 Standardized and unfiltered NCBI taxonomy files are created during the initial data sync with NCBI. This information must be added to the GTDB DB:
 
@@ -151,20 +155,6 @@ New genomes will not have a designated domain under the GTDB taxonomy. Setting t
 
 ```bash
 gtdb_migration_tk set_gtdb_domain --db_service gtdb_r237_dev -o set_gtdb_domain -l ./logs/set_gtdb_domain.log
-```
-
-# Add SeqCode metadata to DB
-
-1. Download SeqCode data for the SeqCode website:
-`gtdb_migration_tk generate_seqcode_table -o ../strain_table -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -c 96 -l logs/download_seqcode_data.log`
-
-2. Add SeqCode data to the DB:
-`gtdb_migration_tk update_metadata_db --hostname watson.ace.uq.edu.au -u gtdb -p <password> -d gtdb_pierre_r220 --metadata_table seqcode_table.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_seqcode.desc.tsv -l /srv/db/gtdb/genomes/ncbi/release220/logs/update_metadata_db_seqcode.tsv`
-
-### Update the type_designation columns
-Once NCBI, LPSN, and SeqCode data are in the database, we need to update the columns `gtdb_type_designation_ncbi_taxa_sources` and `gtdb_type_designation_ncbi_taxa` to reflect all the information we have from these 3 sources.
-```
-gtdb_migration_tk update_type_designation --hostname watson.ace.uq.edu.au -u gtdb -p <password> -d gtdb_pierre_r220
 ```
 
 # Add surveillance genomes to DB
