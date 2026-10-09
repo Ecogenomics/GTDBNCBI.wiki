@@ -143,11 +143,11 @@ gtdb_migration_tk align_marker_genes --db_service gtdb_r237_dev --marker_set_ids
 
 ### Setting GTDB domain for NCBI genomes
 
-New genomes from NCBI may not yet have a designated domain under the GTDB taxonomy. Setting the GTDB domain is critical since this field is often used for filtering (e.g., to create archaeal and bacterial specific trees). The following script propagates the domain designated within the NCBI taxonomy to the GTDB domain field:
+New genomes will not have a designated domain under the GTDB taxonomy. Setting the GTDB domain is critical since this field is used for filtering (e.g., to create archaeal and bacterial specific trees). A genome is assigned to the domain with the highest percentage of bac120 (d__Bacteria) or ar53 (d__Archaeal) marker genes. The exception is if both marker sets have <10% of the genes, then the domain specified by the NCBI classification is used.
 
-* `gtdb_migration_tk set_gtdb_domain --hostname <hostname> -u <user> -p <password> -d <db>`
-Check the log to see the conflict of domain 
-* `gtdb power taxonomy_check`
+```bash
+gtdb_migration_tk set_gtdb_domain --db_service gtdb_r237_dev -o set_gtdb_domain -l ./logs/set_gtdb_domain.log
+```
 
 ### Get Seqcode information
 [[Seqcode parsing]]
@@ -159,14 +159,6 @@ Add type material information (gtdb_type_designation, gtdb_type_designation_sour
 ```
 gtdb_migration_tk update_metadata_db --hostname <server> -u gtdb -p <password> -d gtdb_pierre_r214 --metadata_table gtdb_type_strain_summary.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_type_material.desc.tsv -l /srv/db/gtdb/genomes/ncbi/release214/logs/update_metadata_db_type_strain.log
 ```
-
-### Realign remaining marker sets for new genomes
-`gtdb -t 50 tree create --ncbi_genomes --marker_set_ids 11,12,13,19 --no_tree --output /srv/home/uqpchaum/tmp_dir/gtdb_tree_temp_todel`
-We need to compare compare_markers to make sure all markers are properly aligned
-* `gtdb power compare_markers`
-
-Marker sets 11, 12, 13 (these are the ribosomal sets) and marker set 19 (this is the new archaeal marker set with 53 genes). These marker sets will be used each release.
-
 
 
 # Add surveillance genomes
