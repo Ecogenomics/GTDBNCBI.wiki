@@ -131,7 +131,7 @@ Then compare both files with the compare_strain_files.py (local sandbox, its a b
 # Download SeqCode data files
 
 ```bash
-gtdb_migration_tk download_seqcode_data -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -n ./ncbi/assembly_summary_*.txt.gz -o seqcode -l ./logs/download_seqcode_data.log
+gtdb_migration_tk download_seqcode_data -g ../../genomes/ncbi/<release>/genome_dirs.tsv -n ./ncbi/assembly_summary_*.txt.gz -o seqcode -l ./logs/download_seqcode_data.log
 ```
 
 # Next step
