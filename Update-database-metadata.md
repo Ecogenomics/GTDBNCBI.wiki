@@ -151,18 +151,9 @@ gtdb_migration_tk set_gtdb_domain --db_service gtdb_r237_dev -o set_gtdb_domain 
 ### Get Seqcode information
 [[Seqcode parsing]]
 
-### Parse LPSN, and NCBI 
-[[Select Strains]]
-
-Add type material information (gtdb_type_designation, gtdb_type_designation_sources, lpsn_priority_year, gtdb_type_species_of_genus) to database:
-```
-gtdb_migration_tk update_metadata_db --hostname <server> -u gtdb -p <password> -d gtdb_pierre_r214 --metadata_table gtdb_type_strain_summary.tsv --metadata_table_desc /srv/db/gtdb/metadata/metadata_type_material.desc.tsv -l /srv/db/gtdb/genomes/ncbi/release214/logs/update_metadata_db_type_strain.log
-```
-
-
 # Add surveillance genomes
 
-NCBI holds a growing number of surveillance genomes. We don't analyse the genomes, but we store them to display on the website.
+NCBI holds a growing number of surveillance genomes. We don't analyse these genomes, but we store them to display on the website.
 
 Extract the surveillance genomes from the assembly summary files:
 
