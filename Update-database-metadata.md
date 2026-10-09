@@ -132,9 +132,9 @@ Marker genes for the following sets must be aligned with HMMER v3.4 as they are 
 
 - bac120, 120 bacterial marker genes (set 1)
 - ar53, 53 archaeal marker genes (set 19)
-- rp2, universal ribosomal proteins (set 11) 
-- rp1_bac, bacterial ribosomal proteins (set 12)
-- rp1_ar, archaeal ribosomal proteins (set 13)
+- rp2, 23 universal ribosomal proteins (set 11) 
+- rp1_bac, 16 bacterial ribosomal proteins (set 12)
+- rp1_ar, 16 archaeal ribosomal proteins (set 13)
 
 ```bash
 gtdb_migration_tk align_marker_genes --db_service gtdb_r237_dev --marker_set_ids 1 19 11 12 13 -g ../../../genomes/ncbi/release237/genome_dirs.tsv --new_genomes -o align_marker_genes -c 96 -l ./logs/align_marker_genes
