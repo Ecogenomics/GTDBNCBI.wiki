@@ -1,6 +1,6 @@
 We aim to update GTDB annually (September: NCBI data download; April: GTDB release). Genome assemblies are mirrored from NCBI's FTP site.
 
- > Note: download NCBI and LPSN metadata files on the **same day** you sync with NCBI genomes
+ > Note: download NCBI, LPSN, and SeqCode metadata files on the **same day** you sync with NCBI genomes
 
 # Conventions
 
@@ -127,6 +127,12 @@ gtdb_migration_tk strains type_table --lpsn_dir ../../lpsn/lpsn_20240917/parse_h
 ```
 
 Then compare both files with the compare_strain_files.py (local sandbox, its a bit of a hack for now)
+
+# Download SeqCode data files
+
+```bash
+gtdb_migration_tk download_seqcode_data -g ../../../genomes/ncbi/<release>/genome_dirs.tsv -n ./ncbi/assembly_summary_*.txt.gz -o seqcode -l ./logs/download_seqcode_data.log
+```
 
 # Next step
 
