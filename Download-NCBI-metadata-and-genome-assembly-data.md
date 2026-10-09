@@ -107,11 +107,6 @@ gtdb_migration_tk lpsn parse_html --in_dir . -o parse_html --lpsn_gss_file lpsn_
 gtdb_migration_tk strains date_table --lpsn_scraped_species_info ./parse_html/all_ranks/lpsn_species.tsv --lpsn_gss_file lpsn_gss_<date>.csv --output_file ../../strain_table/lpsn_year_table.tsv
 ```
 
-5. Create strain type table (from the lpsn/lpsn_<date> directory):
-```bash
-gtdb_migration_tk strains type_table -g ../../../../genomes/ncbi/<release>/genome_dirs.tsv -n ../../ncbi/assembly_summary_*.txt.gz --ncbi_names ../../ncbi/taxonomy/taxdump_<ncbi_date>/names.dmp --ncbi_nodes ../../ncbi/taxonomy/taxdump_<ncbi_date>/nodes.dmp --lpsn_gss_file lpsn_gss_<lopsn_date>.csv --lpsn_dir ./parse_html/all_ranks/ --year_table ../../strain_table/lpsn_year_table.tsv -o ../../strain_table
-```
-
 ## Compare strains using old strain ID parsing
 Previous parsing disregard strain shorter than 2 characters and strains without any digit. Starting with R237, we include such strain IDs as there
 are some genomes where these provide a legitimate match. To compare results with these two parsing strategies, there is a boolean in the check_format_strain function in taxon_utils.py.
@@ -132,6 +127,14 @@ Then compare both files with the compare_strain_files.py (local sandbox, its a b
 
 ```bash
 gtdb_migration_tk download_seqcode_data -g ../../genomes/ncbi/<release>/genome_dirs.tsv -n ./ncbi/assembly_summary_*.txt.gz -o seqcode -l ./logs/download_seqcode_data.log
+```
+
+# Create final type material data table
+
+NCBI, LPSN, and SeqCode data are combined to determine type material:
+
+```bash
+gtdb_migration_tk strains type_table -g ../../genomes/ncbi/<release>/genome_dirs.tsv -n ./ncbi/assembly_summary_*.txt.gz --ncbi_names ./ncbi/taxonomy/taxdump_<ncbi_date>/names.dmp --ncbi_nodes ./ncbi/taxonomy/taxdump_<ncbi_date>/nodes.dmp --lpsn_gss_file ./lpsn/lpsn_<date>/lpsn_gss_<date>.csv --lpsn_dir ./lpsn/lpsn_<date>/parse_html/all_ranks/ --year_table ./strain_table/lpsn_year_table.tsv --seqcode_table ./seqcode/seqcode_table.tsv -o ./strain_table
 ```
 
 # Next step
