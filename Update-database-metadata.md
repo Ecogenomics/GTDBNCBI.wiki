@@ -130,11 +130,11 @@ The command sets the GTDB taxonomy for all genomes that are shared between relea
 # Align marker gene sets for new genomes
 Marker genes for the following sets must be aligned with HMMER v3.4 as they are used for phylogenetic inference:
 
-- bac120 (marker set 1)
-- ar53 (marker set 19)
-- rp2, universal ribosomal proteins (market set 11) 
-- rp1_bac, bacterial ribosomal proteins (market set 12)
-- rp1_ar, archaeal ribosomal proteins (marker set 13)
+- bac120, 120 bacterial marker genes (set 1)
+- ar53, 53 archaeal marker genes (set 19)
+- rp2, universal ribosomal proteins (set 11) 
+- rp1_bac, bacterial ribosomal proteins (set 12)
+- rp1_ar, archaeal ribosomal proteins (set 13)
 
 ```bash
 gtdb_migration_tk align_marker_genes --db_service gtdb_r237_dev --marker_set_ids 1 19 11 12 13 -g ../../../genomes/ncbi/release237/genome_dirs.tsv --new_genomes -o align_marker_genes -c 96 -l ./logs/align_marker_genes
