@@ -99,6 +99,11 @@ This creates the `strain_summary_file.tsv.gz` metadata file along with `substrai
 gtdb_migration_tk update_metadata_db --db_service gtdb_r237_dev -i metadata_tables -l ./logs/update_metadata_db.log
 ```
 
+5. Import additional type material metadata:
+```bash
+gtdb_migration_tk update_metadata_db --db_service gtdb_r237_dev --metadata_table ../strain_table/gtdb_type_strain_summary.tsv.gz --metadata_table_desc <git directory>/gtdb-migration-tk/gtdb_migration_tk/data_files/table_description/metadata_type_material.desc.tsv -l ./logs/update_metadata_db-type_material.log
+```
+
 # Add NCBI taxonomy to DB
 Standardized and unfiltered NCBI taxonomy files are created during the initial data sync with NCBI. This information must be added to the GTDB DB:
 
