@@ -37,7 +37,7 @@ Once updated, the following TSV files can be generated using the GTDB CLI:
 
 ### Metadata file required for species clustering
 
-The species clustering relies on nomenclatural information and metadata for genome in the previous release. This should be in a file named `gtdb_r<prev>_metadata.tsv` which is created by uncompressing and concatenating the `ar53_metadata_r<prev>.tar.gz` and `bac120_metadata_r<prev>.tar.gz` files provided with each GTDB release and removing the redundant header line.
+The species clustering relies on nomenclatural information and metadata for genome in the previous release. This is in the `ar53_metadata_r<prev>.tar.gz` and `bac120_metadata_r<prev>.tar.gz` files provided with each GTDB release.
 
 ### Updating species clustering configuration file
 
