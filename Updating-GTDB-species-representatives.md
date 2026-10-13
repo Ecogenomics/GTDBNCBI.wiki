@@ -31,9 +31,9 @@ Metadata, genome path, and domain information files are pulled from the GTDB usi
 - LATEST_DB
 
 Once updated, the following TSV files can be generated using the GTDB CLI:
-- `gtdb metadata export --format tab --output gtdb_r<cur>_metadata.tsv`
-- `gtdb power genome_paths --output gtdb_r<cur>_genome_paths.tsv`
-- `gtdb power domain_report --output gtdb_r<cur>_domain_report.tsv`
+- `gtdb metadata export --format tab --output gtdb_r<cur>_metadata.tsv.gz`
+- `gtdb power genome_paths --output gtdb_r<cur>_genome_paths.tsv.gz`
+- `gtdb power domain_report --output gtdb_r<cur>_domain_report.tsv.gz`
 
 ### Metadata file required for species clustering
 
