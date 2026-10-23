@@ -98,7 +98,8 @@ Species clusters are updated by running all the commands beginning with a `u` in
     - a large number of genomes are identified as misclassified at NCBI as the GTDB and NCBI have different species delineating criteria:
       - R220: 35,820 genomes from 2,534 species
       - R226: 43,417 genomes from 3,016 species
-      - R232: 67,133 genomes from 3,400 species 
+      - R232: 67,133 genomes from 3,400 species
+      - R237: 102,902 genomes from 3,763 species 
 13. **u_synonyms**: determine synonyms for validly or effectively published species
     - `gtdb_species_clusters u_synonyms gtdb_inputs.toml`
     - no warnings are expected
