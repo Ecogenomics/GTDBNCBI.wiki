@@ -110,8 +110,8 @@ Species clusters are updated by running all the commands beginning with a `u` in
       - 693 GTDB representatives resulting in 804 type strain synonyms
       - 147 GTDB representatives resulting in 166 majority vote synonyms
     - R237:
-      - 737 GTDB representatives resulting in 848 type strain synonyms
-      - 148 GTDB representatives resulting in 167 majority vote synonyms 
+      - 740 GTDB representatives resulting in 851 type strain synonyms
+      - 173 GTDB representatives resulting in 192 majority vote synonyms 
 14. **u_curation_trees**: produce curation trees highlighting new NCBI taxa; GTDB species cluster with >= 1 genomes assigned to a new NCBI taxa are highlighted
 - `gtdb_species_clusters u_curation_trees gtdb_inputs.toml`
     - no warnings are expected
