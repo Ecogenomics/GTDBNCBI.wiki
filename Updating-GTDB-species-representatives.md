@@ -140,7 +140,7 @@ gtdb_migration_tk update_reps_db --db_service gtdb_<release>_dev --final_cluster
 
 A new metadata file with the updated GTDB species clustering should then be dumped from the database and this metadata file used for any subsequent processing:
 ```
-gtdb metadata export --format tab --output gtdb_r<cur>_metadata.updated_reps.<date>.tsv
+gtdb_migration_tk export_metadata --db_service gtdb_<release>_dev -o gtdb_<release>_metadata.updated_reps.<date>.tsv -l export_metadata-<date>.log
 ```
 
 ### Send initial files to external resources
