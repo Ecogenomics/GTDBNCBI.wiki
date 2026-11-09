@@ -135,7 +135,7 @@ Species clusters are updated by running all the commands beginning with a `u` in
 
 The new GTDB representative genomes and updated species clustering information should be added to the GTDB after completing the above workflow. This can be done using the `GTDB Migration Toolkit`:
 ```
-gtdb_migration_tk update_reps_db --db_service gtdb_<release>_dev --final_cluster_file ./10_u_cluster_de_novo/gtdb_clusters_de_novo.tsv
+gtdb_migration_tk update_reps_db --db_service gtdb_<release>_dev --final_cluster_file ./10_u_cluster_de_novo/gtdb_clusters_de_novo.tsv --qc_failed ./2_u_qc_genomes/qc_failed.tsv
 ```
 
 A new metadata file with the updated GTDB species clustering should then be dumped from the database and this metadata file used for any subsequent processing:
