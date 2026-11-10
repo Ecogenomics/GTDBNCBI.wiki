@@ -2,28 +2,27 @@ Updating and selecting new GTDB species representatives is done using the [GTDB 
 
 Once the GTDB species clusters are established, a new [curation tree can be inferred](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release) for the species representatives and this tree provided to the curation team for manual curation of taxa above the rank of species. The curation team may also update the name (but not the representative genome) of species clusters based on the latest taxonomic opinion as expressed in published literature. Once manual curation is finished a set of post-curation validation steps have been implemented to identify common issues. It is typical for some issues to arise during validation and these must be resolved before publishing the GTDB.
 
-### GTDB Ledgers: a necessary evil
+## GTDB Ledgers: a necessary evil
 
 GTDB currently uses a ledger system (set of files) to indicate exceptions that would otherwise result in incorrect formation of species clusters or naming of taxa. These files are all stored on OneDrive in ./ledgers/<version>. These ledger add a substantial amount of complexity and data ambiguity to the GTDB, and this scheme should be re-examined at some point. A few notes on side effects and issues caused by the ledgers:
 - ledgers are filled out as accurately as possible using _data available at the time_. This means that ledger entries may become invalid as external data changes. For example, a genome is added to the `ncbi_untrustworth_sp_assignment` ledger, but the species assignment of this genomes is later updated at NCBI. Ledgers should be inspected before each release to ensure they are still valid, but in practice this can be challenging given limited resources and the manual nature of verifying the correctness of ledger entries.
 - ledgers effectively change the interpretation of data as it standard in the GTDB and this isn't reflected on the GTDB website. For example, the `ncbi_env_bioprojects` ledger indicates NCBI BioProjects where all genomes should be considered MAGs. However, the data in this ledger is never propagated to the GTDB database and is not reflected on the GTDB website.
 
-
-### Updating the GTDB Ledgers
+## Updating the GTDB Ledgers
 
 The ledgers are stored on OneDrive in the `ledgers` directory. Ledger files should be copied from the previous release (e.g. `ledgers/r226`) to a new directory (e.g. `ledgers/r232`) and updated as required. These ledger files must also be copied into TSV files for processing by the GTDB Species Cluster Toolkit (note that some ledgers have 2 sheets!). These should be placed in the `metadata/<release>/representatives/ledgers` directory.
 
-### Identifying "long-branch" genomes
+## Identifying "long-branch" genomes
 
 The tree from the prior release should be manually inspected and any genomes on excessively long branches that represent clear issues should be added to the `qc_expections` ledger with the `Include` field set to `FALSE`.
 
-### Naming convention
+## Naming convention
 
 This document uses the following two placeholders to indicate the name of paths and files:
 - `<cur>`: indicates the current release number, e.g. 232
 - `<prev>`: indicates the previous release number, e.g. 226
 
-### Updating GTDB CLI to new DB and pulling DB data
+## Updating GTDB CLI to new DB and pulling DB data
 
 Metadata, genome path, and domain information files are pulled from the GTDB using the GTDB CLI. This must be updated to point to the latest GTDB database by updating the following fields in `Config.py`:
 - NCBI_PREFIX
@@ -35,15 +34,15 @@ Once updated, the following TSV files can be generated using the GTDB CLI:
 - `gtdb power genome_paths --output gtdb_r<cur>_genome_paths.tsv.gz`
 - `gtdb power domain_report --output gtdb_r<cur>_domain_report.tsv.gz`
 
-### Metadata file required for species clustering
+## Metadata file required for species clustering
 
 The species clustering relies on nomenclatural information and metadata for genome in the previous release. This is in the `ar53_metadata_r<prev>.tar.gz` and `bac120_metadata_r<prev>.tar.gz` files provided with each GTDB release.
 
-### Updating species clustering configuration file
+## Updating species clustering configuration file
 
 The `gtdb_inputs.toml` file should be copied from the previous release and updated to indicate the current `release` and `root_dir`. In addition, all `data_files` must be updated to properly indicate current and previous release versions and the date of the `lpsn_gss_file` and `ltp_taxonomy_file` files updated as required. The Living Tree Project ([LTP](https://imedea.uib-csic.es/mmg/ltp/)) taxonomy file and output directory name also need to be updated is a new LTP version has been run across the GTDB genomes (see: [Generate Ribosomal Metadata](https://github.com/Ecogenomics/GTDBNCBI/wiki/Generate-Ribosomal-Metadata)).
 
-### Establishing GTDB species clusters
+## Establishing GTDB species clusters
 
 Species clusters are updated by running all the commands beginning with a `u` in the order specified in the CLI help menu for the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters). This workflow should be performed in the directory `/srv/db/gtdb/metadata/release<cur>/representatives/sp_cluster_update` as follows:
 
@@ -143,12 +142,12 @@ A new metadata file with the updated GTDB species clustering should then be dump
 gtdb_migration_tk export_metadata --db_service gtdb_<release>_dev -o gtdb_<release>_metadata.updated_reps.<date>.tsv -l export_metadata-<date>.log
 ```
 
-### Send initial files to external resources
+## Send initial files to external resources
  - ToDo: should modify these output files so they follow the new NCBI directory structure format (e.g. GCA/0123/456/789) as otherwise there can be a problematic number of files in a single directory
- - Use the GTDB Release Toolkit to create new protein (gtdb_proteins_aa_reps_r<#>.tar.gz) and nucleotide (gtdb_proteins_nt_reps_r226.tar.gz) files and send these to Ben Woodcroft so he can start updating the SingleM results for Sandpiper. Also send Ben the initial (draft) version of the GTDB metadata file with genome size and CheckM v1/v2 estimates.
+ - Use the GTDB Release Toolkit to create new protein (gtdb_proteins_aa_reps_r<#>.tar.gz) and nucleotide (gtdb_proteins_nt_reps_r226.tar.gz) files and send these to Ben Woodcroft so he can start updating the SingleM results for Sandpiper. Also send Ben the initial (draft) version of the GTDB metadata file with genome size and CheckM v1/v2 estimates. This data should be put in `/srv/home/ftp/public/gtdb/data/prereleases/<release>`.
  - Send the species cluster file (gtdb_r<#>_species_clusters.tsv) file to Daan Speth so he can start updating GlobDB. WIP: Daan also needs the genomic FASTA file for all representative genomes (gtdb_genomes_reps_r<#>.tar.gz) which can be pulled together using the GTDB Release Toolkit (may need some work to ensure this can be done at this point in the process).
 
-### Manual curation
+## Manual curation
 Manual curation is performed after updating the GTDB species clusters. The following information should be provided to curators by creating a directory in `/srv/projects/gtdb/{release}/{domain}/pre_curation/bac120/{date}` which contains the following files:
 * trees produced by `14_u_curation_trees` in the directory `ncbi_new_taxa_trees`
 * bacterial and archaeal [snapshot trees](https://github.com/Ecogenomics/GTDBNCBI/wiki/Infer-and-decorate-tree-for-new-release) and associated files: `gtdb_<release>_bac120.decorated.tree`, `gtdb_<release>_bac120.decorated.tree-table`, `gtdb_<release>_bac120.decorated.tree-summary`, `gtdb_<release>_bac120.decorated.tree-taxonomy`
@@ -157,7 +156,7 @@ Manual curation is performed after updating the GTDB species clusters. The follo
 
 Analogous data needs to be put together for Archaea. Inferring the archaea tree typically takes much longer since we use `iqtree` instead of `fasttree`. Trees with alternative marker sets (e.g., rp2) also need to be put together, but these are far less critical than the bac120 and ar53 trees since these are the primary trees used for curation.
 
-### Post-manual curation validation of species clusters
+## Post-manual curation validation of species clusters
 
 **THESE COMMANDS NEED TO BE UPDATE TO REFLECT SEQCODE!**
 
@@ -214,14 +213,14 @@ After manual curation, GTDB species names must be finalized and validated by run
     * `gtdb_species_cluster pmc_cleanup gtdb_directories.toml`
     * The `gtdb_directories.toml` is a TOML file indicating the output directory of each step of the GTDB species cluster pipeline. See a previous release for the format of this file.
 
-### Send files to external resources
+## Send files to external resources
  - Send final taxonomy and RED median files to Ben Woodcroft so he can finalize updating the SingleM results for Sandpiper
  - Send final taxonomy files to Daan Speth so he can finalize GlobDB 
 
-### Updating of ledgers to reflect final taxonomy
+## Updating of ledgers to reflect final taxonomy
 Any manually modified species names which are reported by the `pmc_manual_species` likely need to be added to an official ledger so these changes can be retained moving forward. The ledger are currently our only mechanism for ensuring a name persists between releases. Otherwise, names are always determined `de novo` based on NCBI assignments as, in general, we want the GTDB to reflect changing taxonomic opinion as reflected by changes at NCBI.
 
 Final ledgers should be copied to the GTDB OneDrive under GTDB/ledgers/<release>.
 
-### Suggested improvements to GTDB species workflow
+## Suggested improvements to GTDB species workflow
 - ideally all ledgers would be tables in the GTDB database and we would provide curators with a web interface to modify these ledgers
