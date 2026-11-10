@@ -11,9 +11,10 @@ Updates: starting with R232 WitChi is used to filter both the bac120 and ar53 MS
 
 Two bacterial reference trees are inferred with FastTree as follows:
   * Bacterial 120 (bac120) marker set:
-    * MSA (./msa directory): ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_bac.lst --guaranteed_batchfile gtdb_reps_bac.lst --marker_set_ids 1 --output ./msa --no_tree --individual --prefix gtdb_r<cur>_bac120```
+    * Obtain MSA: ```gtdb_migration_tk export_msa --db_service gtdb_r237_dev --marker_set_ids 1 --genome_batchfile gtdb_reps_bac.lst --individual --prefix gtdb_r237_bac120 -o msa```
+    * Filter problematic loci: ``` ```
     * Witchi Chi2 filtering (./witchi directory): ```gtrim prune-chi2 -i ../msa/gtdb_r232_bac120_concatenated.faa -o . --max-residue-pruned 100000 --residues-to-prune-perc 1 --touchdown --threads-permutations 10 --threads-pruning 96```
-    * Filtering of gappy and high/low AA conserved columns (./filtered directory): ```genometreetk msa_filter ../msa/gtdb_r232_bac120_markers_info.tsv ../witchi-rust/gtdb_r232_bac120_concatenated_p100_s410_m100000_touchdown_pruned.tsv ../witchi-rust/gtdb_r232_bac120_concatenated_p100_s410_m100000_touchdown_pruned.fasta .```
+    * Filter gappy and high/low AA conserved columns and subsample columns (./filtered directory): ```genometreetk msa_filter ../msa/gtdb_r232_bac120_markers_info.tsv ../witchi-rust/gtdb_r232_bac120_concatenated_p100_s410_m100000_touchdown_pruned.tsv ../witchi-rust/gtdb_r232_bac120_concatenated_p100_s410_m100000_touchdown_pruned.fasta .```
     * Tree inference (./snapshot directory): ```/usr/bin/time -v FastTreeMP -nosupport -wag -log gtdb_r232_bac120_fasttree.log ../filtered/filtered_msa.faa > gtdb_r232_bac120_fasttree.tree 2> gtdb_r232_bac120_fasttree.out```
       * R232: required ~15 hrs and 87 GB (on Page)
     * Non-parametric bootstraps are calculated with the GenomeTreeTk. GTDB R214 required ~75 GB per bac120 bootstrap tree so it is possible to do 6 trees at a time on a 500 GB machine (e.g. Page). It is possible and recommended to calculate bootstrap trees across several machines. The code is smart enough to skip to the next replicate if intermediate files for a given replicate already exist (required genometreetk >=0.1.8). Bootstraps *must* be done with the WAG model and *without* the GAMMA model. For GenomeTreeTk v0.1.8 the command is as followed, but be warned older version of GenomeTreeTk are loaded on some machines: 
