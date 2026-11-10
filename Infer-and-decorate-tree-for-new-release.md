@@ -12,7 +12,9 @@ Updates: starting with R232 WitChi is used to filter both the bac120 and ar53 MS
 Two bacterial reference trees are inferred with FastTree as follows:
   * Bacterial 120 (bac120) marker set:
     * Obtain MSA: ```gtdb_migration_tk export_msa --db_service gtdb_<release>_dev --marker_set_ids 1 --genome_batchfile gtdb_reps_bac.lst --individual --prefix gtdb_<release>_bac120 -c 16 -o msa```
-    * Filter problematic loci: ```python locusmasker.py --aln --partitions gene_partitions.txt --datatype aa --threads 64 --out locusmasker```
+    * Filter problematic loci: ```python locusmasker.py --aln ./msa/gtdb_r237_bac120_concatenated.faa --partitions ./msa/gene_partitions.txt --datatype aa --threads 64 --out locusmasker```
+
+
     * Witchi Chi2 filtering (./witchi directory): ```gtrim prune-chi2 -i ../msa/gtdb_r232_bac120_concatenated.faa -o . --max-residue-pruned 100000 --residues-to-prune-perc 1 --touchdown --threads-permutations 10 --threads-pruning 96```
     * Filter gappy and high/low AA conserved columns and subsample columns (./filtered directory): ```genometreetk msa_filter ../msa/gtdb_r232_bac120_markers_info.tsv ../witchi-rust/gtdb_r232_bac120_concatenated_p100_s410_m100000_touchdown_pruned.tsv ../witchi-rust/gtdb_r232_bac120_concatenated_p100_s410_m100000_touchdown_pruned.fasta .```
     * Tree inference (./snapshot directory): ```/usr/bin/time -v FastTreeMP -nosupport -wag -log gtdb_r232_bac120_fasttree.log ../filtered/filtered_msa.faa > gtdb_r232_bac120_fasttree.tree 2> gtdb_r232_bac120_fasttree.out```
@@ -30,6 +32,8 @@ Two bacterial reference trees are inferred with FastTree as follows:
 Three archaeal reference trees are inferred with IQ-Tree using initial guide trees inferred with FastTree as follows:
   * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
     * Obtain MSA: ```gtdb_migration_tk export_msa --db_service gtdb_<release>_dev --marker_set_ids 19 --genome_batchfile gtdb_reps_ar.lst --individual --prefix gtdb_<release>_ar53 -c 16 -o msa```
+    * Filter problematic loci: ```python3 ~/git/locusmasker/locusmasker.py --aln ./msa/gtdb_r237_ar53_concatenated.faa --partitions ./msa/gene_partitions.txt --datatype aa --threads 32 --out locusmasker```
+
 
     * Witchi Chi2 filtering (./witchi directory): ```witchi prune --file ./msa/gtdb_r<cur>_ar53_concatenated.faa --num_workers_chisq 4 --num_workers_permute 4 --pruning_algorithm quartic --top_n 135 --touchdown --max_residue_pruned 100000```
     * Filtering of gappy and high/low AA conserved columns (./filtered directory): ```genometreetk msa_filter ./msa/gtdb_r232_ar53_full_markers_info.tsv ./witchi/gtdb_r232_ar53_full_concatenated_quartic_s135_touchdown_pruned.tsv ./witchi/gtdb_r232_ar53_full_concatenated_quartic_s135_touchdown_pruned.fasta filtered``` 
