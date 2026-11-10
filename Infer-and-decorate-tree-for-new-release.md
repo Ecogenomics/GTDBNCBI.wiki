@@ -11,7 +11,7 @@ Updates: starting with R232 WitChi is used to filter both the bac120 and ar53 MS
 
 Two bacterial reference trees are inferred with FastTree as follows:
   * Bacterial 120 (bac120) marker set:
-    * Obtain MSA: ```gtdb_migration_tk export_msa --db_service gtdb_r237_dev --marker_set_ids 1 --genome_batchfile gtdb_reps_bac.lst --individual --prefix gtdb_r237_bac120 -o msa```
+    * Obtain MSA: ```gtdb_migration_tk export_msa --db_service gtdb_<release>_dev --marker_set_ids 1 --genome_batchfile gtdb_reps_bac.lst --individual --prefix gtdb_<release>_bac120 -o msa```
     * Filter problematic loci: ``` ```
     * Witchi Chi2 filtering (./witchi directory): ```gtrim prune-chi2 -i ../msa/gtdb_r232_bac120_concatenated.faa -o . --max-residue-pruned 100000 --residues-to-prune-perc 1 --touchdown --threads-permutations 10 --threads-pruning 96```
     * Filter gappy and high/low AA conserved columns and subsample columns (./filtered directory): ```genometreetk msa_filter ../msa/gtdb_r232_bac120_markers_info.tsv ../witchi-rust/gtdb_r232_bac120_concatenated_p100_s410_m100000_touchdown_pruned.tsv ../witchi-rust/gtdb_r232_bac120_concatenated_p100_s410_m100000_touchdown_pruned.fasta .```
