@@ -40,7 +40,7 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
       * ```module load fasttree/2.1.11```
       * ```FastTreeMP -nosupport -wag -gamma -log gtdb_r237_ar53_fasttree.log ../trim_msa/gtdb_r237_ar53_concatenated.masked_wasserstein_s1_pruned.trimmed.fasta > gtdb_r237_ar53_fasttree.tree 2> gtdb_r237_ar53_fasttree.out```
     * Infer IQ-Tree (./snapshot): 
-      * ```module load iqtree/3.1.4``` 
+      * ```module load iqtree3/3.1.4``` 
       * ```/usr/bin/time -v iqtree3 -T 96 -s ../trim_msa/gtdb_r237_ar53_concatenated.masked_wasserstein_s1_pruned.trimmed.fasta -m LG+C10+F+G -ft gtdb_r237_ar53_fasttree.tree -pre gtdb_r237_ar53_iqtree```
       * Chris recommended moving from C10 to at least C20
       * R232: required 303 GB and 127 hrs days (run on Howard)
