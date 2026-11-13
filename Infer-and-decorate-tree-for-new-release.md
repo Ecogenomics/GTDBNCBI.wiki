@@ -7,8 +7,6 @@ Trees should be placed in:
 
 The `u_cluster_de_novo` method of the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters) creates the files `gtdb_reps_bac.lst` and `gtdb_reps_ar.lst` which list the NCBI accession numbers for all GTDB bacterial and archaeal reference genomes. 
 
-Updates: starting with R232 WitChi is used to filter both the bac120 and ar53 MSA. Filtering is performed by first applying WitChi in `touchdown` mode, followed by removal of columns with large number of gaps or high/low AA conservation, and finally random subsampling to obtain a MSA of ~5,000 AA.
-
 Two bacterial reference trees are inferred with FastTree as follows:
   * Bacterial 120 (bac120) marker set:
     * Obtain MSA: ```gtdb_migration_tk export_msa --db_service gtdb_<release>_dev --marker_set_ids 1 --genome_batchfile gtdb_reps_bac.lst --individual --prefix gtdb_<release>_bac120 -c 16 -o msa```
