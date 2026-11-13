@@ -13,7 +13,7 @@ Two bacterial reference trees are inferred with FastTree as follows:
   * Bacterial 120 (bac120) marker set:
     * Obtain MSA: ```gtdb_migration_tk export_msa --db_service gtdb_<release>_dev --marker_set_ids 1 --genome_batchfile gtdb_reps_bac.lst --individual --prefix gtdb_<release>_bac120 -c 16 -o msa```
     * Filter problematic loci: ```locusmasker --aln ./msa/gtdb_r237_bac120_concatenated.faa.gz --partitions ./msa/gene_partitions.txt --datatype aa --threads 64 --out locusmasker```
-    * Filter gappy and high/low AA conserved columns and subsample columns: ```gtrim trim -i ./locusmasker/gtdb_r237_bac120_concatenated.masked.faa.gz -m ./msa/gtdb_r237_bac120_markers_info.tsv --msa-length 5000 -o trimmed_msa```
+    * Trim MSA: ```gtrim trim -i ./locusmasker/gtdb_r237_bac120_concatenated.masked.faa.gz -m ./msa/gtdb_r237_bac120_markers_info.tsv --msa-length 5000 -o trimmed_msa```
     * Tree inference (./snapshot directory): 
       * ```module load fasttree/2.1.11```
       * ```/usr/bin/time -v FastTreeMP -nosupport -wag -log gtdb_r237_bac120_fasttree.log ./trimmed_msa/gtdb_r237_bac120_concatenated.masked.trimmed.fasta > gtdb_r237_bac120_fasttree.tree 2> gtdb_r237_bac120_fasttree.out```
@@ -33,12 +33,14 @@ Two bacterial reference trees are inferred with FastTree as follows:
 Three archaeal reference trees are inferred with IQ-Tree using initial guide trees inferred with FastTree as follows:
   * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
     * Obtain MSA: ```gtdb_migration_tk export_msa --db_service gtdb_<release>_dev --marker_set_ids 19 --genome_batchfile gtdb_reps_ar.lst --individual --prefix gtdb_<release>_ar53 -c 16 -o msa```
-    * Filter problematic loci: ```python3 ~/git/locusmasker/locusmasker.py --aln ./msa/gtdb_r237_ar53_concatenated.faa --partitions ./msa/gene_partitions.txt --datatype aa --threads 32 --out locusmasker```
-
-
-    * Witchi Chi2 filtering (./witchi directory): ```witchi prune --file ./msa/gtdb_r<cur>_ar53_concatenated.faa --num_workers_chisq 4 --num_workers_permute 4 --pruning_algorithm quartic --top_n 135 --touchdown --max_residue_pruned 100000```
-    * Filtering of gappy and high/low AA conserved columns (./filtered directory): ```genometreetk msa_filter ./msa/gtdb_r232_ar53_full_markers_info.tsv ./witchi/gtdb_r232_ar53_full_concatenated_quartic_s135_touchdown_pruned.tsv ./witchi/gtdb_r232_ar53_full_concatenated_quartic_s135_touchdown_pruned.fasta filtered``` 
-    * Guide Tree inference (./snapshot directory): ```FastTreeMP -nosupport -wag -gamma -log gtdb_r<cur>_ar53_fasttree.log ../filtered/filtered_msa.faa > gtdb_r<cur>_ar53_fasttree.tree 2> gtdb_r<cur>_ar53_fasttree.out```
+    * Filter problematic loci: ```locusmasker --aln ./msa/gtdb_r237_ar53_concatenated.faa.gz --partitions ./msa/gene_partitions.txt --datatype aa --threads 32 --out locusmasker```
+    * Witchi filtering (./witchi directory):
+     * ```ln -s ../msa/gtdb_r237_ar53_concatenated.faa .```
+     * ```witchi prune --file gtdb_r<cur>_ar53_concatenated.faa --num_workers_chisq 64 --num_workers_permute 64 --no-delta-null --max_residue_pruned 2708```
+    * Trim MSA: ```gtrim trim -i ./witchi/20perc/gtdb_r237_ar53_concatenated.masked_wasserstein_s1_pruned.fasta -m ./msa/gtdb_r237_ar53_markers_info.tsv --mask-file ./witchi/20perc/gtdb_r237_ar53_concatenated.masked_wasserstein_s1_pruned.tsv --msa-length 5000 -o trim_msa``` 
+    * Guide Tree inference (./snapshot directory): 
+     * ```module load fasttree/2.1.11```
+     * ```FastTreeMP -nosupport -wag -gamma -log gtdb_r237_ar53_fasttree.log ./trim_msa/gtdb_r237_ar53_concatenated.masked_wasserstein_s1_pruned.trimmed.fasta > gtdb_r237_ar53_fasttree.tree 2> gtdb_r237_ar53_fasttree.out```
     * Infer IQ-Tree (./snapshot directory): ```/usr/bin/time -v iqtree2 -nt 96 -s ../filtered/filtered_msa.faa -m LG+C10+F+G -ft gtdb_r<cur>_ar53_fasttree.tree -pre gtdb_r<cur>_ar53_iqtree```
       * Chris recommended moving from C10 to at least C20
       * R232: required 303 GB and 127 hrs days (run on Howard)
