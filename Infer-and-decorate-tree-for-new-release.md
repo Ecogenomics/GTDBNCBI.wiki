@@ -39,7 +39,9 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
     * Guide Tree inference (./snapshot directory): 
      * ```module load fasttree/2.1.11```
      * ```FastTreeMP -nosupport -wag -gamma -log gtdb_r237_ar53_fasttree.log ./trim_msa/gtdb_r237_ar53_concatenated.masked_wasserstein_s1_pruned.trimmed.fasta > gtdb_r237_ar53_fasttree.tree 2> gtdb_r237_ar53_fasttree.out```
-    * Infer IQ-Tree (./snapshot directory): ```/usr/bin/time -v iqtree2 -nt 96 -s ../filtered/filtered_msa.faa -m LG+C10+F+G -ft gtdb_r<cur>_ar53_fasttree.tree -pre gtdb_r<cur>_ar53_iqtree```
+    * Infer IQ-Tree: 
+     * ```module load iqtree/3.1.4``` 
+     * ```/usr/bin/time -v iqtree2 -nt 96 -s ../filtered/filtered_msa.faa -m LG+C10+F+G -ft gtdb_r<cur>_ar53_fasttree.tree -pre gtdb_r<cur>_ar53_iqtree```
       * Chris recommended moving from C10 to at least C20
       * R232: required 303 GB and 127 hrs days (run on Howard)
     * Non-parametric bootstraps: ar53 IQ-Tree requires ~300 GB of memory for GTDB R232 which allows 1 tree to be inferred on a machine with 500 GB of memory. A simple script, `run_iqtree_bootstraps.py`, was used to infer the bootstrap trees. This script can currently be obtained from the previous GTDB release and needs to be customized for each release and reference tree. Bootstrap trees can be inferred across multiple servers and a simple `canary` file scheme is used to protect against processes on different servers working on the same bootstrap tree (not a guarantee, but highly unlikely). Ultimately, this script should be built into one of the toolkits. Once all bootstrap trees have been inferred, support values can be determined on the original tree with: 
