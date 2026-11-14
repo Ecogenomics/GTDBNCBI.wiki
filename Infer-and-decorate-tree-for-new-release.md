@@ -12,11 +12,11 @@ Two bacterial reference trees are inferred with FastTree as follows:
     * Obtain MSA: ```gtdb_migration_tk export_msa --db_service gtdb_<release>_dev --marker_set_ids 1 --genome_batchfile gtdb_reps_bac.lst --individual --prefix gtdb_<release>_bac120 -c 16 -o msa```
     * Filter problematic loci: ```locusmasker --aln ./msa/gtdb_r237_bac120_concatenated.faa.gz --partitions ./msa/gene_partitions.txt --datatype aa --threads 64 --out locusmasker```
     * Trim MSA: ```gtrim trim -i ./locusmasker/gtdb_r237_bac120_concatenated.masked.faa.gz -m ./msa/gtdb_r237_bac120_markers_info.tsv --msa-length 5000 -o trimmed_msa```
-    * Tree inference (./snapshot directory): 
+    * Tree inference (./snapshot): 
       * ```module load fasttree/2.1.11```
-      * ```/usr/bin/time -v FastTreeMP -nosupport -wag -log gtdb_r237_bac120_fasttree.log ./trimmed_msa/gtdb_r237_bac120_concatenated.masked.trimmed.fasta > gtdb_r237_bac120_fasttree.tree 2> gtdb_r237_bac120_fasttree.out```
-      * R232: required ~15 hrs and 87 GB (on Page)
-      * R237: required ~Xhrs and X GB (on Holt)
+      * ```/usr/bin/time -v FastTreeMP -nosupport -wag -log gtdb_r237_bac120_fasttree.log ../trimmed_msa/gtdb_r237_bac120_concatenated.masked.trimmed.fasta > gtdb_r237_bac120_fasttree.tree 2> gtdb_r237_bac120_fasttree.out```
+      * R232: required ~15 h and 87 GB (on Page)
+      * R237: required ~18 h and 108 GB (on Holt)
 
     * Non-parametric bootstraps are calculated with the GenomeTreeTk. GTDB R214 required ~75 GB per bac120 bootstrap tree so it is possible to do 6 trees at a time on a 500 GB machine (e.g. Page). It is possible and recommended to calculate bootstrap trees across several machines. The code is smart enough to skip to the next replicate if intermediate files for a given replicate already exist (required genometreetk >=0.1.8). Bootstraps *must* be done with the WAG model and *without* the GAMMA model. For GenomeTreeTk v0.1.8 the command is as followed, but be warned older version of GenomeTreeTk are loaded on some machines: 
       * Bootstrap trees (./bootstrap directory):
