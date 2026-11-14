@@ -17,16 +17,13 @@ Two bacterial reference trees are inferred with FastTree as follows:
       * ```/usr/bin/time -v FastTreeMP -nosupport -wag -log gtdb_r237_bac120_fasttree.log ../trimmed_msa/gtdb_r237_bac120_concatenated.masked.trimmed.fasta > gtdb_r237_bac120_fasttree.tree 2> gtdb_r237_bac120_fasttree.out```
       * R232: required ~15 h and 87 GB (on Page)
       * R237: required ~18 h and 108 GB (on Holt)
-
-    * Non-parametric bootstraps are calculated with the GenomeTreeTk. GTDB R214 required ~75 GB per bac120 bootstrap tree so it is possible to do 6 trees at a time on a 500 GB machine (e.g. Page). It is possible and recommended to calculate bootstrap trees across several machines. The code is smart enough to skip to the next replicate if intermediate files for a given replicate already exist (required genometreetk >=0.1.8). Bootstraps *must* be done with the WAG model and *without* the GAMMA model. For GenomeTreeTk v0.1.8 the command is as followed, but be warned older version of GenomeTreeTk are loaded on some machines: 
-      * Bootstrap trees (./bootstrap directory):
-        * ```export OMP_NUM_THREADS=8``` 
-        * ```genometreetk bootstrap gtdb_r<cur>_bac120_fasttree.tree ../filtered/filtered_msa.faa . --mp -c 5```
-        * ```genometreetk bootstrap ../snapshot/gtdb_r232_bac120_fasttree.tree NONE . --boot_dir replicates -c 64```
-
+    * Non-parametric bootstraps should be calculated on a HPC such as Bunya: 
+      * ```genometreetk bootstrap NONE gtdb_r237_bac120_concatenated.masked.trimmed.faa.gz . --msa_only -c 5```
+      * ```(slurm command to run FastTreeMP on each bootstrap replicate; see ~/scripts on Bunya)```
+      * ```(copy bootstrap replicate trees and MSAs back to ACE and/or AAU```
+      * ```genometreetk bootstrap ...```
   * Ribosomal protein set 2 (23 universal ribosomal proteins; modified from Rinke et al. 2013):
-    * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_bac.lst --marker_set_ids 11 --output ./msa_rp2 --custom_msa_filters --quality_threshold 0 --completeness_threshold 0 --contamination_threshold 100 --cols_per_gene 10000 --min_perc_aa 40 --min_rep_perc_aa 40 --no_tree --individual --prefix gtdb_r<cur>_bac_rp2``` 
-    * Tree inference and non-parametric bootstraps are calculated in an analogous manner to the bac120 marker set.
+    * TBD
   
 Three archaeal reference trees are inferred with IQ-Tree using initial guide trees inferred with FastTree as follows:
   * Archaeal 53 marker set (ar53; modified from Dombrowski et al. 2020):
