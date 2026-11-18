@@ -16,11 +16,11 @@ Two bacterial reference trees are inferred with FastTree as follows:
       * ```module load fasttree/2.1.11```
       * ```/usr/bin/time -v FastTreeMP -nosupport -wag -log gtdb_r237_bac120_fasttree.log ../trimmed_msa/gtdb_r237_bac120_concatenated.masked.trimmed.fasta > gtdb_r237_bac120_fasttree.tree 2> gtdb_r237_bac120_fasttree.out```
       * R232: required ~15 h and 87 GB (on Page)
-      * R237: required ~18 h and 108 GB (on Holt)
+      * R237: required ~18 h and 110 GB (on Holt)
     * Non-parametric bootstraps should be calculated on a HPC such as Bunya: 
       * ```genometreetk bootstrap NONE gtdb_r237_bac120_concatenated.masked.trimmed.faa.gz . --msa_only -c 5```
-      * ```(slurm command to run FastTreeMP on each bootstrap replicate; see ~/scripts on Bunya)```
-      * ```(copy bootstrap replicate trees and MSAs back to ACE and/or AAU```
+      * ```(run FastTreeMP on each bootstrap replicate; see ~/scripts/run_fasttree_replicates.slurm on Bunya)```
+      * ```(copy bootstrap MSAs and trees back to ACE and/or AAU)```
       * ```genometreetk bootstrap ...```
   * Ribosomal protein set 2 (23 universal ribosomal proteins; modified from Rinke et al. 2013):
     * TBD
