@@ -66,6 +66,7 @@ Trees can be decorated as follows:
 
 PhyloRank is used to calculated RED values, the RED plot, and RED scaled tree:
   * ```gdecorate median-red-scale -n ./decorate/decorate_tree.nwk -t final_taxonomy.tsv --f-measure-table ./decorate/decorate_taxon_stats.tsv --rank-prefix p -o median-red-scale --threads 32```
+  * ```gdecorate red-plot -i ./median-red-scale/median_red_taxa.tsv -o ./median-red-scale --force```
 
  * ```phylorank outliers gtdb_r<cur>_bac120.decorated.tree final_taxonomy.dummy_nodes.tsv phylorank_outliers --fmeasure_table gtdb_r<cur>_bac120.decorated.tree-table --highlight_polyphyly --dpi 300```
 
