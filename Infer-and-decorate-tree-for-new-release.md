@@ -21,7 +21,7 @@ Two bacterial reference trees are inferred with FastTree as follows:
       * ```genometreetk bootstrap NONE gtdb_r237_bac120_concatenated.masked.trimmed.faa.gz . --msa_only -c 5```
       * ```(run FastTreeMP on each bootstrap replicate; see ~/scripts/run_fasttree_replicates.slurm on Bunya)```
       * ```(copy bootstrap MSAs and trees back to ACE and/or AAU)```
-      * ```genometreetk bootstrap ...```
+      * ```genometreetk bootstrap ./snapshot/gtdb_r237_bac120_fasttree.tree NONE . --boot_dir ./replicates/ -c 50```
   * Ribosomal protein set 2 (23 universal ribosomal proteins; modified from Rinke et al. 2013):
     * TBD
   
@@ -57,7 +57,7 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
 **Note:** These instructions are for producing the final curation trees. Typically, we also provide curators with initial `snapshot` trees which lack non-parametric bootstraps so they can do an initial inspection. The following instructions can equally be applied for decorating and scaling `snapshot` trees. The `u_pmc_species_names` method of the [GTDB Species Cluster Toolkit](https://github.com/Ecogenomics/gtdb-species-clusters) produces initial bacterial and archaeal taxonomy files which should be used to root and decorating the `snapshot` trees.
 
 Trees can be rooted using:
-  * Bacteria: ```genometreetk outgroup ./bootstraps/gtdb_r<cur>_bac120_fasttree.bootstrap.tree ./u_pmc_species_names_bac/final_taxonomy.tsv p__Spirochaetota gtdb_r<cur>_bac120.rooted.tree```
+  * Bacteria: ```gdecorate root -n gtdb_r237_bac120_fasttree.bootstrap.tree -t final_taxonomy.tsv --outgroup-taxon p__Spirochaetota --out-dir root```
   * Archaea: ```genometreetk outgroup gtdb_r<cur>_ar53_iqtree.bootstrap.tree ./u_pmc_species_names_ar/final_taxonomy.tsv p__Undinarchaeota gtdb_r<cur>_ar53.rooted.tree```
 
     * It is important to verify the selected outgroup phylum is monophyletic in the tree. A warning will be produced if this is not the case. Other recommended outgroup phyla are p__Thermotogota, p__Patescibacteria, or p__Chloroflexota for the bacterial trees and p__QMZS01 for the archaeal trees.
