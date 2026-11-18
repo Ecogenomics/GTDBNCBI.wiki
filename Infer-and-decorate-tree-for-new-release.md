@@ -68,8 +68,6 @@ PhyloRank is used to calculated RED values, the RED plot, and RED scaled tree:
   * ```gdecorate median-red-scale -n ./decorate/decorate_tree.nwk -t final_taxonomy.tsv --f-measure-table ./decorate/decorate_taxon_stats.tsv --rank-prefix p -o median-red-scale --threads 32```
   * ```gdecorate red-plot -i ./median-red-scale/median_red_taxa.tsv -o ./median-red-scale --force```
 
- * ```phylorank outliers gtdb_r<cur>_bac120.decorated.tree final_taxonomy.dummy_nodes.tsv phylorank_outliers --fmeasure_table gtdb_r<cur>_bac120.decorated.tree-table --highlight_polyphyly --dpi 300```
-
 Curomatic should be run to perform initial adjustments that reduce manual curation efforts:
  * ```cut -f1,101,154 /srv/db/gtdb/metadata/<cur>/representatives/sp_cluster_update/gtdb_r<cur>_metadata.updated_reps.tsv > curatomatic_metadata.tsv```
  * ```python3 -m curatomatic --meta curatomatic_metadata.tsv ./phylorank_outliers/gtdb_r232_bac120.decorated.red_decorated.tree ./phylorank_outliers/gtdb_r232_bac120.decorated.dict curatomatic 2>&1 |tee curatomatic.out```
