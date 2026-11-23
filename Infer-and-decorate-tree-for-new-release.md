@@ -70,4 +70,4 @@ PhyloRank is used to calculated RED values, the RED plot, and RED scaled tree:
 
 Curomatic should be run to perform initial adjustments that reduce manual curation efforts:
  * ```module load curatomatic```
- * ``curatomatic --min-bs 95.0 --taxonomy ./decorate/decorate_classifications.tsv --prior-taxonomy gtdb_r232_taxonomy.tsv --novel-name-file ./msa/gtdb_r237_bac120_metadata.tsv.gz --novel-accession db_name --novel-name-column ncbi_wgs_formatted ./median-red-scale/median_red_marked.nwk ./median-red-scale/median_red_rank_distribution.tsv ./curatomatic````
+ * ```curatomatic --min-bs 95.0 --taxonomy ./decorate/decorate_classifications.tsv --prior-taxonomy gtdb_r232_taxonomy.tsv --novel-name-file ./msa/gtdb_r237_bac120_metadata.tsv.gz --novel-accession db_name --novel-name-column ncbi_wgs_formatted ./median-red-scale/median_red_marked.nwk ./median-red-scale/median_red_rank_distribution.tsv ./curatomatic```
