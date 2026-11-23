@@ -64,7 +64,7 @@ Trees can be rooted using:
 Trees can be decorated as follows:
  * ```gdecorate decorate -n ./root/gtdb_r237_bac120_fasttree.bootstrap-rooted.tree -t final_taxonomy.tsv --prev-taxonomy-files gtdb_r232_taxonomy.tsv -o decorate```
 
-PhyloRank is used to calculated RED values, the RED plot, and RED scaled tree:
+gDecorate is used to calculated RED values, the RED plot, and RED scaled tree:
   * ```gdecorate median-red-scale -n ./decorate/decorate_tree.nwk -t final_taxonomy.tsv --f-measure-table ./decorate/decorate_taxon_stats.tsv --rank-prefix p -o median-red-scale --threads 32```
   * ```gdecorate red-plot -i ./median-red-scale/median_red_taxa.tsv -o ./median-red-scale --force```
 
