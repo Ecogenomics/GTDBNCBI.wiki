@@ -18,7 +18,7 @@ Two bacterial reference trees are inferred with FastTree as follows:
       * R232: required ~15 h and 87 GB (on Page)
       * R237: required ~18 h and 110 GB (on Holt)
     * Non-parametric bootstraps should be calculated on a HPC such as Bunya: 
-      * ```genometreetk bootstrap NONE gtdb_r237_bac120_concatenated.masked.trimmed.faa.gz . --msa_only -c 5```
+      * ```genometreetk bootstrap --msa_only NONE gtdb_r237_bac120_concatenated.masked.trimmed.faa.gz ./bootstrap/msa```
       * ```(run FastTreeMP on each bootstrap replicate; see ~/scripts/run_fasttree_replicates.slurm on Bunya)```
       * ```(copy bootstrap MSAs and trees back to ACE and/or AAU)```
       * ```genometreetk bootstrap ./snapshot/gtdb_r237_bac120_fasttree.tree NONE . --boot_dir ./replicates/ -c 50```
@@ -41,8 +41,11 @@ Three archaeal reference trees are inferred with IQ-Tree using initial guide tre
       * ```/usr/bin/time -v iqtree3 -T 96 -s ../trim_msa/gtdb_r237_ar53_concatenated.masked_wasserstein_s1_pruned.trimmed.fasta -m LG+C10+F+G -ft gtdb_r237_ar53_fasttree.tree -pre gtdb_r237_ar53_iqtree```
       * Chris recommended moving from C10 to at least C20
       * R232: required 303 GB and 127 hrs days (run on Howard)
-    * Non-parametric bootstraps: ar53 IQ-Tree requires ~300 GB of memory for GTDB R232 which allows 1 tree to be inferred on a machine with 500 GB of memory. A simple script, `run_iqtree_bootstraps.py`, was used to infer the bootstrap trees. This script can currently be obtained from the previous GTDB release and needs to be customized for each release and reference tree. Bootstrap trees can be inferred across multiple servers and a simple `canary` file scheme is used to protect against processes on different servers working on the same bootstrap tree (not a guarantee, but highly unlikely). Ultimately, this script should be built into one of the toolkits. Once all bootstrap trees have been inferred, support values can be determined on the original tree with: 
-      * ```genometreetk bootstrap ../snapshot/gtdb_r232_ar53_iqtree.treefile NONE bootstraps/trees -c 50```
+  * Non-parametric bootstraps should be calculated on a HPC such as Bunya: 
+      * ```genometreetk bootstrap --msa_only NONE ./trim_msa/delta-null/gtdb_r237_ar53_concatenated.masked_wasserstein_s1_pruned.trimmed.fasta ./bootstrap/msa```
+      * ```(run FastTreeMP on each bootstrap replicate; see ~/scripts/run_fasttree_replicates.slurm on Bunya)```
+      * ```(copy bootstrap MSAs and trees back to ACE and/or AAU)```
+      * ```genometreetk bootstrap ./snapshot/gtdb_r237_bac120_fasttree.tree NONE . --boot_dir ./replicates/ -c 50```
 
   * Archaeal 122 (ar122) marker set:
     * MSA: ```gtdb -t 32 tree create --genome_batchfile gtdb_reps_ar.lst --guaranteed_batchfile gtdb_reps_ar.lst --marker_set_ids 2 --output ./msa --no_tree --individual --prefix gtdb_r<cur>_ar122```
